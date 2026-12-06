@@ -451,18 +451,18 @@ function lang_switch_widget(lang::Symbol, en_href::String, zh_href::String)
 end
 
 function page_shell(;
-    lang::Symbol,
-    en_href::String,
-    zh_href::String,
-    body_nodes,
-)
+        lang::Symbol,
+        en_href::String,
+        zh_href::String,
+        body_nodes,
+    )
     home_href = lang == :zh ? "/" : "/en"
     brand_text = lang == :en ? "Basketball.jl Research" : "Basketball.jl 篮球量化研究"
     nav_articles = lang == :en ? "Articles" : "研究文章"
     footer_text =
         lang == :en ?
-        "Built with Julia — Reproducible NBA Analytics." :
-        "基于 Julia 构建 — 可复现 NBA 数据科学研究。"
+        "Built with Julia — Reproducible BasketBall Analytics." :
+        "基于 Julia 构建 — 可复现的篮球数据科学研究。"
 
     return DOM.div(
         DOM.style(SITE_CSS),
@@ -492,11 +492,11 @@ end
 function kpi_grid(cards::AbstractVector)
     nodes = [
         DOM.div(
-            DOM.div(c.label; class = "kpi-label"),
-            DOM.div(c.value; class = "kpi-value"),
-            DOM.div(c.note; class = "kpi-note");
-            class = "kpi-card",
-        ) for c in cards
+                DOM.div(c.label; class = "kpi-label"),
+                DOM.div(c.value; class = "kpi-value"),
+                DOM.div(c.note; class = "kpi-note");
+                class = "kpi-card",
+            ) for c in cards
     ]
     return DOM.div(nodes...; class = "kpi-grid")
 end
@@ -511,10 +511,10 @@ function callout_box(title::AbstractString, paragraphs::AbstractVector{<:Abstrac
 end
 
 function data_table(
-    headers::AbstractVector{<:AbstractString},
-    rows::AbstractVector;
-    caption::Union{Nothing, AbstractString} = nothing,
-)
+        headers::AbstractVector{<:AbstractString},
+        rows::AbstractVector;
+        caption::Union{Nothing, AbstractString} = nothing,
+    )
     head_row = DOM.tr([DOM.th(h) for h in headers]...)
     body_rows = [DOM.tr([DOM.td(string(cell)) for cell in row]...) for row in rows]
     tbl = DOM.table(
@@ -530,11 +530,11 @@ function data_table(
 end
 
 function figure_block(
-    fig_path::AbstractString;
-    number::AbstractString,
-    title::AbstractString,
-    caption::AbstractString,
-)
+        fig_path::AbstractString;
+        number::AbstractString,
+        title::AbstractString,
+        caption::AbstractString,
+    )
     asset = Bonito.Asset(fig_path)
     return DOM.figure(
         DOM.img(; src = asset, alt = title),
