@@ -1,0 +1,18 @@
+# Julia artifacts & coverage
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+Manifest.toml
+Manifest-v*.toml
+site/Manifest.toml
+site/Manifest-v*.toml
+
+# Built static website & cached data artifacts
+site/dist/
+articles/*/artifacts/
+data/cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

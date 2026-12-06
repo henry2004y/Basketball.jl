@@ -1,0 +1,18 @@
+using Test
+using Aqua
+using Basketball
+using Basketball.Shooting
+using DataFrames
+using Random
+using Statistics
+
+@testset "Basketball.jl" begin
+    @testset "Aqua.jl Package Quality" begin
+        Aqua.test_all(Basketball; ambiguities = false)
+    end
+
+    include("test_data.jl")
+    include("test_shooting_diagnostics.jl")
+    include("test_shooting_models.jl")
+    include("test_shooting_plots.jl")
+end
