@@ -22,6 +22,7 @@ Guidelines for AI agents working in `Basketball.jl` (a Julia basketball research
 - **Performance & types**: Avoid non-constant globals; use concrete struct fields and immutable `struct`s (or `const` fields on `mutable struct`, `julia = "1.10"`); tighten nullable `Parquet2`/`CSV` columns immediately; preallocate, use `!` mutators, `@views`, dot-broadcasting, and column-wise ops.
 - **Style & hygiene**: `UpperCamelCase` modules/types, `snake_case` functions/vars, `SCREAMING_SNAKE_CASE` constants, 4-space Runic indentation, docstrings on all exports, lean root `[deps]`/`[compat]` (test extras in `[targets] test`, runner deps in `articles/Project.toml`, minimal `Bonito` + `JSON` site deps in `site/Project.toml`).
 - **CLI efficiency**: Batch checks in one Julia session to reduce TTFX; use `--project=.` for package/tests, `--project=articles` for study runners, and `--project=site` for site build/serve; escape inner quotes in Windows PowerShell as `` `" ``.
+- **Publication quality visualization**: Ensure large enough font sizes and clear labels for all plots.
 
 ## Verification
 - **Package tests** (includes `Aqua.test_all`, offline tests, and `BasketballMakieExt`): `julia --project=. -e "using Pkg; Pkg.test()"`
