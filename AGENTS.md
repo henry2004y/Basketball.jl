@@ -17,6 +17,7 @@ Guidelines for AI agents working in `Basketball.jl` (a Julia basketball research
 ## Bilingual Articles
 - **`content_zh.jl` is canonical**: Author and maintain articles in Chinese (`/` default; `/en` English). Respect the user changes in the Chinese articles and auto-translate to English if they are out-of-sync.
 - **Auto-translate `content_en.jl`**: Whenever `content_zh.jl` changes, immediately update `content_en.jl` (and sync `ArticleMeta` `*_en`/`*_zh` fields in `site/routes.jl`) so structure, tables, figures, equations, and prose stay strictly synchronized on the same `results.json` and `figures/`.
+- **No code variables in the article**: Do not directly write Julia code variables in the articles. Use LaTeX for maths.
 
 ## Efficient Julia & Coding Standards
 - **Performance & types**: Avoid non-constant globals; use concrete struct fields and immutable `struct`s (or `const` fields on `mutable struct`, `julia = "1.10"`); tighten nullable `Parquet2`/`CSV` columns immediately; preallocate, use `!` mutators, `@views`, dot-broadcasting, and column-wise ops.
