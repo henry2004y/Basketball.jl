@@ -15,7 +15,7 @@ Guidelines for AI agents working in `Basketball.jl` (a Julia basketball research
 - **Deterministic & portable**: Pin RNG seeds (e.g., `MersenneTwister`), support local `--parquet=`/`--csv=` overrides where applicable, throw clear missing-artifact errors pointing to `julia --project=articles articles/<topic>/run.jl`, and read Parquet via `Parquet2.Dataset(read(path))` on Windows to avoid mmap locks.
 
 ## Bilingual Articles
-- **`content_zh.jl` is canonical**: Author and maintain articles in Chinese (`/` default; `/en` English).
+- **`content_zh.jl` is canonical**: Author and maintain articles in Chinese (`/` default; `/en` English). Respect the user changes in the Chinese articles and auto-translate to English if they are out-of-sync.
 - **Auto-translate `content_en.jl`**: Whenever `content_zh.jl` changes, immediately update `content_en.jl` (and sync `ArticleMeta` `*_en`/`*_zh` fields in `site/routes.jl`) so structure, tables, figures, equations, and prose stay strictly synchronized on the same `results.json` and `figures/`.
 
 ## Efficient Julia & Coding Standards
