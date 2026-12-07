@@ -99,7 +99,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             class = "article-title",
         ),
         DOM.p(
-            "Ten years ago, I wrote an article on HoopChina asking whether NBA shooting is an innate touch or a trainable craft, using career-year free throw percentage as a proxy. Today, with $(ds["n_seasons"]) seasons of NBA data and longitudinal Binomial GLMMs in Julia, we can separate genuine within-player shooting growth from survivorship bias, small-sample sampling noise, era drift, and biological aging to deliver a more rigorous scientific answer.";
+            "Ten years ago, I wrote an article on HoopChina asking whether NBA shooting is an innate touch or a trainable craft, using career-year free throw percentage as a proxy. Today, that old HoopChina post has long since vanished amid database migrations, yet with $(ds["n_seasons"]) seasons of complete NBA data and longitudinal Binomial GLMMs, we can separate genuine within-player shooting growth from survivorship bias, small-sample sampling noise, era drift, and biological aging to deliver a more rigorous scientific answer.";
             class = "article-subtitle",
         ),
         DOM.div(

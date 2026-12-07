@@ -52,7 +52,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             class = "article-title",
         ),
         DOM.p(
-            "十年前我在虎扑（HoopChina）写过一篇文章，试图通过职业生涯不同年份的罚球命中率变化，探讨投篮究竟是天赋还是可以靠训练提升的技术。十年后的今天，借助 Julia 与近 $(ds["n_seasons"]) 个赛季的 NBA 完整数据，我们可以用纵向二项广义线性混合效应模型（Binomial GLMM），彻底剥离幸存者偏差、小样本抽样噪声、时代漂移与生理年龄的影响，给出更严谨的科学答案。";
+            "十年前我在虎扑（HoopChina）写过一篇文章，试图通过职业生涯不同年份的罚球命中率变化，探讨投篮究竟是天赋还是可以靠训练提升的技术。十年后的今天，虎扑的老帖子随着数据库更迭早已不知在何处，但借助近 $(ds["n_seasons"]) 个赛季的 NBA 完整数据，我们可以用纵向二项广义线性混合效应模型（Binomial GLMM），彻底剥离幸存者偏差、小样本抽样噪声、时代漂移与生理年龄的影响，给出更严谨的科学答案。";
             class = "article-subtitle",
         ),
         DOM.div(
