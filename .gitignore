@@ -6,10 +6,12 @@ Manifest.toml
 Manifest-v*.toml
 site/Manifest.toml
 site/Manifest-v*.toml
+articles/Manifest.toml
+articles/Manifest-v*.toml
 
-# Built static website & cached data artifacts
+# Built static website, raster PNG figures & cached data artifacts
 site/dist/
-articles/*/artifacts/
+articles/*/artifacts/figures/*.png
 data/cache/
 
 # OS / Editor

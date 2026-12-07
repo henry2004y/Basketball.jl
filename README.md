@@ -15,8 +15,10 @@ Basketball.jl/
 │   ├── BasketballMakieExt.jl    # Makie / CairoMakie weakdep extension & editorial theme
 │   └── shooting_plots.jl        # Topic 1 publication figures
 ├── articles/
-│   └── shooting/                # Reproducible Topic 1 runner + synchronized EN/中文 pages
-├── site/                        # Multi-page bilingual Bonito.jl website & static exporter
+│   ├── Project.toml             # Reproducible study runner environment (Basketball + CairoMakie)
+│   └── shooting/                # Topic 1 runner, committed results.json/SVGs & EN/中文 pages
+├── site/                        # Lightweight Bonito.jl + JSON static site builder & server
+├── .github/workflows/           # GitHub Pages CI deployment (renders site from committed artifacts)
 └── test/                        # Automated unit, parameter-recovery, plot & Aqua tests
 ```
 
@@ -28,19 +30,21 @@ julia --project=. -e "using Pkg; Pkg.test()"
 ```
 
 ### 2. Reproduce Topic 1: *Can NBA Shooting Be Improved? (1996–2025)*
-Fetches and caches 29 seasons (`1996–97` through `2024–25`, 13,987 player-seasons) in canonical Parquet format, fits the FT%, 3P%, and 3PAr longitudinal Binomial GLMM suites via `MixedModels.jl`, and renders all publication figures:
+Precomputed results (`articles/shooting/artifacts/results.json`) and vector SVG figures (`articles/shooting/artifacts/figures/*.svg`) are committed to the repository so the website can be rendered directly without recomputing from scratch. To regenerate them from raw NBA data (`1996–97` through `2024–25`, 13,987 player-seasons) and refit all `MixedModels.jl` Binomial GLMMs:
 
 ```bash
-julia --project=site articles/shooting/run.jl
+julia --project=articles articles/shooting/run.jl
 ```
 
 You can also point the runner at a local Basketball-Reference/Kaggle CSV (`--csv=path/to/Player_Totals.csv`) or a local Parquet file (`--parquet=path/to/seasons.parquet`).
 
-### 3. Build or Preview the Bilingual (`中文 | EN`) Website
-Export the standalone static HTML website to `site/dist/` (ready for GitHub Pages or Netlify):
+### 3. Build, Preview, or Deploy the Bilingual (`中文 | EN`) Website
+Export the standalone static HTML website to `site/dist/` using only the lightweight `site/Project.toml` (`Bonito` + `JSON`) environment (pass `--base-path=/Basketball.jl` when deploying under a GitHub Pages project subpath, or `--recompute` to re-run study scripts first):
 ```bash
 julia --project=site site/build.jl
 ```
+
+GitHub Actions (`.github/workflows/deploy-site.yml`) automatically runs `site/build.jl` on pushes to `main` touching `site/**` or `articles/**` and publishes `site/dist/` to GitHub Pages.
 
 Or launch a local live preview server at `http://127.0.0.1:8080/` (Chinese, default) and `http://127.0.0.1:8080/en` (English):
 ```bash

@@ -35,14 +35,14 @@ function registered_articles()
     ]
 end
 
-function build_routes(; articles = registered_articles())
+function build_routes(; articles = registered_articles(), base_path::AbstractString = "")
     routes = Bonito.Routes()
-    routes["/"] = index_page(articles; lang = :zh)
-    routes["/en"] = index_page(articles; lang = :en)
+    routes["/"] = index_page(articles; lang = :zh, base_path = base_path)
+    routes["/en"] = index_page(articles; lang = :en, base_path = base_path)
 
     for art in articles
-        routes["/articles/$(art.slug)"] = art.builder(; lang = :zh)
-        routes["/en/articles/$(art.slug)"] = art.builder(; lang = :en)
+        routes["/articles/$(art.slug)"] = art.builder(; lang = :zh, base_path = base_path)
+        routes["/en/articles/$(art.slug)"] = art.builder(; lang = :en, base_path = base_path)
     end
     return routes
 end

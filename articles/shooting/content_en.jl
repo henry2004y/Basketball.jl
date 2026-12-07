@@ -197,7 +197,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             " (4–7 yrs, 8–11 yrs, and 12+ yrs), the curve still climbs steeply by +3% to +5% after entering the league, showing that most of the gain is genuinely developed by the players themselves; second, after Year 2, the 12+ yr longevity group pulls upward noticeably faster than the 1–3 yr group — indicating that whether a player keeps improving after entering the league is itself dynamically linked to career longevity. Therefore, we still cannot rely on cross-sectional aggregates alone and must track within-player changes among the exact same players.",
         ),
         figure_block(
-            joinpath(fig_dir, "fig1_survivorship_ft.png");
+            joinpath(fig_dir, "fig1_survivorship_ft.svg");
             number = "Figure 1",
             title = "Cross-Sectional FT% Curve vs. Career-Longevity Stratification",
             caption = "Panel A shows the aggregate cross-sectional FT% curve by NBA career year. Panel B stratifies players by career longevity: Year-1 starting levels differ modestly across tiers, while every surviving cohort still climbs sharply after Year 1.",
@@ -267,7 +267,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "In other words, the NBA doubled its three-point share while holding 3P% steady, alongside a gradual +4% league-wide FT% climb. Including non-parametric season fixed effects $(tex("\\gamma_t")) in every longitudinal model ensures we never mistake these calendar-time shifts for individual player development.",
         ),
         figure_block(
-            joinpath(fig_dir, "fig2_era_drift.png");
+            joinpath(fig_dir, "fig2_era_drift.svg");
             number = "Figure 2",
             title = "League-Wide Shooting Accuracy vs. the Doubling of Three-Point Share",
             caption = "Historical NBA regular-season 3P% stayed nearly flat (~36%) and FT% drifted modestly upward (73.8% → 78.0%), while 3PAr doubled (21.2% → 42.1%). Season fixed effects $(tex("\\gamma_t")) isolate individual growth from these era trends.",
@@ -328,7 +328,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "To translate the log-odds learning slope into concrete shooting percentages, Figure 3 plots predicted within-player career trajectories. Importantly, these three lines do not split NBA players into three binned subgroups. Instead, they show predictions from the exact same global GLMM evaluated at three hypothetical rookie starting levels — a below-average 65% rookie, a typical 75% rookie, and an elite 85% rookie — applying the same population-average log-odds gain $(tex("\\hat{\\beta}_1 \\ln(E_{it})")) to each. Because of the nonlinear logit ceiling, the same underlying skill gain yields $(_fmt_delta_pct(ft_g8_65["delta_pp"])) by Year 8 for a 65% rookie, $(_fmt_delta_pct(ft_g8["delta_pp"])) for a 75% rookie, and $(_fmt_delta_pct(ft_g8_85["delta_pp"])) for an 85% rookie. The overlaid dark dots come from an unconstrained yearly factor GLMM (anchored at 75%), confirming that the smooth logarithmic curve faithfully tracks the empirical year-by-year trajectory.",
         ),
         figure_block(
-            joinpath(fig_dir, "fig3_aging_ft.png");
+            joinpath(fig_dir, "fig3_aging_ft.svg");
             number = "Figure 3",
             title = "Model-Predicted FT% Trajectories for Three Hypothetical Rookie Baselines",
             caption = "These three lines are not binned subsets of players; they show predictions from the same random-slope Binomial GLMM evaluated at hypothetical 65%, 75%, and 85% Year-1 baselines (95% CI ribbons), overlaid with unconstrained yearly factor GLMM estimates anchored at 75% (dots).",
@@ -379,7 +379,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "Crucially, this is not merely statistical regression to the mean. Correlating raw Year-1 FT% with raw change automatically produces a spurious negative correlation whenever rookies have an unlucky first season. Because the Binomial GLMM separates binomial sampling noise from latent skill, $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))")) reflects a genuine relationship between true baseline touch and true improvement rate. Combined with the nonlinear logit ceiling on the percentage scale, a hypothetical 65% rookie gains $(_fmt_delta_pct(ft_g8_65["delta_pp"])) by Year 8 compared to $(_fmt_delta_pct(ft_g8_85["delta_pp"])) for an 85% rookie.",
         ),
         figure_block(
-            joinpath(fig_dir, "fig5_heterogeneity_ft.png");
+            joinpath(fig_dir, "fig5_heterogeneity_ft.svg");
             number = "Figure 5",
             title = "Distribution of Career FT% Gains and Baseline-vs-Slope Relationship",
             caption = "Panel A shows the distribution of Empirical Bayes shrunk Year-1 to Year-8 FT% gains across high-volume NBA careers. Panel B plots implied rookie FT% against career gain, colored by Guard, Forward, and Center.",
@@ -393,7 +393,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "To make the model's individual trajectories tangible, Figure 6 displays nine iconic NBA legends spanning eras and archetypes — Stephen Curry, LeBron James, Kevin Durant, Michael Jordan, Kobe Bryant, Kawhi Leonard, Shaquille O'Neal, Allen Iverson, and Yao Ming. Together they capture the full spectrum of NBA shooting development: all-time sharpshooters like Curry, Durant, and Bryant polishing already-elite baselines; major climbers like Leonard, Iverson, and Yao Ming achieving tier-jumping leaps; LeBron James holding a remarkably flat line for over two decades; and Shaquille O'Neal illustrating the declining tail.",
         ),
         figure_block(
-            joinpath(fig_dir, "fig6_player_trajectories_ft.png");
+            joinpath(fig_dir, "fig6_player_trajectories_ft.svg");
             number = "Figure 6",
             title = "Nine NBA Legends: Seasonal FT% vs. GLMM True-Skill Trajectories (1996–2025)",
             caption = "Raw seasonal FT% (bubbles sized by FTA, $(tex("\\pm 1")) binomial SE bars), with the red line showing each player's random-slope GLMM true-skill curve. Note: Because the sample begins in 1996–97, Michael Jordan's panel reflects his final two championship seasons with Chicago and his Washington stint (4 seasons total).",
@@ -429,13 +429,13 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "Crucially, when we explicitly control for both seasonal 3P attempt volume $(tex("\\ln(1 + \\mathrm{3PA}_{it})")) and $(tex("\\mathrm{3PAr}_{it}")) inside the 3P% accuracy model, the experience effect stays strongly positive ($(tex("\\hat{\\beta}_1 = $(_fmt_num(tp_vol_slope["estimate"])),\\; p $(_fmt_pval_eq(tp_vol_slope["p_value"]))"))) — confirming that genuine perimeter shooting accuracy improves with NBA experience even after accounting for era and shot diet.",
         ),
         figure_block(
-            joinpath(fig_dir, "fig4_aging_3p.png");
+            joinpath(fig_dir, "fig4_aging_3p.svg");
             number = "Figure 4",
             title = "Model-Predicted 3P% Trajectories for Three Hypothetical Rookie Baselines",
             caption = "As in Figure 3, these three lines evaluate the same global 3P% Binomial GLMM at hypothetical 30%, 35%, and 40% Year-1 baselines (95% CI ribbons), overlaid with unconstrained yearly factor estimates anchored at 35%.",
         ),
         figure_block(
-            joinpath(fig_dir, "fig7_position_comparison.png");
+            joinpath(fig_dir, "fig7_position_comparison.svg");
             number = "Figure 7",
             title = "Guards vs. Forwards vs. Centers: Shooting Development by Position",
             caption = "Position-moderated Binomial GLMM trajectories comparing how Guards, Forwards, and Centers develop both FT% (Panel A) and 3P% (Panel B) over their careers.",
@@ -473,7 +473,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             caption = "Table 5: Early- vs. late-career observed shooting and Empirical Bayes GLMM FT% trajectories for three iconic improvers and three high-profile decliners (1996–2025 sample).",
         ),
         figure_block(
-            joinpath(fig_dir, "fig8_extremes_case_studies.png");
+            joinpath(fig_dir, "fig8_extremes_case_studies.svg");
             number = "Figure 8",
             title = "Two Tails of Shooting Development: Iconic Improvers (Top) vs. Notable Decliners (Bottom)",
             caption = "Top row: Jason Kidd, Kawhi Leonard, and Brook Lopez. Bottom row: Andre Iguodala, Giannis Antetokounmpo, and Russell Westbrook — all high-volume careers (3,900+ FTA each) confirming genuine downward free-throw drift rather than small-sample noise.",
@@ -508,7 +508,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.div(
             "# Reproduce this entire study and bilingual site from scratch:\n" *
             "julia --project=. -e 'using Pkg; Pkg.test()'\n" *
-            "julia --project=site articles/shooting/run.jl\n" *
+            "julia --project=articles articles/shooting/run.jl\n" *
             "julia --project=site site/build.jl",
             ;
             class = "formula-box",

@@ -1,6 +1,6 @@
 # Bilingual landing page for Basketball.jl Research Website
 
-function index_page(articles::AbstractVector; lang::Symbol = :zh)
+function index_page(articles::AbstractVector; lang::Symbol = :zh, base_path::AbstractString = "")
     return App() do session
         if lang == :en
             hero = DOM.section(
@@ -30,7 +30,7 @@ function index_page(articles::AbstractVector; lang::Symbol = :zh)
 
         card_nodes = []
         for art in articles
-            href = lang == :zh ? "/articles/$(art.slug)" : "/en/articles/$(art.slug)"
+            href = site_url(lang == :zh ? "/articles/$(art.slug)" : "/en/articles/$(art.slug)", base_path)
             badge = lang == :en ? art.topic_en : art.topic_zh
             title = lang == :en ? art.title_en : art.title_zh
             summary = lang == :en ? art.summary_en : art.summary_zh
@@ -73,6 +73,7 @@ function index_page(articles::AbstractVector; lang::Symbol = :zh)
             lang = lang,
             en_href = "/en",
             zh_href = "/",
+            base_path = base_path,
             body_nodes = [hero, section_heading, DOM.div(card_nodes...; class = "article-grid"), about],
         )
     end

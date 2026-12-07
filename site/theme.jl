@@ -434,6 +434,21 @@ Render a centered display LaTeX equation block using KaTeX.
 """
 tex_block(expr::AbstractString) = DOM.div(string("\$\$", expr, "\$\$"); class = "math-display")
 
+function normalize_base_path(base_path::AbstractString)
+    bp = strip(String(base_path))
+    bp = strip(bp, '/')
+    isempty(bp) && return ""
+    return "/" * bp
+end
+
+function site_url(path::AbstractString, base_path::AbstractString = "")
+    p = startswith(path, "/") ? String(path) : "/" * String(path)
+    bp = normalize_base_path(base_path)
+    isempty(bp) && return p
+    p == "/" && return bp * "/"
+    return endswith(p, "/") ? bp * p : bp * p * "/"
+end
+
 function lang_switch_widget(lang::Symbol, en_href::String, zh_href::String)
     if lang == :zh
         return DOM.div(
@@ -455,8 +470,11 @@ function page_shell(;
         en_href::String,
         zh_href::String,
         body_nodes,
+        base_path::AbstractString = "",
     )
-    home_href = lang == :zh ? "/" : "/en"
+    home_href = site_url(lang == :zh ? "/" : "/en", base_path)
+    en_url = site_url(en_href, base_path)
+    zh_url = site_url(zh_href, base_path)
     brand_text = lang == :en ? "Basketball.jl Research" : "Basketball.jl 篮球量化研究"
     nav_articles = lang == :en ? "Articles" : "研究文章"
     footer_text =
@@ -476,7 +494,7 @@ function page_shell(;
                 ),
                 DOM.nav(
                     DOM.a(nav_articles; href = home_href),
-                    lang_switch_widget(lang, en_href, zh_href);
+                    lang_switch_widget(lang, en_url, zh_url);
                     class = "site-nav",
                 );
                 class = "site-header-inner",

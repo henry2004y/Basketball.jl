@@ -6,6 +6,7 @@ include("content_zh.jl")
 function shooting_page(;
     lang::Symbol = :zh,
     artifacts_dir::AbstractString = joinpath(@__DIR__, "artifacts"),
+    base_path::AbstractString = "",
 )
     lang in (:en, :zh) || throw(ArgumentError("Unsupported lang :$lang; expected :en or :zh."))
     json_path = joinpath(artifacts_dir, "results.json")
@@ -14,7 +15,7 @@ function shooting_page(;
     return App() do session
         isfile(json_path) || throw(
             ErrorException(
-                "Shooting study artifacts not found at $json_path. Run `julia --project=site articles/shooting/run.jl` first.",
+                "Shooting study artifacts not found at $json_path. Run `julia --project=articles articles/shooting/run.jl` first.",
             ),
         )
         res = JSON.parsefile(json_path)
@@ -24,6 +25,7 @@ function shooting_page(;
             lang = lang,
             en_href = "/en/articles/shooting",
             zh_href = "/articles/shooting",
+            base_path = base_path,
             body_nodes = body_nodes,
         )
     end

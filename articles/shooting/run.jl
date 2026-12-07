@@ -1,5 +1,5 @@
 # Reproducible analysis runner for Topic 1: Can NBA Shooting Be Improved? (1996-2025)
-# Run via: julia --project=site articles/shooting/run.jl
+# Run via: julia --project=articles articles/shooting/run.jl
 
 using Basketball
 using Basketball.Shooting
@@ -45,9 +45,8 @@ function nt_to_dict(nt::NamedTuple)
     return d
 end
 
-function save_figure_pair(fig, basepath::AbstractString)
+function save_figure_svg(fig, basepath::AbstractString)
     CairoMakie.save(basepath * ".svg", fig)
-    CairoMakie.save(basepath * ".png", fig; px_per_unit = 2)
 end
 
 function run_shooting_study(;
@@ -132,16 +131,16 @@ function run_shooting_study(;
 
     @info "Step 5/5: Rendering publication-quality figures & saving results.json..."
     fig1 = plot_survivorship_illusion(df; metric = :ft, min_attempts = 20, max_experience = 14)
-    save_figure_pair(fig1, joinpath(fig_dir, "fig1_survivorship_ft"))
+    save_figure_svg(fig1, joinpath(fig_dir, "fig1_survivorship_ft"))
 
     fig2 = plot_era_drift(df)
-    save_figure_pair(fig2, joinpath(fig_dir, "fig2_era_drift"))
+    save_figure_svg(fig2, joinpath(fig_dir, "fig2_era_drift"))
 
     fig3 = plot_aging_curve(ft_rs; factor_res = ft_fac, baseline_probs = [0.65, 0.75, 0.85], max_experience = 14)
-    save_figure_pair(fig3, joinpath(fig_dir, "fig3_aging_ft"))
+    save_figure_svg(fig3, joinpath(fig_dir, "fig3_aging_ft"))
 
     fig4 = plot_aging_curve(tp_rs; factor_res = tp_fac, baseline_probs = [0.30, 0.35, 0.40], max_experience = 14)
-    save_figure_pair(fig4, joinpath(fig_dir, "fig4_aging_3p"))
+    save_figure_svg(fig4, joinpath(fig_dir, "fig4_aging_3p"))
 
     hl_players = first(top_ft.player_name, min(6, nrow(top_ft)))
     fig5 = plot_improvement_heterogeneity(
@@ -151,7 +150,7 @@ function run_shooting_study(;
         min_seasons = 5,
         compare_exp = 8,
     )
-    save_figure_pair(fig5, joinpath(fig_dir, "fig5_heterogeneity_ft"))
+    save_figure_svg(fig5, joinpath(fig_dir, "fig5_heterogeneity_ft"))
 
     legend_players = [
         "Stephen Curry",
@@ -178,10 +177,10 @@ function run_shooting_study(;
         size = (1100, 840),
         title = "Nine NBA Legends: Seasonal FT% vs. GLMM True-Skill Trajectory (1996–2025)",
     )
-    save_figure_pair(fig6, joinpath(fig_dir, "fig6_player_trajectories_ft"))
+    save_figure_svg(fig6, joinpath(fig_dir, "fig6_player_trajectories_ft"))
 
     fig7 = plot_position_comparison(ft_pos, tp_pos; max_experience = 12)
-    save_figure_pair(fig7, joinpath(fig_dir, "fig7_position_comparison"))
+    save_figure_svg(fig7, joinpath(fig_dir, "fig7_position_comparison"))
 
     # Case study players: 3 famous improvers (top row) vs 3 notable bottom-tail decliners (bottom row)
     case_improvers = ["Jason Kidd", "Kawhi Leonard", "Brook Lopez"]
@@ -201,7 +200,7 @@ function run_shooting_study(;
         size = (1080, 640),
         title = "Two Tails of Shooting Development: Iconic Improvers (Top) vs. Notable Decliners (Bottom)",
     )
-    save_figure_pair(fig8, joinpath(fig_dir, "fig8_extremes_case_studies"))
+    save_figure_svg(fig8, joinpath(fig_dir, "fig8_extremes_case_studies"))
 
     # Compute exact case-study table records for both EN and ZH articles
     blups_ft_all = player_improvement_blups(ft_rs; compare_exp = 8)

@@ -152,7 +152,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "（4–7 年、8–11 年、12+ 年），曲线在进入联盟后都依然陡峭攀升了 3% 到 5%，说明大部分涨幅确实是球员自身练出来的；第二，第 2 年以后，长青组（12+ 年）的拉升斜率明显高于 1–3 年组——说明“能否在进入联盟后持续进步”本身也与职业寿命存在动态筛选。因此，我们依然不能只看截面汇总，而必须追踪同一批球员的前后变化。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig1_survivorship_ft.png");
+            joinpath(fig_dir, "fig1_survivorship_ft.svg");
             number = "图 1",
             title = "NBA 罚球命中率截面曲线与生涯寿命分层检验",
             caption = "左图（Panel A）为按球龄汇总的截面罚球命中率曲线；右图（Panel B）按生涯长度分层，显示各组新秀第 1 年起点差距很小，但在每个留队分组内部，命中率都在进入联盟后持续攀升。",
@@ -222,7 +222,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "换言之，全联盟在三分产量翻倍的同时稳住了命中率，而罚球命中率也存在约 +4% 的跨年代缓慢抬升。如果在纵向模型中不加入每个赛季的独立基准控制项 $(tex("\\gamma_t"))，就会把联盟整体罚球基准的缓慢漂移以及空间化浪潮的红利，错误地算成球员个人随球龄增长的进步。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig2_era_drift.png");
+            joinpath(fig_dir, "fig2_era_drift.svg");
             number = "图 2",
             title = "近三十年 NBA 联盟整体命中率与三分出手占比趋势",
             caption = "样本期内联盟整体 3P% 几乎持平（约 36%）、FT% 温和缓升（73.8% → 78.0%），而三分出手占比 3PAr 翻倍（21.2% → 42.1%）。因此后续纵向模型均加入赛季固定效应 $(tex("\\gamma_t")) 以隔离时代背景。",
@@ -283,7 +283,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "为了把抽象的对数几率斜率还原为直观的命中率变化，图 3 展示了模型推演出的个体内罚球成长曲线。需要特别说明的是：图中的三条线并不是把全联盟球员按新秀表现硬切成了三组，而是使用同一个全局混合效应模型，分别假设三位代表性的新秀起点——偏弱射手（新秀年 65%）、联盟平均射手（新秀年 75%）和精英射手（新秀年 85%）——代入完全相同的联盟平均进步曲线 $(tex("\\hat{\\beta}_1 \\ln(E_{it})")) 后，映射回命中率尺度的预期轨迹。之所以展示三个不同起点，是因为在 $(tex("\\operatorname{logit}")) 非线性变换下，相同的技术增量对接近 100% 天花板的高起点射手带来的百分比增幅会自然收窄（到第 8 年，65% 新秀预期提升 $(_fmt_delta_pct(ft_g8_65["delta_pp"]))，75% 新秀预期提升 $(_fmt_delta_pct(ft_g8["delta_pp"]))，85% 新秀预期提升 $(_fmt_delta_pct(ft_g8_85["delta_pp"]))）。图中叠加的深色散点来自不预设曲线形状的“逐年独立因子模型”（锚定在 75% 起点），高度贴合光滑的对数成长曲线。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig3_aging_ft.png");
+            joinpath(fig_dir, "fig3_aging_ft.svg");
             number = "图 3",
             title = "基于全局模型推演的三种典型新秀起点罚球成长轨迹",
             caption = "三条实线并非分组统计，而是同一个随机斜率 Binomial GLMM 对 65%、75% 与 85% 三种假设新秀起点的预测轨迹（阴影为 95% 置信带）；深色散点为锚定在 75% 起点的逐年非参数模型估计，验证了前快后缓的对数成长形态。",
@@ -334,7 +334,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "需要强调的是，如果直接把原始新秀年命中率和原始“后期减前期差值”算相关性，也会因为新秀年偶然投铁、随后回归正常（均值回归）而出现虚假负相关；而 Binomial GLMM 在显式剥离二项抽样误差后仍得到 $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))"))，证明低起点球员确实在潜在技术层面拥有更大的改造空间。再叠加上 $(tex("\\operatorname{logit}")) 变换本身的非线性天花板效应，换算到命中率百分比尺度后，新秀年 65% 的球员到第 8 年平均可提升 $(_fmt_delta_pct(ft_g8_65["delta_pp"]))，而新秀年 85% 的精英射手平均涨幅为 $(_fmt_delta_pct(ft_g8_85["delta_pp"]))。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig5_heterogeneity_ft.png");
+            joinpath(fig_dir, "fig5_heterogeneity_ft.svg");
             number = "图 5",
             title = "球员生涯罚球进步幅度分布与起点—斜率关系",
             caption = "左图（Panel A）为大样本球员第 1→8 年经验贝叶斯收缩涨幅分布；右图（Panel B）展示新秀起点与生涯净提升的关系，按后卫（Guard）、前锋（Forward）与中锋（Center）分色并标注代表性进步球员。",
@@ -348,7 +348,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "为了让模型拟合曲线更直观，图 6 选取了九位不同时代与技术类型的传奇球星——斯蒂芬·库里（Stephen Curry）、勒布朗·詹姆斯（LeBron James）、凯文·杜兰特（Kevin Durant）、迈克尔·乔丹（Michael Jordan）、科比·布莱恩特（Kobe Bryant）、科怀·伦纳德（Kawhi Leonard）、沙奎尔·奥尼尔（Shaquille O'Neal）、阿伦·艾弗森（Allen Iverson）与姚明（Yao Ming）——对比他们原始的单季罚球表现与 GLMM 拟合曲线。一张图就能看出全联盟的丰富光谱：像库里、杜兰特、科比这样顶尖射手仍在高位稳步精进；伦纳德、艾弗森与姚明实现了跨越档位的显著跃升；詹姆斯二十余年几乎保持一条平稳水平线；而奥尼尔则呈现出向下的退步曲线。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig6_player_trajectories_ft.png");
+            joinpath(fig_dir, "fig6_player_trajectories_ft.svg");
             number = "图 6",
             title = "九位 NBA 传奇球星：原始单季罚球 vs. GLMM 真实技术曲线（1996–2025）",
             caption = "散点为原始单季罚球命中率（气泡面积反映罚球出手数，误差棒为 $(tex("\\pm 1")) 二项标准误），红线为随机斜率 GLMM 拟合的个体真实技术曲线。注：本数据集起点为 1996–97 赛季，因此迈克尔·乔丹（Michael Jordan）展示的是其公牛后两冠与奇才时期共 4 个赛季的数据。",
@@ -384,13 +384,13 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "更重要的是，当我们在三分命中率模型中同时控制球员单季三分出手量 $(tex("\\ln(1 + \\mathrm{3PA}_{it})")) 与 $(tex("\\mathrm{3PAr}_{it}")) 后，球龄对三分准度的正向效应依然高度显著（$(tex("\\hat{\\beta}_1 = $(_fmt_num(tp_vol_slope["estimate"])),\\; p $(_fmt_pval_eq(tp_vol_slope["p_value"]))"))）——也就是说，剔除了时代浪潮和出手结构变化之后，职业球员的三分命中率本身确实在随经验扎实提升。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig4_aging_3p.png");
+            joinpath(fig_dir, "fig4_aging_3p.svg");
             number = "图 4",
             title = "基于全局模型推演的三种典型新秀起点三分成长轨迹",
             caption = "与图 3 相同，三条实线并非分组统计，而是同一个三分 Binomial GLMM 对 30%、35% 与 40% 三种假设新秀起点的预测曲线（阴影为 95% 置信带），叠加锚定在 35% 起点的逐年非参数因子估计。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig7_position_comparison.png");
+            joinpath(fig_dir, "fig7_position_comparison.svg");
             number = "图 7",
             title = "后卫、前锋与中锋：不同位置的投篮成长对比",
             caption = "位置交互项 Binomial GLMM 揭示后卫（Guard）、前锋（Forward）与中锋（Center）在罚球（Panel A）与三分（Panel B）上的基线落差与成长轨迹。",
@@ -428,7 +428,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             caption = "表 5：分布两端六位知名球星的原始早/后期表现与经验贝叶斯收缩变化对比（1996–2025 样本内）。",
         ),
         figure_block(
-            joinpath(fig_dir, "fig8_extremes_case_studies.png");
+            joinpath(fig_dir, "fig8_extremes_case_studies.svg");
             number = "图 8",
             title = "投篮进化的两极：三位传奇逆袭代表（上排）vs. 三位分布末端巨星（下排）",
             caption = "上排展示贾森·基德、科怀·伦纳德与布鲁克·洛佩斯的单季罚球走势；下排展示安德烈·伊戈达拉、扬尼斯·阿德托昆博与拉塞尔·威斯布鲁克的显著下滑轨迹（样本均超过 3,900 次罚球，排除小样本巧合）。",
@@ -463,7 +463,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.div(
             "# 一键运行完整测试、重算统计模型并导出双语网站：\n" *
                 "julia --project=. -e 'using Pkg; Pkg.test()'\n" *
-                "julia --project=site articles/shooting/run.jl\n" *
+                "julia --project=articles articles/shooting/run.jl\n" *
                 "julia --project=site site/build.jl",
             ;
             class = "formula-box",
