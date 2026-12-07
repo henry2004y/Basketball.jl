@@ -1,7 +1,7 @@
 # Bilingual landing page for Basketball.jl Research Website
 
 function index_page(articles::AbstractVector; lang::Symbol = :zh, base_path::AbstractString = "")
-    return App() do session
+    return site_app() do session
         if lang == :en
             hero = DOM.section(
                 DOM.span("Sports Data Science Research Repository"; class = "topic-badge"),

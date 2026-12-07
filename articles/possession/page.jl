@@ -82,7 +82,7 @@ function possession_page(;
     json_path = joinpath(artifacts_dir, "results.json")
     fig_dir = joinpath(artifacts_dir, "figures")
 
-    return App() do session
+    return site_app() do session
         isfile(json_path) || throw(
             ErrorException(
                 "Possession study artifacts not found at $json_path. Run `julia --project=articles articles/possession/run.jl` first.",

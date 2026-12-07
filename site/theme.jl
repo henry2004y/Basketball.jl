@@ -2,6 +2,22 @@
 
 using Bonito
 
+const SITE_TITLE = "Basketball Note"
+const SITE_FAVICON_PATH = joinpath(@__DIR__, "favicon.svg")
+
+"""
+    site_app(handler; title=SITE_TITLE, favicon=Bonito.Asset(SITE_FAVICON_PATH))
+
+Construct a `Bonito.App` configured with the site's browser tab title and basketball favicon.
+"""
+function site_app(
+    handler;
+    title::AbstractString = SITE_TITLE,
+    favicon = Bonito.Asset(SITE_FAVICON_PATH),
+)
+    return App(handler; title = title, favicon = favicon)
+end
+
 const SITE_CSS = """
 :root {
   --bg: #ffffff;

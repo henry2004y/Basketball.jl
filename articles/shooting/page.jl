@@ -12,7 +12,7 @@ function shooting_page(;
     json_path = joinpath(artifacts_dir, "results.json")
     fig_dir = joinpath(artifacts_dir, "figures")
 
-    return App() do session
+    return site_app() do session
         isfile(json_path) || throw(
             ErrorException(
                 "Shooting study artifacts not found at $json_path. Run `julia --project=articles articles/shooting/run.jl` first.",

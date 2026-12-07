@@ -3,5 +3,5 @@ Bonito = "824d6782-a2ef-11e9-3a09-e5662e0c26f8"
 JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
 
 [compat]
-Bonito = "5"
+Bonito = "5.3"
 JSON = "1"
