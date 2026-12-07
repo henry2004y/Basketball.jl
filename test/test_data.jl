@@ -115,4 +115,23 @@
         @test all(rook.rookie_observed)
         @test rook.entry_age[1] == 20
     end
+
+    @testset "Tracking Data Simulation & Parquet Round-Trip" begin
+        rng = MersenneTwister(123)
+        bundle = simulate_possession_seasons(; n_teams = 18, n_seasons = 3, players_per_team = 8, rng = rng)
+        @test validate_tracking_data(bundle)
+        @test nrow(bundle.team_stats) == 18 * 3 + 16 * 3
+        @test any(==("Regular Season"), bundle.team_stats.season_type)
+        @test any(==("Playoffs"), bundle.team_stats.season_type)
+
+        mktempdir() do tmpdir
+            save_tracking_data(tmpdir, bundle)
+            loaded = load_tracking_data(tmpdir)
+            @test validate_tracking_data(loaded)
+            @test nrow(loaded.player_tracking) == nrow(bundle.player_tracking)
+            @test nrow(loaded.player_advanced) == nrow(bundle.player_advanced)
+            @test nrow(loaded.team_stats) == nrow(bundle.team_stats)
+            @test loaded.team_stats.off_rating == bundle.team_stats.off_rating
+        end
+    end
 end

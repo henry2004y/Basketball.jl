@@ -2,6 +2,7 @@ using Test
 using Aqua
 using Basketball
 using Basketball.Shooting
+using Basketball.Possession
 using DataFrames
 using Random
 using Statistics
@@ -15,4 +16,6 @@ using Statistics
     include("test_shooting_diagnostics.jl")
     include("test_shooting_models.jl")
     include("test_shooting_plots.jl")
+    include("test_possession_models.jl")
+    include("test_possession_plots.jl")
 end

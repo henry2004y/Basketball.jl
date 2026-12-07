@@ -8,6 +8,7 @@ const REPO_ROOT = normpath(joinpath(@__DIR__, ".."))
 include("theme.jl")
 include("index.jl")
 include(joinpath(REPO_ROOT, "articles", "shooting", "page.jl"))
+include(joinpath(REPO_ROOT, "articles", "possession", "page.jl"))
 
 struct ArticleMeta
     slug::String
@@ -31,6 +32,16 @@ function registered_articles()
             "Revisiting a decade-old HoopChina question with 29 seasons of NBA data, Binomial GLMMs, survivorship-bias decomposition, Age vs. Experience modeling, and Empirical Bayes career improver rankings.",
             "用近 30 年 NBA 完整赛季数据与二项广义线性混合效应模型（Binomial GLMM），重新检验十年前在虎扑提出的问题：排除幸存者偏差与时代漂移后，职业球员的罚球与三分究竟能否练出来？",
             shooting_page,
+        ),
+        ArticleMeta(
+            "possession",
+            "Topic 2 · Possession & Ball Movement",
+            "专题二 · 控球分配与进攻火力",
+            "Ball-Dominant Stars vs. Multi-Player Synergy: Which Style Wins Games? (2013–2026)",
+            "单核大包大揽 vs. 多人协同：哪种模式能赢球？（2013–2026）",
+            "Testing heliocentric possession dominance against five-man ball movement across 13 NBA optical tracking seasons using Four Factors decomposition, talent-controlled LMMs, Mundlak within-star regressions, and 13 championship profiles.",
+            "基于 2013–2026 年共 13 个赛季的 NBA 光学追踪与球队高阶数据，通过四要素拆解、控制球星天赋的混合效应模型、Mundlak 同球星纵向检验与 13 支总冠军档案，回答“一人长持球”与“多传球协同”谁更能带来进攻火力与胜利。",
+            possession_page,
         ),
     ]
 end

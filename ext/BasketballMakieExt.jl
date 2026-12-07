@@ -2,6 +2,7 @@ module BasketballMakieExt
 
 using Basketball
 using Basketball.Shooting
+using Basketball.Possession
 using DataFrames
 using LogExpFunctions
 using Makie
@@ -61,5 +62,6 @@ function basketball_theme()
 end
 
 include("shooting_plots.jl")
+include("possession_plots.jl")
 
 end # module BasketballMakieExt

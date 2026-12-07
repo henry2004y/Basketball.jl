@@ -9,6 +9,7 @@ using MixedModels
 using Statistics
 using StatsBase
 using StatsModels
+import ..Basketball: fixed_effects_table
 
 export ShootingModelResult,
     metric_columns,

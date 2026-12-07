@@ -25,17 +25,30 @@ export canonical_schema,
     import_bref_csv,
     default_cache_dir,
     fetch_nba_seasons,
-    simulate_shooting_careers
+    simulate_shooting_careers,
+    fetch_nba_tracking_data,
+    save_tracking_data,
+    load_tracking_data,
+    validate_tracking_data,
+    simulate_possession_seasons
 
 # Topic submodules
-export Shooting
+export Shooting,
+    Possession
+
+# Shared generic method stub implemented across topic submodules
+function fixed_effects_table end
 
 include("data/schema.jl")
 include("data/io.jl")
 include("data/fetch.jl")
 include("data/simulate.jl")
+include("data/tracking.jl")
 
 # Topic 1: Longitudinal NBA Shooting Improvement Analysis
 include("topics/shooting/Shooting.jl")
+
+# Topic 2: Ball-Handler Possession Time vs. Team Offense & Winning
+include("topics/possession/Possession.jl")
 
 end # module Basketball
