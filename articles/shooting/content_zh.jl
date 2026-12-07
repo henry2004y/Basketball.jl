@@ -461,7 +461,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "回望十年前在虎扑写下的那篇旧文，今天的统计结论既印证了当年的直觉，也修正了其中的细节：NBA 投篮确实是可以练出来的技术。这种进步高度集中在进入联盟的前 3 到 5 年（符合技能习得的对数规律），经受住了幸存者筛选、过度离散、时代漂移与出手量变化的层层检验，并同步体现在罚球线与三分线外。但与此同时，它绝非单向必然——普通球员的真实生涯净提升大约在 +2% 到 +4% 之间；右尾站着像贾森·基德（Jason Kidd）、科怀·伦纳德（Kawhi Leonard）与布鲁克·洛佩斯（Brook Lopez）那样改写职业标签的传奇，而左尾的巨星退步案例也提醒我们，投篮手感同样脆弱，需要终生维护。",
         ),
         DOM.div(
-            "# 一键运行完整测试、重算统计模型并导出双语网站：\n" *
+            "# 运行完整测试、重算统计模型并导出双语网站：\n" *
                 "julia --project=. -e 'using Pkg; Pkg.test()'\n" *
                 "julia --project=articles articles/shooting/run.jl\n" *
                 "julia --project=site site/build.jl",

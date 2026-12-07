@@ -506,7 +506,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "Looking back at that HoopChina post from ten years ago, today's statistical verdict both confirms the original intuition and refines the details: NBA shooting genuinely is a trainable skill. Improvement is concentrated in Years 1 through 5 (following the logarithmic law of skill acquisition), withstands controls for survivorship selection, overdispersion, era drift, and shot volume, and shows up both at the free-throw line and beyond the arc. At the same time, it is never automatic or strictly one-directional — a typical player's true net career gain is roughly +2% to +4%, with legends like Jason Kidd, Kawhi Leonard, and Brook Lopez rewriting their scouting labels in the right tail, while the superstar declines in the lower tail remind us that shooting touch is equally fragile and requires lifelong maintenance.",
         ),
         DOM.div(
-            "# Reproduce this entire study and bilingual site from scratch:\n" *
+            "# Run unit tests, recompute statistical models, and build the bilingual site:\n" *
             "julia --project=. -e 'using Pkg; Pkg.test()'\n" *
             "julia --project=articles articles/shooting/run.jl\n" *
             "julia --project=site site/build.jl",

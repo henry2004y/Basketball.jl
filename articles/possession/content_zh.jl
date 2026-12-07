@@ -453,7 +453,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("平均每次触球停留秒数"),
             "分成三类（表 4 与图 5），就能回答一个关键战术误区：“团队配合是不是意味着没有核心？”完全不是！以尼古拉·约基奇、多曼塔斯·萨博尼斯为代表的",
             DOM.strong("快传轴心（Quick-Touch Hub）"),
-            "虽然也是全队进攻绝对核心，但平均每次触球仅 $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) 秒、场均累计持球只有 $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) 分钟——不到大核持球流派（$(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) 分钟）的一半——却同样带动球队打出了 $(_poss_fmt_num(arch_hub["team_r_ortg_mean"]; signed = true)) 的相对进攻效率与 ",
+            "虽然也是全队进攻绝对核心，但平均每次触球仅 $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) 秒、场均累计持球只有 $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) 分钟（不到大核持球流派 $(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) 分钟的一半），却同样带动球队打出了 $(_poss_fmt_num(arch_hub["team_r_ortg_mean"]; signed = true)) 的相对进攻效率与 ",
             DOM.strong(_poss_fmt_pct(arch_hub["team_w_pct_mean"])),
             " 的团队胜率，几乎追平大核流派（$(_poss_fmt_pct(arch_hel["team_w_pct_mean"]))），并明显高于停留在中间地带的均衡控卫群（$(_poss_fmt_pct(arch_bal["team_w_pct_mean"]))）。",
         ),
@@ -650,7 +650,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("2025 雷霆（亚历山大 6.64 分钟，第 73 百分位）"),
             " 与 ",
             DOM.strong("2026 尼克斯（布伦森 8.00 分钟，第 100 百分位，季后赛 rORtg 大涨 +6.45）"),
-            " 证明，当持球核心具备极低失误率、超强中距离惩罚与五外空间配置时，现代高持球后卫同样有能力攻克季后赛高墙——只是从十余年的概率分布来看，这条道路依然属于万里挑一的高难度例外，而不是普遍可复制的夺冠公式。",
+            " 证明，当持球核心具备极低失误率、超强中距离惩罚与五外空间配置时，现代高持球后卫同样有能力攻克季后赛高墙。只是从十余年的概率分布来看，这条道路依然属于万里挑一的高难度例外，而不是普遍可复制的夺冠公式。",
         ),
         data_table(
             ["夺冠年份", "球队", "头号持球手", "RS 控球时长 (分位)", "RS HHI", "RS 传球数 (分位)", "RS rORtg", "PO rORtg", "季后赛变化"],
@@ -660,9 +660,9 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
     ]
 
     sec8 = [
-        DOM.h2("八、研究局限与给球场实践者的启示"),
+        DOM.h2("八、研究局限与启示"),
         DOM.p(
-            "本研究基于赛季汇总的光学追踪面板，有两点统计边界需要坦诚说明：第一，常规赛中少数球队在赛季中期发生交易（本样本共 $(ds["n_rs_traded_top1"]) 支），虽然我们已按球队总出场时间对追踪加总做了比例缩放，并验证剔除这批样本后结论不变，但仍无法替代回合级（Play-by-Play）的精确在场阵容追踪；第二，场均控球时间（",
+            "本研究基于赛季汇总的光学追踪面板，有两点统计边界需要说明：第一，常规赛中少数球队在赛季中期发生交易（本样本共 $(ds["n_rs_traded_top1"]) 支），虽然我们已按球队总出场时间对追踪加总做了比例缩放，并验证剔除这批样本后结论不变，但仍无法替代回合级（Play-by-Play）的精确在场阵容追踪；第二，场均控球时间（",
             tex("\\mathrm{TOP}"),
             "）记录的是持球总时长，无法直接把“高水平有球威胁吸引包夹后分球”与“盲目粘球单打”在单回合层面上完全切开。这也是为什么我们需要结合单次触球时长（",
             tex("\\mathrm{Sec/Touch}"),
@@ -678,7 +678,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             kind = :verdict,
         ),
         DOM.div(
-            "# 一键运行完整测试、重算 2014–2026 真实追踪模型并导出双语网站：\n" *
+            "# 运行完整测试、重算 2014–2026 真实追踪模型并导出双语网站：\n" *
                 "julia --project=. -e 'using Pkg; Pkg.test()'\n" *
                 "julia --project=articles articles/possession/run.jl\n" *
                 "julia --project=site site/build.jl",

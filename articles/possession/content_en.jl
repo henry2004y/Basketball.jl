@@ -409,7 +409,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("average seconds per touch"),
             " (Table 4 & Figure 5) reveals that ",
             DOM.strong("Quick-Touch Hubs"),
-            " like Nikola Jokić and Domantas Sabonis average just $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) seconds per touch and $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) minutes of possession—less than half the clock time of Heliocentric stars ($(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) min)—while generating virtually identical team win percentages (",
+            " like Nikola Jokić and Domantas Sabonis average just $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) seconds per touch and $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) minutes of possession (less than half the clock time of Heliocentric stars at $(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) min), while generating virtually identical team win percentages (",
             DOM.strong(_poss_fmt_pct(arch_hub["team_w_pct_mean"])),
             " vs. $(_poss_fmt_pct(arch_hel["team_w_pct_mean"]))) and outperforming mid-tempo Balanced Creators ($(_poss_fmt_pct(arch_bal["team_w_pct_mean"]))).",
         ),
@@ -604,7 +604,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("2025 Oklahoma City (Shai Gilgeous-Alexander, 6.64 min, 73rd pctile)"),
             " and ",
             DOM.strong("2026 New York (Jalen Brunson, 8.00 min, 100th pctile, +6.45 playoff rORtg surge)"),
-            " proved that elite low-turnover ball-handlers flanked by modern five-out spacing can also conquer the postseason—though historically they remain rare exceptions rather than the baseline championship template.",
+            " proved that elite low-turnover ball-handlers flanked by modern five-out spacing can also conquer the postseason. Historically, however, they remain rare exceptions rather than the baseline championship template.",
         ),
         data_table(
             ["Season", "Team", "Primary Handler", "RS TOP (Pctile)", "RS HHI", "RS Passes (Pctile)", "RS rORtg", "PO rORtg", "PO Delta"],
@@ -614,7 +614,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
     ]
 
     sec8 = [
-        DOM.h2("8. Limitations & Practical Basketball Takeaways"),
+        DOM.h2("8. Limitations & Takeaways"),
         DOM.p(
             "Two scope boundaries warrant note. First, seasonal tracking totals attribute traded players' full-season counts to their final team (affecting $(ds["n_rs_traded_top1"]) regular-season team leaders); while we scaled team totals by team minutes and verified that excluding traded-leader seasons preserves our regression results, play-by-play lineup tracking remains finer-grained. Second, time of possession (",
             tex("\\mathrm{TOP}"),
@@ -632,7 +632,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             kind = :verdict,
         ),
         DOM.div(
-            "# Re-run unit tests, recompute 2014–2026 tracking models, and build the bilingual site:\n" *
+            "# Run unit tests, recompute 2014–2026 tracking models, and build the bilingual site:\n" *
                 "julia --project=. -e 'using Pkg; Pkg.test()'\n" *
                 "julia --project=articles articles/possession/run.jl\n" *
                 "julia --project=site site/build.jl",
