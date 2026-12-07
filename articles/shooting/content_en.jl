@@ -390,13 +390,13 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             caption = "Table 3: Top Empirical Bayes NBA Free Throw career improvers (shrunk Year 1 → Year 8 gain among qualified multi-season careers).",
         ),
         DOM.p(
-            "To make the model's individual trajectories tangible, Figure 6 displays nine iconic NBA legends spanning eras and archetypes — Stephen Curry, LeBron James, Kevin Durant, Michael Jordan, Kobe Bryant, Kawhi Leonard, Shaquille O'Neal, Allen Iverson, and Yao Ming. Together they capture the full spectrum of NBA shooting development: all-time sharpshooters like Curry, Durant, and Bryant polishing already-elite baselines; major climbers like Leonard, Iverson, and Yao Ming achieving tier-jumping leaps; LeBron James holding a remarkably flat line for over two decades; and Shaquille O'Neal illustrating the declining tail.",
+            "To make the model's individual trajectories tangible, Figure 6 displays nine iconic NBA legends spanning eras and archetypes — Stephen Curry, LeBron James, Kevin Durant, Tracy McGrady, Kobe Bryant, Kawhi Leonard, Shaquille O'Neal, Allen Iverson, and Yao Ming. Together they capture the full spectrum of NBA shooting development: all-time sharpshooters like Curry, Durant, and Bryant polishing already-elite baselines; major climbers like Leonard, Iverson, and Yao Ming achieving tier-jumping leaps; LeBron James holding a remarkably flat line for over two decades; and Shaquille O'Neal illustrating the declining tail.",
         ),
         figure_block(
             joinpath(fig_dir, "fig6_player_trajectories_ft.svg");
             number = "Figure 6",
             title = "Nine NBA Legends: Seasonal FT% vs. GLMM True-Skill Trajectories (1996–2025)",
-            caption = "Raw seasonal FT% (bubbles sized by FTA, $(tex("\\pm 1")) binomial SE bars), with the red line showing each player's random-slope GLMM true-skill curve. Note: Because the sample begins in 1996–97, Michael Jordan's panel reflects his final two championship seasons with Chicago and his Washington stint (4 seasons total).",
+            caption = "Raw seasonal FT% (bubbles sized by FTA, $(tex("\\pm 1")) binomial SE bars), with the red line showing each player's random-slope GLMM true-skill curve.",
         ),
     ]
 

@@ -156,7 +156,7 @@ function run_shooting_study(;
         "Stephen Curry",
         "LeBron James",
         "Kevin Durant",
-        "Michael Jordan",
+        "Tracy McGrady",
         "Kobe Bryant",
         "Kawhi Leonard",
         "Shaquille O'Neal",
@@ -174,7 +174,7 @@ function run_shooting_study(;
         fig6_players;
         metric = :ft,
         max_experience = 22,
-        size = (1100, 840),
+        size = (1240, 980),
         title = "Nine NBA Legends: Seasonal FT% vs. GLMM True-Skill Trajectory (1996–2025)",
     )
     save_figure_svg(fig6, joinpath(fig_dir, "fig6_player_trajectories_ft"))
@@ -197,7 +197,7 @@ function run_shooting_study(;
         fig8_players;
         metric = :ft,
         max_experience = 20,
-        size = (1080, 640),
+        size = (1240, 720),
         title = "Two Tails of Shooting Development: Iconic Improvers (Top) vs. Notable Decliners (Bottom)",
     )
     save_figure_svg(fig8, joinpath(fig_dir, "fig8_extremes_case_studies"))

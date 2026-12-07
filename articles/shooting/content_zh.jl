@@ -345,13 +345,13 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             caption = "表 3：基于经验贝叶斯随机斜率模型评出的 NBA 生涯罚球进步榜（剔除低出手小样本干扰）。",
         ),
         DOM.p(
-            "为了让模型拟合曲线更直观，图 6 选取了九位不同时代与技术类型的传奇球星——斯蒂芬·库里（Stephen Curry）、勒布朗·詹姆斯（LeBron James）、凯文·杜兰特（Kevin Durant）、迈克尔·乔丹（Michael Jordan）、科比·布莱恩特（Kobe Bryant）、科怀·伦纳德（Kawhi Leonard）、沙奎尔·奥尼尔（Shaquille O'Neal）、阿伦·艾弗森（Allen Iverson）与姚明（Yao Ming）——对比他们原始的单季罚球表现与 GLMM 拟合曲线。一张图就能看出全联盟的丰富光谱：像库里、杜兰特、科比这样顶尖射手仍在高位稳步精进；伦纳德、艾弗森与姚明实现了跨越档位的显著跃升；詹姆斯二十余年几乎保持一条平稳水平线；而奥尼尔则呈现出向下的退步曲线。",
+            "为了让模型拟合曲线更直观，图 6 选取了九位不同时代与技术类型的传奇球星——斯蒂芬·库里（Stephen Curry）、勒布朗·詹姆斯（LeBron James）、凯文·杜兰特（Kevin Durant）、特雷西·麦克格雷迪（Tracy McGrady）、科比·布莱恩特（Kobe Bryant）、科怀·伦纳德（Kawhi Leonard）、沙奎尔·奥尼尔（Shaquille O'Neal）、阿伦·艾弗森（Allen Iverson）与姚明（Yao Ming）——对比他们原始的单季罚球表现与 GLMM 拟合曲线。一张图就能看出全联盟的丰富光谱：像库里、杜兰特、科比这样顶尖射手仍在高位稳步精进；伦纳德、艾弗森与姚明实现了跨越档位的显著跃升；詹姆斯二十余年几乎保持一条平稳水平线；而奥尼尔则呈现出向下的退步曲线。",
         ),
         figure_block(
             joinpath(fig_dir, "fig6_player_trajectories_ft.svg");
             number = "图 6",
             title = "九位 NBA 传奇球星：原始单季罚球 vs. GLMM 真实技术曲线（1996–2025）",
-            caption = "散点为原始单季罚球命中率（气泡面积反映罚球出手数，误差棒为 $(tex("\\pm 1")) 二项标准误），红线为随机斜率 GLMM 拟合的个体真实技术曲线。注：本数据集起点为 1996–97 赛季，因此迈克尔·乔丹（Michael Jordan）展示的是其公牛后两冠与奇才时期共 4 个赛季的数据。",
+            caption = "散点为原始单季罚球命中率（气泡面积反映罚球出手数，误差棒为 $(tex("\\pm 1")) 二项标准误），红线为随机斜率 GLMM 拟合的个体真实技术曲线。",
         ),
     ]
 
