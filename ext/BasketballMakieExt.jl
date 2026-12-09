@@ -3,6 +3,7 @@ module BasketballMakieExt
 using Basketball
 using Basketball.Shooting
 using Basketball.Possession
+using Basketball.HotHand
 using DataFrames
 using LogExpFunctions
 using Makie
@@ -63,5 +64,6 @@ end
 
 include("shooting_plots.jl")
 include("possession_plots.jl")
+include("hothand_plots.jl")
 
 end # module BasketballMakieExt

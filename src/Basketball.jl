@@ -30,11 +30,17 @@ export canonical_schema,
     save_tracking_data,
     load_tracking_data,
     validate_tracking_data,
-    simulate_possession_seasons
+    simulate_possession_seasons,
+    fetch_nba_pbp_shots,
+    validate_pbp_shots,
+    save_pbp_shots,
+    load_pbp_shots,
+    simulate_hothand_season
 
 # Topic submodules
 export Shooting,
-    Possession
+    Possession,
+    HotHand
 
 # Shared generic method stub implemented across topic submodules
 function fixed_effects_table end
@@ -44,11 +50,15 @@ include("data/io.jl")
 include("data/fetch.jl")
 include("data/simulate.jl")
 include("data/tracking.jl")
+include("data/pbp.jl")
 
 # Topic 1: Longitudinal NBA Shooting Improvement Analysis
 include("topics/shooting/Shooting.jl")
 
 # Topic 2: Ball-Handler Possession Time vs. Team Offense & Winning
 include("topics/possession/Possession.jl")
+
+# Topic 3: Hot Hand & Shooting Streaks Analysis
+include("topics/hothand/HotHand.jl")
 
 end # module Basketball

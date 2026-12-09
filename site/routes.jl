@@ -9,6 +9,7 @@ include("theme.jl")
 include("index.jl")
 include(joinpath(REPO_ROOT, "articles", "shooting", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "possession", "page.jl"))
+include(joinpath(REPO_ROOT, "articles", "hothand", "page.jl"))
 
 struct ArticleMeta
     slug::String
@@ -42,6 +43,16 @@ function registered_articles()
             "Testing heliocentric possession dominance against five-man ball movement across 13 NBA optical tracking seasons using Four Factors decomposition, talent-controlled LMMs, Mundlak within-star regressions, and 13 championship profiles.",
             "基于 2013–2026 年共 13 个赛季的 NBA 光学追踪与球队高阶数据，通过四要素拆解、控制球星天赋的混合效应模型、Mundlak 同球星纵向检验与 13 支总冠军档案，回答“一人长持球”与“多传球协同”谁更能带来进攻火力与胜利。",
             possession_page,
+        ),
+        ArticleMeta(
+            "hothand",
+            "Topic 3 · The Hot Hand & Shooting Streaks",
+            "专题三 · 投篮手感与热手效应",
+            "Is the Shooting \"Hot Hand\" Real, or Just Randomness? A 2024–25 NBA Play-by-Play Study",
+            "投篮“手感”真的存在，还是统计随机幻觉？基于 2024–25 NBA 逐球数据的实证检验",
+            "Testing the Hot Hand across 273,047 shots from the 2024–25 NBA season using Miller–Sanjurjo debiasing, pre-shot xFG models, free-throw CMH pairing, 21-point Gauss–Hermite overdispersion, 2-state HMMs, and Curry vs. Giannis case studies.",
+            "基于 2024–25 赛季 NBA 全部 273,047 次逐球出手数据，结合 Miller–Sanjurjo 有限样本去偏、出手前 xFG 预期命中率、罚球组内配对检验、21 点 Gauss–Hermite 场间波动与两状态 HMM 模型，并深度剖析库里与字母哥个案。",
+            hothand_page,
         ),
     ]
 end

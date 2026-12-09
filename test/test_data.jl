@@ -134,4 +134,27 @@
             @test loaded.team_stats.off_rating == bundle.team_stats.off_rating
         end
     end
+
+    @testset "Play-by-Play Shot Simulation & Parquet Round-Trip" begin
+        rng = MersenneTwister(321)
+        shots = simulate_hothand_season(; n_players = 12, n_games_per_player = 10, rng = rng)
+        @test validate_pbp_shots(shots)
+        @test any(==("Stephen Curry"), shots.player_name)
+        @test any(==("Giannis Antetokounmpo"), shots.player_name)
+        @test any(==(1), shots.points_attempted)
+        @test any(==(2), shots.points_attempted)
+        @test any(==(3), shots.points_attempted)
+
+        mktempdir() do tmpdir
+            pq = joinpath(tmpdir, "pbp_shots.parquet")
+            save_pbp_shots(pq, shots)
+            @test isfile(pq)
+            loaded = load_pbp_shots(pq)
+            @test validate_pbp_shots(loaded)
+            @test nrow(loaded) == nrow(shots)
+            @test loaded.made == shots.made
+            @test loaded.points_attempted == shots.points_attempted
+            @test loaded.player_name == shots.player_name
+        end
+    end
 end

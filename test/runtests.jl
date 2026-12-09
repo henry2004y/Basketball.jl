@@ -3,6 +3,7 @@ using Aqua
 using Basketball
 using Basketball.Shooting
 using Basketball.Possession
+using Basketball.HotHand
 using DataFrames
 using Random
 using Statistics
@@ -18,4 +19,6 @@ using Statistics
     include("test_shooting_plots.jl")
     include("test_possession_models.jl")
     include("test_possession_plots.jl")
+    include("test_hothand_models.jl")
+    include("test_hothand_plots.jl")
 end
