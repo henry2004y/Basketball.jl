@@ -155,7 +155,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
     sec1 = DOM.section(
         DOM.h2("1. Why Both Intuition and Naive Statistics Get Fooled"),
         DOM.p(
-            "The Hot Hand is famous in modern statistics because two opposing traps collide at once. The first is human intuition underestimating random clustering: even for a shooter whose true hit probability never budges from the $(ds["season_label"]) league average of $(_hh_fmt_pct(ds["league_fg_pct"])), a 20-shot game produces at least one streak of 3+ consecutive makes $(_hh_fmt_pct(rs_20_3["prob_make_streak"])) of the time and a 4+ make streak $(_hh_fmt_pct(rs_20_4["prob_make_streak"])) of the time; in a 25-shot game, a 4-make streak appears nearly half the time ($(_hh_fmt_pct(rs_25_4["prob_make_streak"]))) purely from coin-flip variance. Counting cold streaks too, a 20-shot game contains a 4-make or 4-miss run $(_hh_fmt_pct(rs_20_4["prob_either_streak"])) of the time.",
+            "The Hot Hand is famous in modern statistics because of two opposing traps. The first is human intuition underestimating random clustering: even for a shooter whose true hit probability never budges from the $(ds["season_label"]) league average of $(_hh_fmt_pct(ds["league_fg_pct"])), a 20-shot game produces at least one streak of 3+ consecutive makes $(_hh_fmt_pct(rs_20_3["prob_make_streak"])) of the time and a 4+ make streak $(_hh_fmt_pct(rs_20_4["prob_make_streak"])) of the time; in a 25-shot game, a 4-make streak appears nearly half the time ($(_hh_fmt_pct(rs_25_4["prob_make_streak"]))) purely from coin-flip variance. Counting cold streaks too, a 20-shot game contains a 4-make or 4-miss run $(_hh_fmt_pct(rs_20_4["prob_either_streak"])) of the time.",
         ),
         DOM.p(
             "The second trap is the counter-intuitive theorem proved by Miller and Sanjurjo (2018, Econometrica). In 1985, Gilovich, Vallone, and Tversky compared sample shooting percentages following makes versus misses and famously declared the hot hand a fallacy. Miller and Sanjurjo proved that in a finite i.i.d. sequence of length ",
@@ -164,7 +164,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             tex("k"),
             " makes induces a strict downward selection bias below true ",
             tex("p"),
-            " In our Monte Carlo demonstration at ",
+            ". In our Monte Carlo demonstration at ",
             tex("p"),
             " = $(_hh_fmt_pct(ms_n10_k1["true_p"])), a 10-shot i.i.d. sequence yields an expected naive contrast ",
             tex("\\hat{P}(\\text{Hit} \\mid +1) - \\hat{P}(\\text{Hit} \\mid -1)"),
@@ -181,6 +181,16 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             number = "Figure 1",
             title = "Streaks Under Pure Chance and the Miller–Sanjurjo Finite-Sample Bias",
             caption = "Panel A: Probability of observing a 3–6 make streak in one game under an i.i.d. $(_hh_fmt_pct(ms_n10_k1["true_p"])) shooter. Panel B: Expected naive conditional contrast under the same i.i.d. null, alongside exact within-sequence permutation debiasing.",
+        ),
+        callout_box(
+            "Intuition Check: Why Does a 3-Flip Fair Coin Average 41.7%?",
+            [
+                "A fair coin does not actually lose accuracy after heads (its true next-flip probability is always 50%). Rather, computing a conditional proportion within each short sequence and averaging across sequences introduces weighting distortion. With 3 fair coin flips (1 = make, 0 = miss), 6 of the 8 equally likely outcomes contain at least one flip immediately following a 1: 1,1,1 gives 100% (2/2), 1,1,0 gives 50% (1/2), 1,0,1, 1,0,0, and 0,1,0 each give 0% (0/1), and 0,1,1 gives 100% (1/1). Averaging those 6 sequences yields " *
+                tex("(100\\% + 50\\% + 0\\% + 0\\% + 100\\% + 0\\%) / 6 \\approx 41.7\\% < 50\\%") *
+                ". Because streaks pack multiple opportunities into one denominator while make-then-miss sequences get full single-sequence weight at 0%, post-miss accuracy symmetrically averages 58.3%, creating a spurious -16.7% contrast on a fair coin.",
+                "Importantly, fixing this mathematical bias simply re-zeroes the measuring ruler—it does not guarantee a hot hand in every setting. When Miller and Sanjurjo (2018) re-analyzed the original 1985 unguarded shooting-experiment data after removing this negative bias, a modest positive hot hand emerged (matching our NBA free-throw finding in Section 2). In live NBA field goals with active defensive closeouts and Heat Checks, however, the league-wide net sequential effect remains near zero even on a perfectly calibrated ruler.",
+            ];
+            kind = :insight,
         ),
     )
 

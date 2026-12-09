@@ -100,7 +100,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "每个打过球的人都熟悉那种感觉：有时连中几球后仿佛进入了“Zone”状态，篮筐像大海一样宽广；有时却怎么投都砸筐而出。基于 $(ds["season_label"]) 赛季 NBA 常规赛全部 $(_hh_fmt_int(ds["n_games"])) 场比赛、$(_hh_fmt_int(ds["n_total_shots"])) 次逐球出手记录，我们结合 Miller–Sanjurjo 有限样本去偏检验、仅基于出手前信息的预期命中率（",
             tex("\\widehat{\\text{xFG}}"),
-            "）模型、21 点 Gauss–Hermite 场间波动估计与两状态隐马尔可夫（HMM）模型，对“热手效应”做一次彻底的统计检验。";
+            "）模型、21 点 Gauss–Hermite 场间波动估计与两状态隐马尔可夫（HMM）模型，对“热手效应”做一次仔细的统计检验。";
             class = "article-subtitle",
         ),
         DOM.div(
@@ -172,10 +172,10 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec1 = DOM.section(
         DOM.h2("1. 为什么直觉和“朴素统计”都会同时骗人？"),
         DOM.p(
-            "研究“热手效应（Hot Hand）”之所以在统计学史上极具戏剧性，是因为两股截然相反的认知陷阱恰好在这里迎面相撞。第一重陷阱来自人类直觉对“聚类”的低估：在一个完全独立同分布（i.i.d.）的伯努利投篮过程里，即便每次命中率恒定在 $(_hh_fmt_pct(ds["league_fg_pct"]))（$(ds["season_label"]) 赛季全联盟平均运动战命中率），只要一名球员单场出手 20 次，他出现至少一次“连续 3 球命中”的概率就高达 $(_hh_fmt_pct(rs_20_3["prob_make_streak"]))，出现“连续 4 球命中”的概率也达到 $(_hh_fmt_pct(rs_20_4["prob_make_streak"]))；若出手 25 次，出现 4 连中的纯随机概率更是接近一半（$(_hh_fmt_pct(rs_25_4["prob_make_streak"]))）。如果把连续打铁也算进来，20 投比赛里经历至少一次 4 连中或 4 连铁的概率高达 $(_hh_fmt_pct(rs_20_4["prob_either_streak"]))。",
+            "研究“热手效应（Hot Hand）”之所以在统计学史上极具戏剧性，是因为两个截然相反的认知陷阱。第一重陷阱来自人类直觉对“聚类”的低估：在一个完全独立同分布（i.i.d.）的伯努利投篮过程里，即便每次命中率恒定在 $(_hh_fmt_pct(ds["league_fg_pct"]))（$(ds["season_label"]) 赛季全联盟平均运动战命中率），只要一名球员单场出手 20 次，他出现至少一次“连续 3 球命中”的概率就高达 $(_hh_fmt_pct(rs_20_3["prob_make_streak"]))，出现“连续 4 球命中”的概率也达到 $(_hh_fmt_pct(rs_20_4["prob_make_streak"]))；若出手 25 次，出现 4 连中的纯随机概率更是接近一半（$(_hh_fmt_pct(rs_25_4["prob_make_streak"]))）。如果把连续打铁也算进来，20 投比赛里经历至少一次 4 连中或 4 连铁的概率高达 $(_hh_fmt_pct(rs_20_4["prob_either_streak"]))。",
         ),
         DOM.p(
-            "第二重陷阱则来自反直觉的数学定理——Miller 与 Sanjurjo（2018）在《Econometrica》证明的“有限样本选择偏差”。1985 年心理学家 Gilovich、Vallone 与 Tversky 曾计算球员连中后与连铁后的样本条件命中率差值，发现未见显著提升从而提出“热手谬误”。但 Miller 与 Sanjurjo 指出：在长度有限为 ",
+            "第二重陷阱则来自反直觉的数学定理。Miller 与 Sanjurjo（2018）在《Econometrica》证明的“有限样本选择偏差”。1985 年心理学家 Gilovich、Vallone 与 Tversky 曾计算球员连中后与连铁后的样本条件命中率差值，发现未见显著提升从而提出“热手谬误”。但 Miller 与 Sanjurjo 指出：在长度有限为 ",
             tex("n"),
             " 的纯随机独立序列中，若只挑出“前面刚连续发生 ",
             tex("k"),
@@ -195,7 +195,17 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig1_miller_sanjurjo"]);
             number = "图 1",
             title = "纯随机连中概率与 Miller–Sanjurjo 有限样本选择偏差",
-            caption = "左图：在纯随机独立伯努利过程下（恒定命中率 $(_hh_fmt_pct(ms_n10_k1["true_p"]))），单场 10–25 次出手自然出现 3–6 连中的概率。右图：同一无手感过程中，直接计算连中后与连铁后样本条件命中率之差会产生系统性负偏差，而单场内部置换去偏后严格回归零线。",
+            caption = "左图：在纯随机独立伯努利过程下（恒定命中率 $(_hh_fmt_pct(ms_n10_k1["true_p"]))），单场 10–25 次出手自然出现 3–6 连中的概率。右图：在同样的纯随机投篮过程下，直接计算连中后与连铁后样本条件命中率之差会产生系统性负偏差，而单场内部置换去偏后严格回归零线。",
+        ),
+        callout_box(
+            "直觉演示：为什么抛 3 次公平硬币，竟然会算出 41.7%？",
+            [
+                "并不是连中后下一球真的变不准了（公平硬币下一次永远是 50%），而是“先在每场内算条件命中率、再跨场取平均”的算法本身有权重扭曲。以抛 3 次公平硬币（1 = 命中，0 = 投丢）为例，共有 8 种等可能序列；其中有 6 种存在“紧跟在 1 后面”的机会：1,1,1 算得 100%（2/2），1,1,0 算得 50%（1/2），1,0,1、1,0,0 与 0,1,0 均算得 0%（0/1），0,1,1 算得 100%（1/1）。这 6 种有效场次的平均值为 " *
+                tex("(100\\% + 50\\% + 0\\% + 0\\% + 100\\% + 0\\%) / 6 \\approx 41.7\\% < 50\\%") *
+                "！原因在于：连进的序列把两次机会挤在同一场里分摊了权重，而“进完就丢”则独享一整场的 0% 权重；对称地，“投丢后下一球”会算出 58.3%，一低一高相减竟凭空制造出 -16.7% 的负假象。",
+                "需要注意的是：修正这一数学偏差只是“把失准的统计尺子重新归零”，并不代表修正后就一定能测出热手效应。当 Miller 与 Sanjurjo（2018）用去偏方法重新检验 1985 年无防守定点投篮实验数据时，确实发现了原先被负偏差掩盖的温和正手感（与本文第 2 节 NBA 罚球结果一致）；但在有高强度防守调整与 Heat Check 干扰的 NBA 实战运动战投篮中，即便把这把尺子完全归零，全联盟平均的逐球净手感依然接近于零。",
+            ];
+            kind = :insight,
         ),
     )
 
@@ -349,10 +359,10 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "读图提示：为什么图 4A 中 ≥+3 处的原始命中率与预期命中率双双回升？",
             [
                 "这是两股相反力量在不同连中门槛下的此消彼长。在 +1 与 +2 阶段，门槛较低，外线射手与持球手大量进入样本，此时 Heat Check 行为占主导：相比 -1 组（平均距离 $(_hh_fmt_num(sp_m1["mean_dist"])) 英尺、三分占比 $(_hh_fmt_pct(sp_m1["three_pt_rate"]))），+1 与 +2 组的平均出手距离分别拉远至 $(_hh_fmt_num(sp_p1["mean_dist"])) 与 $(_hh_fmt_num(sp_p2["mean_dist"])) 英尺，三分占比跃升至 $(_hh_fmt_pct(sp_p1["three_pt_rate"])) 与 $(_hh_fmt_pct(sp_p2["three_pt_rate"]))，两条曲线因此同步下探。但当门槛提高到 ≥+3 时，跨球员筛选效应压倒了 Heat Check：一名 36% 的纯外线射手连续命中 3 球的概率仅约 " *
-                tex("0.36^3 \\approx 4.7\\%") *
-                "，而一名 65% 的篮下终结型内线连中 3 球的概率高达 " *
-                tex("0.65^3 \\approx 27.5\\%") *
-                "（接近前者的 6 倍）。因此 ≥+3 样本高度富集了更接近篮筐、平时基准命中率更高的终结者，平均出手距离反而回落至 $(_hh_fmt_num(sp_p3["mean_dist"])) 英尺，三分占比回落至 $(_hh_fmt_pct(sp_p3["three_pt_rate"]))，模型预测的预期命中率也随之回升至 $(_hh_fmt_pct(sp_p3["mean_xfg"]; digits = 2))。",
+                    tex("0.36^3 \\approx 4.7\\%") *
+                    "，而一名 65% 的篮下终结型内线连中 3 球的概率高达 " *
+                    tex("0.65^3 \\approx 27.5\\%") *
+                    "（接近前者的 6 倍）。因此 ≥+3 样本高度富集了更接近篮筐、平时基准命中率更高的终结者，平均出手距离反而回落至 $(_hh_fmt_num(sp_p3["mean_dist"])) 英尺，三分占比回落至 $(_hh_fmt_pct(sp_p3["three_pt_rate"]))，模型预测的预期命中率也随之回升至 $(_hh_fmt_pct(sp_p3["mean_xfg"]; digits = 2))。",
                 "这也恰恰说明为什么不能只看图 4A 的蓝线，而必须看图 4B 的净残差：在 ≥+3 处，实际命中率（$(_hh_fmt_pct(sp_p3["raw_fg_pct"]; digits = 2))）与预期命中率（$(_hh_fmt_pct(sp_p3["mean_xfg"]; digits = 2))）几乎完全重合（净残差仅 $(_hh_fmt_pp(100.0 * sp_p3["mean_resid"]))），说明回升反映的是“谁更容易连进 3 球”，而非连中带来了额外的手感红利。对称地，最左侧 ≤-3 处高度富集了外线打铁回合（三分占比 $(_hh_fmt_pct(sp_m3["three_pt_rate"]))），预期命中率因此被拉低至 $(_hh_fmt_pct(sp_m3["mean_xfg"]; digits = 2))。",
             ];
             kind = :insight,
@@ -454,7 +464,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("\\mathcal{N}(0, 1)"),
             " 理论曲线：离散比率仅 ",
             tex("\\hat{\\phi} = $(_hh_fmt_num(od_all["dispersion_ratio"]; digits = 3))"),
-            "（纯随机理论值为 1.000），极端夜（",
+            "（纯随机理论值为 1.000），极端场次（",
             tex("|Z| \\ge 1.96"),
             "）占比 $(_hh_fmt_pct(od_all["frac_gt_2sd"]; digits = 2))，几乎等同于理论值 $(_hh_fmt_pct(od_all["expected_frac_gt_2sd"]; digits = 2))。精确估计的单场状态标准差 ",
             tex("\\hat{\\sigma}_{\\text{game}} = $(_hh_fmt_num(od_all["sigma_game"]; digits = 3))"),
@@ -477,7 +487,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("\\text{LRT} = $(_hh_fmt_num(od_ft["lrt_stat"]))"),
             "，",
             tex("p $(_hh_fmt_pval_eq(od_ft["p_value"]))"),
-            "），相当于在平均罚球命中率 $(_hh_fmt_pct(od_ft["base_pct"])) 附近，正负 1 个标准差的好夜晚/坏夜晚对应 $(_hh_fmt_pp(od_ft["plus_1sd_pp"])) 与 $(_hh_fmt_pp(od_ft["minus_1sd_pp"])) 的真实状态波动。",
+            "），相当于在平均罚球命中率 $(_hh_fmt_pct(od_ft["base_pct"])) 附近，正负 1 个标准差的状态起伏（手热场次与手冷场次）分别对应 $(_hh_fmt_pp(od_ft["plus_1sd_pp"])) 与 $(_hh_fmt_pp(od_ft["minus_1sd_pp"])) 的真实波动。",
         ),
         DOM.p(
             "第二个模型则是直接把“正常（Normal）”与“Zone”写为场内隐马尔可夫状态（两状态 HMM），通过精确对数前向算法联合估计状态转移概率与命中率跃迁幅度。结果同样清晰：无论全部运动战投篮（",
@@ -492,7 +502,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("\\text{LRT} = $(_hh_fmt_num(hmm_3p["lrt_stat"]))"),
             "，",
             tex("p $(_hh_fmt_pval_eq(hmm_3p["p_value"]))"),
-            "），两状态 Zone 模型均未能以统计显著的方式超越无状态零假设。",
+            "），两状态 Zone 模型均未能显著优于不含潜状态的零假设。",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig6_overdispersion_hmm"]);
@@ -506,7 +516,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 tex("\\hat{\\phi} = $(_hh_fmt_num(od_all["dispersion_ratio"]; digits = 3))") *
                 "）。右图：全运动战与三分球的场间标准差 " *
                 tex("\\hat{\\sigma}_{\\text{game}}") *
-                " 接近零且不显著，唯有无防守罚球呈现显著的夜间波动（" *
+                " 接近零且不显著，唯有无防守罚球呈现显著的场间状态波动（" *
                 tex("\\hat{\\sigma}_{\\text{FT}} = $(_hh_fmt_num(od_ft["sigma_game"]; digits = 3)),\\; p $(_hh_fmt_pval_eq(od_ft["p_value"]))") *
                 "）。",
         ),
@@ -588,7 +598,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "• ",
             DOM.strong("高光爆发夜的精确概率解剖"),
-            "：图 8 展示了两人 $(ds["season_label"]) 赛季超额命中数最高的两场代表作——库里在 $(c_hot["game_date"]) 对阵 $(c_hot["opp_team_abbrev"]) 全场 $(c_hot["fgm"])/$(c_hot["fga"])（三分 $(c_hot["fg3m"])/$(c_hot["fg3a"])），比预期 $(_hh_fmt_num(c_hot["expected_makes"]; digits = 1)) 球多进 +$(_hh_fmt_num(c_hot["excess_makes"]; digits = 1)) 球（最长 $(c_hot["max_make_streak"]) 连中）；字母哥在 $(g_hot["game_date"]) 对阵 $(g_hot["opp_team_abbrev"]) 全场 $(g_hot["fgm"])/$(g_hot["fga"])（最长 $(g_hot["max_make_streak"]) 连中），多进 +$(_hh_fmt_num(g_hot["excess_makes"]; digits = 1)) 球。令人警醒的是：即使在",
+            "：图 8 展示了两人 $(ds["season_label"]) 赛季超额命中数最高的两场代表作：库里在 $(c_hot["game_date"]) 对阵 $(c_hot["opp_team_abbrev"]) 全场 $(c_hot["fgm"])/$(c_hot["fga"])（三分 $(c_hot["fg3m"])/$(c_hot["fg3a"])），比预期 $(_hh_fmt_num(c_hot["expected_makes"]; digits = 1)) 球多进 +$(_hh_fmt_num(c_hot["excess_makes"]; digits = 1)) 球（最长 $(c_hot["max_make_streak"]) 连中）；字母哥在 $(g_hot["game_date"]) 对阵 $(g_hot["opp_team_abbrev"]) 全场 $(g_hot["fgm"])/$(g_hot["fga"])（最长 $(g_hot["max_make_streak"]) 连中），多进 +$(_hh_fmt_num(g_hot["excess_makes"]; digits = 1)) 球。令人警醒的是：即使在",
             DOM.strong("没有任何 Zone 状态"),
             "、每球严格独立服从 ",
             tex("\\text{Bernoulli}(\\widehat{\\text{xFG}}_{t})"),
@@ -645,20 +655,20 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "但这并不代表“手感”是一句纯粹的胡话。第一，",
-            DOM.strong("在没有防守博弈的罚球线上，真实存在约 +1.6 至 +2.2 个百分点的短程顺延手感，以及显著的夜间状态波动"),
+            DOM.strong("在没有防守博弈的罚球线上，真实存在约 +1.6% 至 +2.2% 的短程顺延手感，以及显著的场间状态波动"),
             "（",
             tex("\\hat{\\sigma}_{\\text{FT}} = $(_hh_fmt_num(od_ft["sigma_game"]; digits = 3)),\\; p $(_hh_fmt_pval_eq(od_ft["p_value"]))"),
             "）。第二，在运动战中，",
             DOM.strong("三分球命中后因防守立刻贴身而显现负残差（$(_hh_fmt_pp(sub_3p["prev_make_pp"]))），而篮下进攻呈现 $(_hh_fmt_pp(sub_rim["prev_make_pp"])) 的小幅正动量"),
             "。第三，为什么我们平时在野球场或半职业比赛中会比 NBA 球员更强烈地感受到“进入 Zone”？主要有两个原因：其一，NBA 顶级防守者会用换防与夹击",
             DOM.strong("主动抹平"),
-            "进攻手的真实手感红利（Heat Check 与防守加压抵消效应），而在防守松散的业余球场，没有高强度扑防去惩罚连进者的信心膨胀，心理自信、动作微调与空位红利更容易同向叠加；其二，即便没有任何状态起伏，纯随机过程本身就会频繁制造 4–5 连中与“70 场里必现 1 场超级爆发夜”的戏剧性夜晚，而人类大脑天生擅长记住高光连击、忘却平庸序列。",
+            "进攻手的真实手感红利（Heat Check 与防守加压抵消效应），而在防守松散的业余球场，没有高强度扑防去惩罚连进者的信心膨胀，心理自信、动作微调与空位红利更容易同向叠加；其二，即便没有任何状态起伏，纯随机过程本身就会频繁制造 4–5 连中与“70 场里必现 1 场超级爆发”的戏剧性场次，而人类大脑天生擅长记住高光连击、忘却平庸序列。",
         ),
         callout_box(
             "方法论局限与后续扩展方向",
             [
                 "1. 公开 ESPN Play-by-Play 数据包含精确坐标、时间、分差与投篮动作，但不包含光流追踪级的“最近防守人距离”与“剩余进攻时间”，因此外线连中后防守人贴防加紧造成的难度上升，会被部分吸收进负的残差项中。",
-                "2. 本研究聚焦 $(ds["season_label"]) 单个完整常规赛（$(_hh_fmt_int(ds["n_games"])) 场、$(_hh_fmt_int(ds["n_total_shots"])) 次出手）以保证时间一致与可复现速度；若未来接入光学追踪防守人距离数据或扩展至多个赛季，有望进一步把“防守人反应惩罚”与“纯神经肌肉热手”彻底拆开。",
+                "2. 本研究聚焦 $(ds["season_label"]) 单个完整常规赛（$(_hh_fmt_int(ds["n_games"])) 场、$(_hh_fmt_int(ds["n_total_shots"])) 次出手）以保证时间一致与可复现速度；若未来接入光学追踪防守人距离数据或扩展至多个赛季，有望进一步把“防守人反应惩罚”与“纯神经肌肉热手”拆开。",
             ];
             kind = :caution,
         ),
