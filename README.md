@@ -1,44 +1,26 @@
 # Basketball.jl
 
-A unified, topic-grouped Julia research package and bilingual (`中文 | EN`) [`Bonito.jl`](https://github.com/SimonDanisch/Bonito.jl) website for reproducible NBA data science and statistical studies.
+A unified, topic-grouped Julia research package and bilingual (`中文 | EN`) [`Bonito.jl`](https://github.com/SimonDanisch/Bonito.jl) website for reproducible basketball data science and statistical studies.
 
-## Repository Layout
+## Available Studies
 
-```text
-Basketball.jl/
-├── src/
-│   ├── Basketball.jl            # Top-level module & topic submodules
-│   ├── data/                    # Shared Parquet I/O, canonical schema & NBA fetchers
-│   └── topics/
-│       └── shooting/            # Topic 1: Basketball.Shooting (Binomial GLMMs & diagnostics)
-├── ext/
-│   ├── BasketballMakieExt.jl    # Makie / CairoMakie weakdep extension & editorial theme
-│   └── shooting_plots.jl        # Topic 1 publication figures
-├── articles/
-│   ├── Project.toml             # Reproducible study runner environment (Basketball + CairoMakie)
-│   └── shooting/                # Topic 1 runner, committed results.json/SVGs & EN/中文 pages
-├── site/                        # Lightweight Bonito.jl + JSON static site builder & server
-├── .github/workflows/           # GitHub Pages CI deployment (renders site from committed artifacts)
-└── test/                        # Automated unit, parameter-recovery, plot & Aqua tests
-```
+| Topic | Study | Submodule | Runner |
+|---|---|---|---|
+| **1. Shooting Development** | Can NBA Shooting Really Be Improved? A Longitudinal Mixed-Effects Study (1996–2025) | `Basketball.Shooting` | `julia --project=articles articles/shooting/run.jl` |
+| **2. Possession & Ball Movement** | Ball-Dominant Stars vs. Multi-Player Synergy: Which Style Wins Games? (2013–2026) | `Basketball.Possession` | `julia --project=articles articles/possession/run.jl` |
+| **3. The Hot Hand & Shooting Streaks** | Is the Shooting "Hot Hand" Real, or Just Randomness? A 2024–25 NBA Play-by-Play Study | `Basketball.HotHand` | `julia --project=articles articles/hothand/run.jl` |
+| **4. Accuracy Inference & Prediction** | 10 Free Throws in a Row & 5 Straight Threes: Inferring True Shooting Accuracy From Small Samples | `Basketball.Accuracy` | `julia --project=articles articles/accuracy/run.jl` |
+
+Precomputed results (`articles/<topic>/artifacts/results.json`) and vector SVG figures (`articles/<topic>/artifacts/figures/*.svg`) are committed to the repository so the website can be rendered directly without recomputing from scratch. Run any study's runner command above to regenerate its results and figures from raw data (runners also accept local data overrides such as `--parquet=` or `--csv=` where applicable).
 
 ## Quick Start
 
 ### 1. Run the Package Test Suite
-```julia
+```bash
 julia --project=. -e "using Pkg; Pkg.test()"
 ```
 
-### 2. Reproduce Topic 1: *Can NBA Shooting Be Improved? (1996–2025)*
-Precomputed results (`articles/shooting/artifacts/results.json`) and vector SVG figures (`articles/shooting/artifacts/figures/*.svg`) are committed to the repository so the website can be rendered directly without recomputing from scratch. To regenerate them from raw NBA data (`1996–97` through `2024–25`, 13,987 player-seasons) and refit all `MixedModels.jl` Binomial GLMMs:
-
-```bash
-julia --project=articles articles/shooting/run.jl
-```
-
-You can also point the runner at a local Basketball-Reference/Kaggle CSV (`--csv=path/to/Player_Totals.csv`) or a local Parquet file (`--parquet=path/to/seasons.parquet`).
-
-### 3. Build, Preview, or Deploy the Bilingual (`中文 | EN`) Website
+### 2. Build, Preview, or Deploy the Bilingual (`中文 | EN`) Website
 Export the standalone static HTML website to `site/dist/` using only the lightweight `site/Project.toml` (`Bonito` + `JSON`) environment (pass `--base-path=/Basketball.jl` when deploying under a GitHub Pages project subpath, or `--recompute` to re-run study scripts first):
 ```bash
 julia --project=site site/build.jl
@@ -57,3 +39,7 @@ julia --project=site site/serve.jl
 2. Add plotting figures under `ext/<topic>_plots.jl` (included by `ext/BasketballMakieExt.jl`).
 3. Create `articles/<topic>/run.jl`, `content_en.jl`, `content_zh.jl`, and `page.jl`.
 4. Register a new `ArticleMeta` entry in `site/routes.jl` — both `/articles/<slug>` (Chinese) and `/en/articles/<slug>` (English) are generated automatically.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
