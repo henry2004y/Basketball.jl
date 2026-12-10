@@ -35,13 +35,28 @@ export canonical_schema,
     validate_pbp_shots,
     save_pbp_shots,
     load_pbp_shots,
-    simulate_hothand_season
+    simulate_hothand_season,
+    DEFAULT_FIBA_CHINA_COMPETITIONS,
+    fetch_cba_seasons,
+    save_cba_seasons,
+    load_cba_seasons,
+    validate_cba_seasons,
+    fetch_cba_player_bios,
+    save_cba_bios,
+    load_cba_bios,
+    validate_cba_bios,
+    fetch_fiba_china_games,
+    save_fiba_china_games,
+    load_fiba_china_games,
+    validate_fiba_china_games,
+    simulate_nationalteam_data
 
 # Topic submodules
 export Shooting,
     Possession,
     HotHand,
-    Accuracy
+    Accuracy,
+    NationalTeam
 
 # Shared generic method stub implemented across topic submodules
 function fixed_effects_table end
@@ -52,6 +67,7 @@ include("data/fetch.jl")
 include("data/simulate.jl")
 include("data/tracking.jl")
 include("data/pbp.jl")
+include("data/cba_fiba.jl")
 
 # Topic 1: Longitudinal NBA Shooting Improvement Analysis
 include("topics/shooting/Shooting.jl")
@@ -64,5 +80,8 @@ include("topics/hothand/HotHand.jl")
 
 # Topic 4: Shooting Accuracy Inference & Prediction
 include("topics/accuracy/Accuracy.jl")
+
+# Topic 5: Chinese Men's National Team Selection & CBA-to-FIBA Translation
+include("topics/nationalteam/NationalTeam.jl")
 
 end # module Basketball

@@ -5,6 +5,7 @@ using Basketball.Shooting
 using Basketball.Possession
 using Basketball.HotHand
 using Basketball.Accuracy
+using Basketball.NationalTeam
 using DataFrames
 using Random
 using Statistics
@@ -24,4 +25,6 @@ using Statistics
     include("test_hothand_plots.jl")
     include("test_accuracy_models.jl")
     include("test_accuracy_plots.jl")
+    include("test_nationalteam_models.jl")
+    include("test_nationalteam_plots.jl")
 end

@@ -11,6 +11,7 @@ include(joinpath(REPO_ROOT, "articles", "shooting", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "possession", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "hothand", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "accuracy", "page.jl"))
+include(joinpath(REPO_ROOT, "articles", "nationalteam", "page.jl"))
 
 struct ArticleMeta
     slug::String
@@ -64,6 +65,16 @@ function registered_articles()
             "Combining Beta-Binomial Empirical Bayes shrinkage, exact Markov-chain streak inversion, overdispersion sensitivity, and 2024–25 NBA out-of-sample benchmarks to quantify stabilization thresholds, hidden-denominator streak bias, practice-to-game discounts, and 1-hour scouting efficiency.",
             "结合 Beta-Binomial 经验贝叶斯收缩、精确马尔可夫连中逆问题求解、场间波动敏感性分析与 2024–25 NBA 逐球实证，量化投篮稳定阈值、隐藏分母对连中反推的偏移、训练到比赛的情境折损以及一小时测试最优方案。",
             accuracy_page,
+        ),
+        ArticleMeta(
+            "nationalteam",
+            "Topic 5 · National Team Selection & Translation",
+            "专题五 · 国家队选材与跨联赛迁移",
+            "Did Team China Pick the Best Domestic CBA Players? Selection Audit & FIBA Translation (2019–2026)",
+            "中国男篮选出了 CBA 最出色的国内球员吗？分位置选材审计与 CBA-to-FIBA 表现迁移（2019–2026）",
+            "Auditing Chinese Men's National Team positional selection across eight CBA seasons (2018–19 to 2025–26) and all nine FIBA competitions (2019–2026) using Empirical Bayes VORP, logistic incumbency models, LMM translation slopes, and optimal-roster simulations.",
+            "基于 2018–19 至 2025–26 共八个 CBA 赛季本土球员数据与 2019–2026 年全部 9 项 FIBA 官方赛事单场统计，利用位置经验贝叶斯 VORP、选材偏误对数几率模型、混合效应迁移斜率与最佳阵容模拟，系统检验国家队选人争议与硬仗表现断崖。",
+            nationalteam_page,
         ),
     ]
 end

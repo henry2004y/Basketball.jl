@@ -5,6 +5,7 @@ using Basketball.Shooting
 using Basketball.Possession
 using Basketball.HotHand
 using Basketball.Accuracy
+using Basketball.NationalTeam
 using DataFrames
 using LogExpFunctions
 using Makie
@@ -67,5 +68,6 @@ include("shooting_plots.jl")
 include("possession_plots.jl")
 include("hothand_plots.jl")
 include("accuracy_plots.jl")
+include("nationalteam_plots.jl")
 
 end # module BasketballMakieExt
