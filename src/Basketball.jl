@@ -40,7 +40,8 @@ export canonical_schema,
 # Topic submodules
 export Shooting,
     Possession,
-    HotHand
+    HotHand,
+    Accuracy
 
 # Shared generic method stub implemented across topic submodules
 function fixed_effects_table end
@@ -60,5 +61,8 @@ include("topics/possession/Possession.jl")
 
 # Topic 3: Hot Hand & Shooting Streaks Analysis
 include("topics/hothand/HotHand.jl")
+
+# Topic 4: Shooting Accuracy Inference & Prediction
+include("topics/accuracy/Accuracy.jl")
 
 end # module Basketball

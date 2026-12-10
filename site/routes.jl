@@ -10,6 +10,7 @@ include("index.jl")
 include(joinpath(REPO_ROOT, "articles", "shooting", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "possession", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "hothand", "page.jl"))
+include(joinpath(REPO_ROOT, "articles", "accuracy", "page.jl"))
 
 struct ArticleMeta
     slug::String
@@ -53,6 +54,16 @@ function registered_articles()
             "Testing the Hot Hand across 273,047 shots from the 2024–25 NBA season using Miller–Sanjurjo debiasing, pre-shot xFG models, free-throw CMH pairing, 21-point Gauss–Hermite overdispersion, 2-state HMMs, and Curry vs. Giannis case studies.",
             "基于 2024–25 赛季 NBA 全部 273,047 次逐球出手数据，结合 Miller–Sanjurjo 有限样本去偏、出手前 xFG 预期命中率、罚球组内配对检验、21 点 Gauss–Hermite 场间波动与两状态 HMM 模型，并深度剖析库里与字母哥个案。",
             hothand_page,
+        ),
+        ArticleMeta(
+            "accuracy",
+            "Topic 4 · Accuracy Inference & Prediction",
+            "专题四 · 命中率推断与预测",
+            "10 Free Throws in a Row & 5 Straight Threes: Inferring True Shooting Accuracy From Small Samples",
+            "“罚球十连中不难”与“三分五连中常见”：如何从小样本与连中观察反推真实命中率？",
+            "Combining Beta-Binomial Empirical Bayes shrinkage, exact Markov-chain streak inversion, overdispersion sensitivity, and 2024–25 NBA out-of-sample benchmarks to quantify stabilization thresholds, hidden-denominator streak bias, practice-to-game discounts, and 1-hour scouting efficiency.",
+            "结合 Beta-Binomial 经验贝叶斯收缩、精确马尔可夫连中逆问题求解、场间波动敏感性分析与 2024–25 NBA 逐球实证，量化投篮稳定阈值、隐藏分母对连中反推的偏移、训练到比赛的情境折损以及一小时测试最优方案。",
+            accuracy_page,
         ),
     ]
 end
