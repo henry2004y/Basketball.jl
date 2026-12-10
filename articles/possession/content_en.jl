@@ -405,13 +405,13 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             caption = "Dashed lines mark sample medians; points are colored by regular-season rORtg, gold stars mark NBA Champions, and selected iconic teams are annotated.",
         ),
         DOM.p(
-            "Critically, shared ball movement does not require lacking a central hub. Filtering to high-touch offensive engines (≥ 65 touches/game) and stratifying by ",
+            "More interestingly, shared ball movement does not require lacking a central hub. Filtering to high-touch offensive engines (≥ 65 touches/game) and stratifying by ",
             DOM.strong("average seconds per touch"),
             " (Table 4 & Figure 5) reveals that ",
             DOM.strong("Quick-Touch Hubs"),
-            " like Nikola Jokić and Domantas Sabonis average just $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) seconds per touch and $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) minutes of possession (less than half the clock time of Heliocentric stars at $(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) min), while generating virtually identical team win percentages (",
+            " like Nikola Jokić and Domantas Sabonis average just $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) seconds per touch and $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) minutes of possession (less than half the clock time of Heliocentric stars at $(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) min), yet still drive $(_poss_fmt_num(arch_hub["team_r_ortg_mean"]; signed = true)) team rORtg and a ",
             DOM.strong(_poss_fmt_pct(arch_hub["team_w_pct_mean"])),
-            " vs. $(_poss_fmt_pct(arch_hel["team_w_pct_mean"]))) and outperforming mid-tempo Balanced Creators ($(_poss_fmt_pct(arch_bal["team_w_pct_mean"]))).",
+            " win rate. As Figure 5B shows, without controlling for player and roster talent, raw regular-season win rates ($(_poss_fmt_pct(arch_hub["team_w_pct_mean"])), $(_poss_fmt_pct(arch_bal["team_w_pct_mean"])), and $(_poss_fmt_pct(arch_hel["team_w_pct_mean"]))) and rORtg means (with overlapping 95% confidence intervals) show no sharp monotonic separation across the three archetypes. The key takeaway is equivalence at half the clock cost—a Quick-Touch Hub matches Heliocentric regular-season team output with less than half the possession time—while isolating net style effects from talent confounding requires the mixed-effects models above plus the within-star longitudinal and playoff analyses below.",
         ),
         data_table(
             ["Engine Archetype (≥65 Touches/G)", "Player-Seasons", "Sec/Touch", "TOP/Game", "Passes/Game", "Team rORtg", "Team Win%"],
@@ -455,7 +455,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
     ]
 
     sec6 = [
-        DOM.h2("6. Within-Star Longitudinal Evidence: Mundlak Decomposition & Franchise Transitions"),
+        DOM.h2("6. Within-Star Longitudinal Comparison: Mundlak Decomposition & Franchise Transitions"),
         DOM.p(
             "To eliminate residual cross-team and cross-player confounding, Table 5 fits the Mundlak within-between LMM across $(mods["within_player_n_players"]) repeat primary ball-handlers ($(mods["within_player_n_obs"]) player-seasons). Controlling for the star's own scoring efficiency (",
             tex("z_{\\mathrm{TS}}"),
@@ -475,7 +475,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "The takeaway is unambiguous: ",
             DOM.strong("giving the same superstar even more clock time does not boost team offense—rather, when a star is forced to shoulder extra possession minutes due to thin secondary creation, team efficiency declines"),
-            ". Figure 6A illustrates three real-world franchise transitions:",
+            ". Figure 6A illustrates three franchise transitions:",
         ),
         DOM.p(
             "• ",
@@ -600,7 +600,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             " (vs. $(_poss_fmt_num(cvf["field_mean_po_r_ortg_delta"]; signed = true)) for the field).",
         ),
         DOM.p(
-            "Yet an honest empirical review must highlight a fascinating recent evolution: from 2014 to 2024, 10 of 11 Champions ranked at or below the 40th percentile in primary handler TOP (with only 2020 LeBron James at the 83rd percentile). Over the last two seasons, however, ",
+            "Yet we must also note a recent shift: from 2014 to 2024, 10 of 11 Champions ranked at or below the 40th percentile in primary handler TOP (with only 2020 LeBron James at the 83rd percentile). Over the last two seasons, however, ",
             DOM.strong("2025 Oklahoma City (Shai Gilgeous-Alexander, 6.64 min, 73rd pctile)"),
             " and ",
             DOM.strong("2026 New York (Jalen Brunson, 8.00 min, 100th pctile, +6.45 playoff rORtg surge)"),
@@ -616,14 +616,14 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
     sec8 = [
         DOM.h2("8. Limitations & Takeaways"),
         DOM.p(
-            "Two scope boundaries warrant note. First, seasonal tracking totals attribute traded players' full-season counts to their final team (affecting $(ds["n_rs_traded_top1"]) regular-season team leaders); while we scaled team totals by team minutes and verified that excluding traded-leader seasons preserves our regression results, play-by-play lineup tracking remains finer-grained. Second, time of possession (",
+            "This study is based on season-aggregated optical tracking data, and two statistical boundaries warrant note. First, seasonal tracking totals attribute traded players' full-season counts to their final team (affecting $(ds["n_rs_traded_top1"]) regular-season team leaders); while we scaled team totals by team minutes and verified that excluding traded-leader seasons preserves our regression results, play-by-play lineup tracking remains finer-grained. Second, time of possession (",
             tex("\\mathrm{TOP}"),
             ") aggregates clock duration without separating elite pick-and-roll advantage creation from stagnant dribbling—which is why pairing it with seconds per touch (",
             tex("\\mathrm{Sec/Touch}"),
             ") and passing volume is essential.",
         ),
         callout_box(
-            "On-Court Synthesis: Why Your Five-Man Motion Instinct Holds—And What It Still Needs",
+            "On-Court Synthesis: Why Five-Man Motion Is Usually More Effective—And How to Absorb On-Ball Core Strengths",
             [
                 "The data does not endorse directionless passing without a threat: as Figure 8A shows, extreme ball dispersion without a primary advantage creator (right tail of 1/HHI) drops below 45% winning. Great offense pairs creation gravity with rapid, shared decision-making:",
                 "1) A Jokić/Warriors-style multi-pass, off-ball movement attack enjoys the strongest historical playoff resilience and title odds—provided passes are paired with real screening, cutting, and shooting pressure rather than passive perimeter swings;",

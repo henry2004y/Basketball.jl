@@ -301,28 +301,28 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
 
     q_rows = [
         [
-                _poss_bin_zh(r["bin_label"]),
-                string(r["n_teams"]),
-                "$(_poss_fmt_num(r["metric_mean"])) 分",
-                _poss_fmt_num(r["r_ortg_mean"]; signed = true),
-                _poss_fmt_pct(r["w_pct_mean"]),
-                _poss_fmt_pp(r["r_efg_mean"]),
-                _poss_fmt_pp(r["r_tov_mean"]),
-                _poss_fmt_pp(r["r_ast_pct_mean"]),
-                _poss_fmt_num(r["star_pie_mean"]; digits = 3),
-            ] for r in q_top
+            _poss_bin_zh(r["bin_label"]),
+            string(r["n_teams"]),
+            "$(_poss_fmt_num(r["metric_mean"])) 分",
+            _poss_fmt_num(r["r_ortg_mean"]; signed = true),
+            _poss_fmt_pct(r["w_pct_mean"]),
+            _poss_fmt_pp(r["r_efg_mean"]),
+            _poss_fmt_pp(r["r_tov_mean"]),
+            _poss_fmt_pp(r["r_ast_pct_mean"]),
+            _poss_fmt_num(r["star_pie_mean"]; digits = 3),
+        ] for r in q_top
     ]
 
     cmp_rows = [
         [
-                _poss_off_model_zh(r["model"]),
-                string(r["dof"]),
-                _poss_fmt_num(r["aic"]; digits = 1),
-                _poss_fmt_num(r["delta_aic"]; digits = 1),
-                _poss_fmt_pct(r["marginal_r2"]),
-                _poss_fmt_pct(r["conditional_r2"]),
-                _poss_fmt_pval(r["lrt_p_vs_base"]),
-            ] for r in off_cmp
+            _poss_off_model_zh(r["model"]),
+            string(r["dof"]),
+            _poss_fmt_num(r["aic"]; digits = 1),
+            _poss_fmt_num(r["delta_aic"]; digits = 1),
+            _poss_fmt_pct(r["marginal_r2"]),
+            _poss_fmt_pct(r["conditional_r2"]),
+            _poss_fmt_pval(r["lrt_p_vs_base"]),
+        ] for r in off_cmp
     ]
 
     sec4 = [
@@ -402,27 +402,27 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
 
     quad_rows = [
         [
-                _poss_quad_zh(r["quadrant"]),
-                string(r["n_teams"]),
-                "$(_poss_fmt_num(r["top1_top_pg_mean"])) 分",
-                "$(_poss_fmt_num(r["team_passes_pg_mean"]; digits = 1)) 次",
-                _poss_fmt_num(r["r_ortg_mean"]; signed = true),
-                _poss_fmt_pct(r["w_pct_mean"]),
-                _poss_fmt_num(r["po_r_ortg_delta_mean"]; signed = true),
-                "$(r["n_conf_finals"]) / $(r["n_champions"])",
-            ] for r in quads
+            _poss_quad_zh(r["quadrant"]),
+            string(r["n_teams"]),
+            "$(_poss_fmt_num(r["top1_top_pg_mean"])) 分",
+            "$(_poss_fmt_num(r["team_passes_pg_mean"]; digits = 1)) 次",
+            _poss_fmt_num(r["r_ortg_mean"]; signed = true),
+            _poss_fmt_pct(r["w_pct_mean"]),
+            _poss_fmt_num(r["po_r_ortg_delta_mean"]; signed = true),
+            "$(r["n_conf_finals"]) / $(r["n_champions"])",
+        ] for r in quads
     ]
 
     hv_rows = [
         [
-                _poss_arch_zh(r["archetype"]),
-                string(r["n_player_seasons"]),
-                "$(_poss_fmt_num(r["avg_sec_per_touch_mean"])) 秒",
-                "$(_poss_fmt_num(r["time_of_poss_pg_mean"])) 分",
-                "$(_poss_fmt_num(r["passes_made_pg_mean"]; digits = 1)) 次",
-                _poss_fmt_num(r["team_r_ortg_mean"]; signed = true),
-                _poss_fmt_pct(r["team_w_pct_mean"]),
-            ] for r in hv_sum
+            _poss_arch_zh(r["archetype"]),
+            string(r["n_player_seasons"]),
+            "$(_poss_fmt_num(r["avg_sec_per_touch_mean"])) 秒",
+            "$(_poss_fmt_num(r["time_of_poss_pg_mean"])) 分",
+            "$(_poss_fmt_num(r["passes_made_pg_mean"]; digits = 1)) 次",
+            _poss_fmt_num(r["team_r_ortg_mean"]; signed = true),
+            _poss_fmt_pct(r["team_w_pct_mean"]),
+        ] for r in hv_sum
     ]
 
     sec5 = [
@@ -449,13 +449,13 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             caption = "虚线为全样本中位数；圆点颜色代表常规赛相对进攻效率（rORtg），金色五角星标注历届 NBA 总冠军，同时标出 2014 马刺、2016 勇士、2019 火箭、2023 掘金、2024 凯尔特人/独行侠与 2026 尼克斯等代表球队。",
         ),
         DOM.p(
-            "更精彩的是，如果我们只筛选场均触球至少 65 次的“球队进攻发动机”，按照他们",
+            "更有意思的是，如果我们只筛选场均触球至少 65 次的“球队进攻发动机”，按照他们",
             DOM.strong("平均每次触球停留秒数"),
             "分成三类（表 4 与图 5），就能回答一个关键战术误区：“团队配合是不是意味着没有核心？”完全不是！以尼古拉·约基奇、多曼塔斯·萨博尼斯为代表的",
             DOM.strong("快传轴心（Quick-Touch Hub）"),
             "虽然也是全队进攻绝对核心，但平均每次触球仅 $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) 秒、场均累计持球只有 $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) 分钟（不到大核持球流派 $(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) 分钟的一半），却同样带动球队打出了 $(_poss_fmt_num(arch_hub["team_r_ortg_mean"]; signed = true)) 的相对进攻效率与 ",
             DOM.strong(_poss_fmt_pct(arch_hub["team_w_pct_mean"])),
-            " 的团队胜率，几乎追平大核流派（$(_poss_fmt_pct(arch_hel["team_w_pct_mean"]))），并明显高于停留在中间地带的均衡控卫群（$(_poss_fmt_pct(arch_bal["team_w_pct_mean"]))）。",
+            " 的团队胜率。从图 5B 可以看出，在未控制球员与阵容天赋的常规赛原始均值对比中，三类核心所在球队的胜率（$(_poss_fmt_pct(arch_hub["team_w_pct_mean"]))、$(_poss_fmt_pct(arch_bal["team_w_pct_mean"])) 与 $(_poss_fmt_pct(arch_hel["team_w_pct_mean"]))）和相对进攻效率（95% 置信区间彼此重叠）并无显著的单调分化；这恰恰说明，快传轴心的核心意义在于用不到一半的持球时长即可支撑起与大核流派相当的常规赛团队产出，而要剥离球星天赋混杂、看清风格本身的净效应，仍需依赖前述混合效应模型与下文同球星纵向对比及季后赛检验。",
         ),
         data_table(
             ["高频发动引擎类型", "球员赛季数", "每次触球时长", "场均控球时间", "场均传球数", "所在球队 rORtg", "所在球队胜率"],
@@ -472,34 +472,34 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
 
     within_rows = [
         [
-                r["term"] == "(Intercept)" ? "截距项" :
+            r["term"] == "(Intercept)" ? "截距项" :
                 r["term"] == "top_within" ? "个体内控球变化 ($(tex("\\mathrm{TOP}_{it} - \\overline{\\mathrm{TOP}}_i")), 分/场)" :
                 r["term"] == "top_between" ? "个体间平均控球 ($(tex("\\overline{\\mathrm{TOP}}_i")), 分/场)" :
                 r["term"] == "z_player_ts" ? "球员真实命中率 ($(tex("z_{\\mathrm{TS}}")))" :
                 "球员影响力 ($(tex("z_{\\mathrm{PIE}}")))",
-                _poss_fmt_num(r["estimate"]; digits = 3, signed = true),
-                _poss_fmt_num(r["std_error"]; digits = 3),
-                _poss_fmt_num(r["z_value"]; digits = 2, signed = true),
-                _poss_fmt_pval(r["p_value"]),
-                "[$(_poss_fmt_num(r["ci_low"]; digits = 2, signed = true)), $(_poss_fmt_num(r["ci_high"]; digits = 2, signed = true))]",
-            ] for r in w_fe
+            _poss_fmt_num(r["estimate"]; digits = 3, signed = true),
+            _poss_fmt_num(r["std_error"]; digits = 3),
+            _poss_fmt_num(r["z_value"]; digits = 2, signed = true),
+            _poss_fmt_pval(r["p_value"]),
+            "[$(_poss_fmt_num(r["ci_low"]; digits = 2, signed = true)), $(_poss_fmt_num(r["ci_high"]; digits = 2, signed = true))]",
+        ] for r in w_fe
     ]
 
     iconic_rows = [
         [
-                r["tag"],
-                r["top1_player_name"],
-                "$(_poss_fmt_num(r["top1_top_pg"])) 分",
-                "$(_poss_fmt_num(r["top1_sec_per_touch"])) 秒",
-                "$(_poss_fmt_num(r["team_passes_pg"]; digits = 1)) 次",
-                _poss_fmt_num(r["r_ortg"]; signed = true),
-                _poss_fmt_pct(r["w_pct"]),
-                r["po_round"],
-            ] for r in cases["iconic_teams"]
+            r["tag"],
+            r["top1_player_name"],
+            "$(_poss_fmt_num(r["top1_top_pg"])) 分",
+            "$(_poss_fmt_num(r["top1_sec_per_touch"])) 秒",
+            "$(_poss_fmt_num(r["team_passes_pg"]; digits = 1)) 次",
+            _poss_fmt_num(r["r_ortg"]; signed = true),
+            _poss_fmt_pct(r["w_pct"]),
+            r["po_round"],
+        ] for r in cases["iconic_teams"]
     ]
 
     sec6 = [
-        DOM.h2("六、同一球星的纵向真相：Mundlak 个体内分解与经典转型"),
+        DOM.h2("六、同一球星的纵向对比：Mundlak 个体内分解与经典转型"),
         DOM.p(
             "如果前面的团队模型仍有“不同球星不可比”的疑虑，那么 Mundlak 个体内模型（表 5，覆盖 $(mods["within_player_n_players"]) 名至少打满 3 季的稳定主控手、共 $(mods["within_player_n_obs"]) 个球员赛季）就是一把更锋利的手术刀。结果令人震撼：当我们锁定",
             DOM.strong("同一名球星"),
@@ -521,7 +521,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "这意味着什么？",
             DOM.strong("并非“球星多持球就能带飞球队”，而是“当一名球星被迫独自扛起更多持球时间时，往往说明球队缺少第二持球点与团队协同，进攻效率反而明显下滑”"),
-            "。图 6 左栏三条真实的球队转型轨迹直观印证了这一统计规律：",
+            "。图 6 左栏三条球队转型轨迹直观印证了这一统计规律：",
         ),
         DOM.p(
             "• ",
@@ -553,15 +553,15 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
 
     tier_rows = [
         [
-                _poss_tier_zh(r["tier_label"]),
-                string(r["n_teams"]),
-                "$(_poss_fmt_num(r["rs_top1_top_pg_mean"])) 分",
-                _poss_fmt_num(r["rs_r_ortg_mean"]; signed = true),
-                _poss_fmt_num(r["po_r_ortg_mean"]; signed = true),
-                _poss_fmt_num(r["po_r_ortg_delta_mean"]; signed = true),
-                _poss_fmt_pct(r["conf_finals_rate"]),
-                _poss_fmt_pct(r["champion_rate"]),
-            ] for r in po_tiers
+            _poss_tier_zh(r["tier_label"]),
+            string(r["n_teams"]),
+            "$(_poss_fmt_num(r["rs_top1_top_pg_mean"])) 分",
+            _poss_fmt_num(r["rs_r_ortg_mean"]; signed = true),
+            _poss_fmt_num(r["po_r_ortg_mean"]; signed = true),
+            _poss_fmt_num(r["po_r_ortg_delta_mean"]; signed = true),
+            _poss_fmt_pct(r["conf_finals_rate"]),
+            _poss_fmt_pct(r["champion_rate"]),
+        ] for r in po_tiers
     ]
 
     po_lmm_rows = [
@@ -583,16 +583,16 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
 
     champ_rows = [
         [
-                string(r["season"]),
-                r["team_abbreviation"],
-                r["top1_player_name"],
-                "$(_poss_fmt_num(r["rs_top1_top_pg"])) 分 ($(round(Int, 100 * r["top1_top_pctile"]))%)",
-                _poss_fmt_num(r["rs_top_hhi"]; digits = 3),
-                "$(_poss_fmt_num(r["rs_team_passes_pg"]; digits = 1)) 次 ($(round(Int, 100 * r["passes_pctile"]))%)",
-                _poss_fmt_num(r["rs_r_ortg"]; signed = true),
-                _poss_fmt_num(r["po_r_ortg"]; signed = true),
-                _poss_fmt_num(r["po_r_ortg_delta"]; signed = true),
-            ] for r in diag["champions"]
+            string(r["season"]),
+            r["team_abbreviation"],
+            r["top1_player_name"],
+            "$(_poss_fmt_num(r["rs_top1_top_pg"])) 分 ($(round(Int, 100 * r["top1_top_pctile"]))%)",
+            _poss_fmt_num(r["rs_top_hhi"]; digits = 3),
+            "$(_poss_fmt_num(r["rs_team_passes_pg"]; digits = 1)) 次 ($(round(Int, 100 * r["passes_pctile"]))%)",
+            _poss_fmt_num(r["rs_r_ortg"]; signed = true),
+            _poss_fmt_num(r["po_r_ortg"]; signed = true),
+            _poss_fmt_num(r["po_r_ortg_delta"]; signed = true),
+        ] for r in diag["champions"]
     ]
 
     sec7 = [
@@ -646,7 +646,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "（其余季后赛球队平均下跌 $(_poss_fmt_num(cvf["field_mean_po_r_ortg_delta"]; signed = true)) 分）。",
         ),
         DOM.p(
-            "但科学复盘也必须指出近两年出现的新变化：在 2014–2024 年的 11 个总冠军里，多达 10 支球队的头号持球手控球时长都处于当季联盟第 40 百分位甚至更低（仅 2020 湖人勒布朗·詹姆斯例外，处于第 83 百分位）；然而 ",
+            "但我们也必须指出近两年出现的新变化：在 2014–2024 年的 11 个总冠军里，多达 10 支球队的头号持球手控球时长都处于当季联盟第 40 百分位甚至更低（仅 2020 湖人勒布朗·詹姆斯例外，处于第 83 百分位）；然而 ",
             DOM.strong("2025 雷霆（亚历山大 6.64 分钟，第 73 百分位）"),
             " 与 ",
             DOM.strong("2026 尼克斯（布伦森 8.00 分钟，第 100 百分位，季后赛 rORtg 大涨 +6.45）"),
@@ -662,14 +662,14 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec8 = [
         DOM.h2("八、研究局限与启示"),
         DOM.p(
-            "本研究基于赛季汇总的光学追踪面板，有两点统计边界需要说明：第一，常规赛中少数球队在赛季中期发生交易（本样本共 $(ds["n_rs_traded_top1"]) 支），虽然我们已按球队总出场时间对追踪加总做了比例缩放，并验证剔除这批样本后结论不变，但仍无法替代回合级（Play-by-Play）的精确在场阵容追踪；第二，场均控球时间（",
+            "本研究基于赛季汇总的光学追踪数据，有两点统计边界需要说明：第一，常规赛中少数球队在赛季中期发生交易（本样本共 $(ds["n_rs_traded_top1"]) 支），虽然我们已按球队总出场时间对追踪加总做了比例缩放，并验证剔除这批样本后结论不变，但仍无法替代回合级（Play-by-Play）的精确在场阵容追踪；第二，场均控球时间（",
             tex("\\mathrm{TOP}"),
             "）记录的是持球总时长，无法直接把“高水平有球威胁吸引包夹后分球”与“盲目粘球单打”在单回合层面上完全切开。这也是为什么我们需要结合单次触球时长（",
             tex("\\mathrm{Sec/Touch}"),
             "）与传球指标共同解读。",
         ),
         callout_box(
-            "回到球场：你的“五人传切”直觉为什么大多是对的，又该如何吸收“持球核心”的优势？",
+            "回到球场：“五人传切”打法为什么大多时候是更有效的，又该如何吸收“持球核心”的优势？",
             [
                 "数据给出的答案并不是非黑即白的“绝对不能持球”。图 8 左栏也清楚地告诉我们：如果一支球队没有任何能撕裂防线的稳定持球点，单纯把球均分给七八个角色球员（最右侧的极端高分散球队），胜率反而跌破 45%。真正最强大的篮球，是在拥有具备牵制力的核心的前提下，尽可能压缩无谓的停球读秒：",
                 "1）如果你打的是“约基奇/勇士式”的多传球多跑位体系，你的上限与季后赛容错率确实站在历史大概率正确的一边——前提是传球必须伴随真实的掩护、切入和投射威胁，而不是外线无效倒球；",

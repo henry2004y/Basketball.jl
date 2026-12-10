@@ -10,6 +10,11 @@ function index_page(articles::AbstractVector; lang::Symbol = :zh, base_path::Abs
                     "Systematic, reproducible statistical studies of professional basketball built in Julia. " *
                         "Each topic combines standard Parquet data pipelines, statistical models, and data visualizations.";
                     class = "article-subtitle",
+                ),
+                DOM.div(
+                    "Articles in this series are primarily authored and maintained in Chinese, while the English editions are machine-translated copies of the Chinese originals. " *
+                        "Both editions read from the exact same computed results and figures so all data and findings stay permanently synchronized.";
+                    class = "article-meta",
                 );
                 class = "hero",
             )
@@ -22,6 +27,11 @@ function index_page(articles::AbstractVector; lang::Symbol = :zh, base_path::Abs
                     "基于 Julia 构建的系统化、可复现职业篮球统计研究合集。" *
                     "每个专题均包含标准 Parquet 数据流水线、统计模型以及可视化图表。";
                     class = "article-subtitle",
+                ),
+                DOM.div(
+                    "本系列文章以中文版本作为主要写作与维护版本，英文版本由中文版本经机器翻译生成。" *
+                    "中英文版本共享同一套计算结果与图表文件，确保数据更新时双语内容始终严格同步。";
+                    class = "article-meta",
                 );
                 class = "hero",
             )
@@ -49,32 +59,12 @@ function index_page(articles::AbstractVector; lang::Symbol = :zh, base_path::Abs
             )
         end
 
-        about = if lang == :en
-            callout_box(
-                "Architecture & Reproducibility",
-                [
-                    "All research code is grouped by topic inside Basketball.jl (src/data/ for shared Parquet ingestion, src/topics/<topic>/ for statistical models, and articles/<topic>/ for reproducible study scripts and bilingual web pages).",
-                    "Articles in this series are primarily authored and maintained in Chinese, while the English editions are machine-translated copies of the Chinese originals. Both editions read from the exact same computed results and figures so all data and findings stay permanently synchronized.",
-                ];
-                kind = :insight,
-            )
-        else
-            callout_box(
-                "仓库架构与可复现性",
-                [
-                    "全部研究代码均在 Basketball.jl 中按专题组织：src/data/ 负责通用 Parquet 数据获取与清洗，src/topics/<topic>/ 封装统计模型，articles/<topic>/ 负责可复现运行脚本与双语网页。",
-                    "本系列文章以中文版本作为主要写作与维护版本，英文版本由中文版本经机器翻译生成。中英文版本共享同一套计算结果与图表文件，确保数据更新时双语内容始终严格同步。",
-                ];
-                kind = :insight,
-            )
-        end
-
         return page_shell(;
             lang = lang,
             en_href = "/en",
             zh_href = "/",
             base_path = base_path,
-            body_nodes = [hero, section_heading, DOM.div(card_nodes...; class = "article-grid"), about],
+            body_nodes = [hero, section_heading, DOM.div(card_nodes...; class = "article-grid")],
         )
     end
 end
