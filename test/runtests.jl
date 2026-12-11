@@ -6,6 +6,7 @@ using Basketball.Possession
 using Basketball.HotHand
 using Basketball.Accuracy
 using Basketball.NationalTeam
+using Basketball.Gravity
 using DataFrames
 using Random
 using Statistics
@@ -27,4 +28,6 @@ using Statistics
     include("test_accuracy_plots.jl")
     include("test_nationalteam_models.jl")
     include("test_nationalteam_plots.jl")
+    include("test_gravity_models.jl")
+    include("test_gravity_plots.jl")
 end

@@ -12,6 +12,7 @@ include(joinpath(REPO_ROOT, "articles", "possession", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "hothand", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "accuracy", "page.jl"))
 include(joinpath(REPO_ROOT, "articles", "nationalteam", "page.jl"))
+include(joinpath(REPO_ROOT, "articles", "gravity", "page.jl"))
 
 struct ArticleMeta
     slug::String
@@ -75,6 +76,16 @@ function registered_articles()
             "Auditing Chinese Men's National Team positional selection across eight CBA seasons (2018–19 to 2025–26) and all nine FIBA competitions (2019–2026) using Empirical Bayes VORP, logistic incumbency models, LMM translation slopes, and optimal-roster simulations.",
             "基于 2018–19 至 2025–26 共八个 CBA 赛季本土球员数据与 2019–2026 年全部 9 项 FIBA 官方赛事单场统计，利用位置经验贝叶斯 VORP、选材偏误对数几率模型、混合效应迁移斜率与最佳阵容模拟，系统检验国家队选人争议与硬仗表现断崖。",
             nationalteam_page,
+        ),
+        ArticleMeta(
+            "gravity",
+            "Topic 6 · Offensive Gravity & Defensive Game Theory",
+            "专题六 · 进攻引力与防守博弈",
+            "Curry's Gravity, Negative-Gravity Voids & Coverage Game Theory: Should Defenses Double-Team Elite Players? (2025–2027)",
+            "“库有引力”、负引力空洞与防守博弈：面对顶尖球员到底该不该包夹？（2025–2027）",
+            "Combining 2025–27 NBA×AWS Gravity and Shot Quality data, 1,407 five-man lineups, 2,257 star games, coverage game-theory phase diagrams, and 98-possession Monte Carlo simulations to determine when single coverage beats constant double-teaming.",
+            "基于 2025–26 与 2026–27 赛季 NBA 官方光学追踪 Gravity 与 Shot Quality 数据、1,407 套五人阵容与 2,257 场球星单场样本，先拆解正引力核与不同类型负引力球员的空间机制，再通过博弈相图与蒙特卡洛模拟求解“赌单防”与“持续包夹”的最优策略边界。",
+            gravity_page,
         ),
     ]
 end

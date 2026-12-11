@@ -49,14 +49,20 @@ export canonical_schema,
     save_fiba_china_games,
     load_fiba_china_games,
     validate_fiba_china_games,
-    simulate_nationalteam_data
+    simulate_nationalteam_data,
+    fetch_nba_gravity_data,
+    save_gravity_data,
+    load_gravity_data,
+    validate_gravity_data,
+    simulate_gravity_dataset
 
 # Topic submodules
 export Shooting,
     Possession,
     HotHand,
     Accuracy,
-    NationalTeam
+    NationalTeam,
+    Gravity
 
 # Shared generic method stub implemented across topic submodules
 function fixed_effects_table end
@@ -68,6 +74,7 @@ include("data/simulate.jl")
 include("data/tracking.jl")
 include("data/pbp.jl")
 include("data/cba_fiba.jl")
+include("data/gravity.jl")
 
 # Topic 1: Longitudinal NBA Shooting Improvement Analysis
 include("topics/shooting/Shooting.jl")
@@ -83,5 +90,8 @@ include("topics/accuracy/Accuracy.jl")
 
 # Topic 5: Chinese Men's National Team Selection & CBA-to-FIBA Translation
 include("topics/nationalteam/NationalTeam.jl")
+
+# Topic 6: NBA Offensive Gravity & Defensive Coverage Game Theory
+include("topics/gravity/Gravity.jl")
 
 end # module Basketball
