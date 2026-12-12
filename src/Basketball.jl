@@ -54,7 +54,18 @@ export canonical_schema,
     save_gravity_data,
     load_gravity_data,
     validate_gravity_data,
-    simulate_gravity_dataset
+    simulate_gravity_dataset,
+    NBA_SALARY_CAP_2027,
+    normalize_player_name,
+    fetch_nba_contracts,
+    validate_nba_contracts,
+    save_nba_contracts,
+    load_nba_contracts,
+    fetch_nba_player_profiles,
+    validate_player_profiles,
+    save_player_profiles,
+    load_player_profiles,
+    simulate_player_eval_dataset
 
 # Topic submodules
 export Shooting,
@@ -62,7 +73,8 @@ export Shooting,
     HotHand,
     Accuracy,
     NationalTeam,
-    Gravity
+    Gravity,
+    Kuminga
 
 # Shared generic method stub implemented across topic submodules
 function fixed_effects_table end
@@ -75,6 +87,8 @@ include("data/tracking.jl")
 include("data/pbp.jl")
 include("data/cba_fiba.jl")
 include("data/gravity.jl")
+include("data/contracts.jl")
+include("data/player_eval.jl")
 
 # Topic 1: Longitudinal NBA Shooting Improvement Analysis
 include("topics/shooting/Shooting.jl")
@@ -93,5 +107,8 @@ include("topics/nationalteam/NationalTeam.jl")
 
 # Topic 6: NBA Offensive Gravity & Defensive Coverage Game Theory
 include("topics/gravity/Gravity.jl")
+
+# Topic 7: Jonathan Kuminga Career Fit & NBA Fair Market Salary Valuation
+include("topics/kuminga/Kuminga.jl")
 
 end # module Basketball

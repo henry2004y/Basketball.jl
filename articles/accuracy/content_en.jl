@@ -155,7 +155,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
             (
                 label = "5-Make 3PT Streak in 200 Shots",
                 value = _acc_fmt_pct(tp_w35["prob_n200"]),
-                note = "Even a true 35% shooter sees a 5-make streak nearly half the time in a 200-shot hour; only effortless streaks in ~30 shots signal ~60% gym accuracy",
+                note = "Even a true 35% shooter sees a 5-make streak nearly half the time in a 200-shot hour; usually only frequent streaks within ~30 shots point toward ~55%–60% gym accuracy",
             ),
             (
                 label = "NBA 3PT 50% Reliability (" * tex("N_{50}") * ")",
@@ -165,7 +165,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
             (
                 label = "Out-of-Sample 3PT RMSE (First 100 3PA)",
                 value = "$(_acc_fmt_pct(e3_100_eb["rmse_weighted"]; digits = 2)) vs. $(_acc_fmt_pct(e3_100_mle["rmse_weighted"]; digits = 2))",
-                note = "Empirical Bayes shrinkage slashes rest-of-season prediction error over Raw MLE (at 25 3PA, RMSE drops from $(_acc_fmt_pct(e3_25_mle["rmse_weighted"]; digits = 2)) to $(_acc_fmt_pct(e3_25_eb["rmse_weighted"]; digits = 2)))",
+                note = "Empirical Bayes shrinkage substantially lowers rest-of-season prediction error over Raw MLE (at 25 3PA, RMSE drops from $(_acc_fmt_pct(e3_25_mle["rmse_weighted"]; digits = 2)) to $(_acc_fmt_pct(e3_25_eb["rmse_weighted"]; digits = 2)))",
             ),
         ]
     )
@@ -197,7 +197,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
             tex("\\sqrt{p(1-p)/N}"),
             ". That ",
             tex("1/\\sqrt{N}"),
-            " scaling leaves huge uncertainty at recreational volumes: at true ",
+            " scaling leaves considerable uncertainty at recreational volumes: at true ",
             tex("p = 35\\%"),
             ", an ",
             tex("N = 20"),
@@ -249,7 +249,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
         data_table(
             ["True Accuracy / Context", "Shots (" * tex("N") * ")", "95% CI Half-Width", "Practical Interpretation"],
             [
-                ["35% 3PT (single pickup game)", "20", _acc_fmt_pct(p35_n20["wilson_half_width"]; digits = 1), "Random noise completely masks true shooter differences"],
+                ["35% 3PT (single pickup game)", "20", _acc_fmt_pct(p35_n20["wilson_half_width"]; digits = 1), "Large single-game sampling swings easily mask true differences among similar shooters"],
                 ["35% 3PT (1-hour gym session)", "100", _acc_fmt_pct(p35_n100["wilson_half_width"]; digits = 1), "Separates weak from strong amateur shooters, but cannot distinguish 35% vs. 42%"],
                 ["35% 3PT (high-precision benchmark)", "400", _acc_fmt_pct(p35_n400["wilson_half_width"]; digits = 1), "Approaches the threshold where 3PT% reflects mostly skill"],
                 ["75% FT (100-shot test)", "100", _acc_fmt_pct(p75_n100["wilson_half_width"]; digits = 1), "Lower binomial variance away from 50% yields much tighter estimates"],
@@ -325,7 +325,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "Treating raw ",
             tex("K / N"),
-            " as true skill systematically overstates hot starts and understates cold spells. Under the conjugate Beta-Binomial framework above with prior ",
+            " as true skill tends in expectation to systematically overstate hot starts and understate cold spells. Under the conjugate Beta-Binomial framework above with prior ",
             tex("\\text{Beta}(\\alpha_0, \\beta_0)"),
             " (mean ",
             tex("\\mu_0"),
@@ -439,15 +439,15 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.ul(
             DOM.li(
                 DOM.strong("Free-Throw 10-Streak (" * tex("k = 10") * "): "),
-                "A 75% FT shooter averages $(_acc_fmt_num(ft_w75["expected_shots"]; digits = 1)) attempts in expectation to hit 10 straight (with $(_acc_fmt_pct(ft_w75["prob_n50"])) probability within 50 shots and $(_acc_fmt_pct(ft_w75["prob_n100"])) within 100 shots). An 80% shooter averages $(_acc_fmt_num(ft_w80["expected_shots"]; digits = 1)) attempts ($(_acc_fmt_pct(ft_w80["prob_n50"])) in 50 shots; $(_acc_fmt_pct(ft_w80["prob_n100"])) in 100 shots). Thus, hitting 10 in a row comfortably during a 50–100 shot workout points to ~75%–80% accuracy—not 90%. Only routinely hitting 10 straight within 20–30 shots (",
+                "A 75% FT shooter averages $(_acc_fmt_num(ft_w75["expected_shots"]; digits = 1)) attempts in expectation to hit 10 straight (with $(_acc_fmt_pct(ft_w75["prob_n50"])) probability within 50 shots and $(_acc_fmt_pct(ft_w75["prob_n100"])) within 100 shots). An 80% shooter averages $(_acc_fmt_num(ft_w80["expected_shots"]; digits = 1)) attempts ($(_acc_fmt_pct(ft_w80["prob_n50"])) in 50 shots; $(_acc_fmt_pct(ft_w80["prob_n100"])) in 100 shots). Thus, hitting 10 in a row comfortably during a 50–100 shot workout points to ~75%–80% accuracy—not 90%. Usually only hitting 10 straight routinely within 20–30 shots (",
                 tex("\\mathbb{E}[T_{10}] \\approx $(_acc_fmt_num(ft_w90["expected_shots"]; digits = 1))"),
-                ") signals true 85%–90% shooting.",
+                ") leans toward 85%–90% shooting.",
             ),
             DOM.li(
                 DOM.strong("3-Point 5-Streak (" * tex("k = 5") * "): "),
-                "Even a 35% shooter hits 5 straight $(_acc_fmt_pct(tp_w35["prob_n200"])) of the time over a 200-shot hour; a 40% shooter sees it $(_acc_fmt_pct(tp_w40["prob_n100"])) of the time in 100 shots and $(_acc_fmt_pct(tp_w40["prob_n200"])) in 200 shots; and a 50% practice shooter averages $(_acc_fmt_num(tp_w50["expected_shots"]; digits = 1)) shots ($(_acc_fmt_pct(tp_w50["prob_n50"])) within 50 shots). Only hitting 5 straight right out of the gate in ~30 shots (",
+                "Even a 35% shooter hits 5 straight $(_acc_fmt_pct(tp_w35["prob_n200"])) of the time over a 200-shot hour; a 40% shooter sees it $(_acc_fmt_pct(tp_w40["prob_n100"])) of the time in 100 shots and $(_acc_fmt_pct(tp_w40["prob_n200"])) in 200 shots; and a 50% practice shooter averages $(_acc_fmt_num(tp_w50["expected_shots"]; digits = 1)) shots ($(_acc_fmt_pct(tp_w50["prob_n50"])) within 50 shots). Usually only hitting 5 straight right out of the gate within 20–30 shots (",
                 tex("\\mathbb{E}[T_5] \\approx $(_acc_fmt_num(tp_w60["expected_shots"]; digits = 1))"),
-                ") points toward ~60% uncontested accuracy.",
+                ") provides strong support for ~55%–60% uncontested accuracy.",
             ),
         ),
         figure_block(
@@ -617,7 +617,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
     sec5 = DOM.section(
         DOM.h2("5. NBA Empirical Validation: Stabilization Thresholds, Observed Streaks, and Out-of-Sample Benchmarks"),
         DOM.p(
-            "Testing these statistical laws against $(ds["season_label"]) NBA regular-season play-by-play data ($(_acc_fmt_int(ds["n_total_shots"])) shots, excluding backcourt heaves) and $(ds["season_min"])–$(ds["season_max"]) season totals ($(_acc_fmt_int(ds["n_season_rows"])) player-seasons) yields three clean confirmations:",
+            "Testing these statistical laws against $(ds["season_label"]) NBA regular-season play-by-play data ($(_acc_fmt_int(ds["n_total_shots"])) shots, excluding backcourt heaves) and $(ds["season_min"])–$(ds["season_max"]) season totals ($(_acc_fmt_int(ds["n_season_rows"])) player-seasons) yields three empirical checks:",
         ),
         DOM.p(
             DOM.strong("1. Empirical Beta-Binomial stabilization across six shot types. "),
@@ -627,7 +627,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             DOM.strong("2. Observed NBA streak frequencies and within-bin regression to the mean. "),
-            "Slicing chronological player logs into non-overlapping 100-shot 3PT blocks and 50-shot FT blocks—grouped by leave-block-out accuracy to eliminate mechanical self-correlation—shows tight agreement with theory: in the 36%–40% 3PT tier, $(_acc_fmt_pct(sv3_36_40["observed_streak_rate"])) of 100-shot blocks contain a 5-make streak, virtually identical to the i.i.d. prediction of $(_acc_fmt_pct(sv3_36_40["theory_iid_rate"])). Notably, in the raw ",
+            "Slicing chronological player logs into non-overlapping 100-shot 3PT blocks and 50-shot FT blocks—grouped by leave-block-out accuracy to eliminate mechanical self-correlation—shows close agreement with theory: in the 36%–40% 3PT tier, $(_acc_fmt_pct(sv3_36_40["observed_streak_rate"])) of 100-shot blocks contain a 5-make streak, very close to the i.i.d. prediction of $(_acc_fmt_pct(sv3_36_40["theory_iid_rate"])). Notably, in the raw ",
             tex("\\ge 40\\%"),
             " leave-block-out bin, observed streaks sit at $(_acc_fmt_pct(sv3_ge40["observed_streak_rate"])) versus $(_acc_fmt_pct(sv3_ge40["theory_iid_rate"])) implied by the bin mean—a direct consequence of ",
             tex("N_{50} = $(_acc_fmt_int(stab_3p["n_50"]))"),
@@ -647,10 +647,10 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("3. Strictly leak-free early-season and cross-season prediction benchmarks. "),
             "Using only each player's first ",
             tex("N_{\\text{obs}} \\in \\{25, 50, 100, 150, 200\\}"),
-            " three-pointers (plus strictly prior FT% and shot-mix features) to predict rest-of-season 3PT%, Raw MLE suffers $(_acc_fmt_pct(e3_25_mle["rmse_weighted"]; digits = 2)) weighted RMSE at 25 attempts ($(_acc_fmt_pct(e3_25_mle["talent_rmse"]; digits = 2)) debiased true-talent RMSE), whereas Empirical Bayes cuts error to $(_acc_fmt_pct(e3_25_eb["rmse_weighted"]; digits = 2)) ($(_acc_fmt_pct(e3_25_eb["talent_rmse"]; digits = 2)) talent RMSE). Even at 100 attempts, Empirical Bayes ($(_acc_fmt_pct(e3_100_eb["rmse_weighted"]; digits = 2))) decisively outperforms Raw MLE ($(_acc_fmt_pct(e3_100_mle["rmse_weighted"]; digits = 2))).",
+            " three-pointers (plus strictly prior FT% and shot-mix features) to predict rest-of-season 3PT%, Raw MLE suffers $(_acc_fmt_pct(e3_25_mle["rmse_weighted"]; digits = 2)) weighted RMSE at 25 attempts ($(_acc_fmt_pct(e3_25_mle["talent_rmse"]; digits = 2)) debiased true-talent RMSE), whereas Empirical Bayes cuts error to $(_acc_fmt_pct(e3_25_eb["rmse_weighted"]; digits = 2)) ($(_acc_fmt_pct(e3_25_eb["talent_rmse"]; digits = 2)) talent RMSE). Even at 100 attempts, Empirical Bayes ($(_acc_fmt_pct(e3_100_eb["rmse_weighted"]; digits = 2))) substantially outperforms Raw MLE ($(_acc_fmt_pct(e3_100_mle["rmse_weighted"]; digits = 2))).",
         ),
         isnothing(jokic_ex) ? DOM.p("") : DOM.p(
-            "A vivid $(ds["season_label"]) example is Nikola Jokić: after shooting an blistering $(_acc_fmt_pct(jokic_ex["obs_pct"])) on his first 100 threes, Empirical Bayes shrunk his projection to $(_acc_fmt_pct(jokic_ex["eb_pred"]))—and over his remaining $(_acc_fmt_int(jokic_ex["n_rem"])) threes he converted $(_acc_fmt_pct(jokic_ex["rem_pct"])). Across 2015–2025 consecutive seasons (Year ",
+            "A vivid $(ds["season_label"]) example is Nikola Jokić: after shooting $(_acc_fmt_pct(jokic_ex["obs_pct"])) on his first 100 threes, Empirical Bayes shrunk his projection to $(_acc_fmt_pct(jokic_ex["eb_pred"])), and over his remaining $(_acc_fmt_int(jokic_ex["n_rem"])) threes his conversion rate regressed to $(_acc_fmt_pct(jokic_ex["rem_pct"])). Across 2015–2025 consecutive seasons (Year ",
             tex("t \\to t+1"),
             "), adding Year-",
             tex("t"),
@@ -660,7 +660,7 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig7_nba_prediction_benchmark"]);
             number = "Figure 7",
             title = "2024–25 Early-Season Out-of-Sample Prediction Benchmark and Regression to the Mean",
-            caption = "Panel A tracks weighted rest-of-season 3PT% prediction RMSE across early-season observation windows; Panel B plots each player's first 100 3PA against their rest-of-season 3PT%, showing how Empirical Bayes shrinkage matches the true regression-to-the-mean slope.",
+            caption = "Panel A tracks weighted rest-of-season 3PT% prediction RMSE across early-season observation windows; Panel B plots each player's first 100 3PA against their rest-of-season 3PT%, showing how Empirical Bayes shrinkage closely tracks the regression-to-the-mean slope.",
         ),
         data_table(
             ["NBA Shot Type", "Qualifying Players", "Population Mean", "True Skill SD", tex("N_{50}") * " (50% Reliability)", tex("N_{80}") * " (80% Reliability)"],
@@ -750,14 +750,14 @@ function accuracy_content_en(res::AbstractDict, fig_dir::AbstractString)
             ),
             DOM.li(
                 DOM.strong("Protocol C (Binary Streak Indicator " * tex("L_N \\ge 5") * "): "),
-                "Collapses information even further for above-average shooters, since both 50% and 60% shooters almost always log at least one 5-streak in 100 attempts.",
+                "Loses even more statistical information for above-average shooters, since both 50% and 60% shooters almost always log at least one 5-streak in 100 attempts, making them difficult to separate.",
             ),
         ),
         callout_box(
             "Practical Playbook: Three Rules for Scouting Shooters Accurately",
             [
                 "1. Count makes and attempts, not just streaks: simply tallying total makes out of 100 shots delivers more than 4x the statistical efficiency of watching for a 5-make streak.",
-                "2. Always recover the hidden denominator " * tex("N") * ": hitting 10 straight free throws inside a 100-shot session centers true accuracy around 77%, not 90%; hitting 5 straight threes inside 200 practice shots implies roughly 43% gym accuracy (~34% in pickup games).",
+                "2. Check the hidden denominator " * tex("N") * ": hitting 10 straight free throws inside a 100-shot session centers true accuracy around 77%, not 90%; hitting 5 straight threes inside 200 practice shots implies roughly 43% gym accuracy (~34% in pickup games).",
                 "3. Reproducible toolkit: all Beta-Binomial inference, exact Markov streak inversion, and context-translation routines backing this study live cleanly inside the package's modular accuracy submodule.",
             ];
             kind = :insight,

@@ -114,10 +114,10 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
     )
 
     verdict = callout_box(
-        "Core Verdict: Single-Handler Dominance Raises Regular-Season Floors via Free Throws, While Ball Movement & Quick Decisions Govern Playoff Ceilings",
+        "Core Verdict: Single-Handler Dominance Raises Regular-Season Floors via Free Throws, While Ball Movement & Quick Decisions Align More Closely With Playoff Ceilings",
         [
             "At first glance, teams with higher primary-handler possession time post stronger regular-season offenses (the top 25% group averages an rORtg of $(_poss_fmt_num(q4["r_ortg_mean"]; signed = true)) vs. $(_poss_fmt_num(q1["r_ortg_mean"]; signed = true)) for the lowest 25%). Two deeper mechanisms explain why: first, the primary confounder is star talent itself—star caliber (NBA's Player Impact Estimate, PIE, and core TS%, defined in Section 2) alone explain $(_poss_fmt_pct(m_m4["marginal_r2"])) of team rORtg variance, shrinking the possession-time slope from $(_poss_fmt_num(fe_naive["estimate"]; signed = true)) to $(_poss_fmt_num(fe_full_top["estimate"]; signed = true)) ($(tex("p $(_poss_fmt_pval_eq(fe_full_top["p_value"]))"))). That residual lift comes mainly from drawing free throws ($(_poss_fmt_pp(ff_fta_top["estimate"]))) and translates into zero statistically significant regular-season win-percentage gain ($(tex("p $(_poss_fmt_pval_eq(ff_win_top["p_value"]))"))).",
-            "Second, when we apply a Mundlak within-player model to track the exact same star across seasons, the within-player slope turns sharply negative ($(tex("\\hat{\\beta}_{\\text{within}} = $(_poss_fmt_num(w_in["estimate"]; signed = true))")) pts/100 per min/g, $(tex("p $(_poss_fmt_pval_eq(w_in["p_value"]))"))): forcing the same superstar to hold the ball +1 extra minute per game coincides with worse team offense. In the playoffs, heliocentric teams reach Conference Finals ($(_poss_fmt_pct(tier_high["conf_finals_rate"]))) and win titles ($(_poss_fmt_pct(tier_high["champion_rate"]))) at roughly half the rate of low-dominance teams ($(_poss_fmt_pct(tier_low["conf_finals_rate"])) / $(_poss_fmt_pct(tier_low["champion_rate"]))), and regular-season team passing is the sole style predictor that significantly preserves playoff offense and adds playoff wins.",
+            "Second, when we apply a Mundlak within-player model to track the exact same star across seasons, the within-player slope turns sharply negative ($(tex("\\hat{\\beta}_{\\text{within}} = $(_poss_fmt_num(w_in["estimate"]; signed = true))")) pts/100 per min/g, $(tex("p $(_poss_fmt_pval_eq(w_in["p_value"]))"))): holding the ball +1 extra minute per game relative to a star's own career mean coincides with worse team offense (often reflecting thin secondary creation). In the playoffs, heliocentric teams reach Conference Finals ($(_poss_fmt_pct(tier_high["conf_finals_rate"]))) and win titles ($(_poss_fmt_pct(tier_high["champion_rate"]))) at roughly half the rate of low-dominance teams ($(_poss_fmt_pct(tier_low["conf_finals_rate"])) / $(_poss_fmt_pct(tier_low["champion_rate"]))), and among the regular-season style metrics tested, team passing is the sole predictor that significantly associates with playoff offense retention and playoff wins.",
         ];
         kind = :verdict,
     )
@@ -130,7 +130,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "Since the 2013–14 season, NBA optical player tracking has measured every player's ",
             DOM.strong("actual time of possession (in minutes)"),
-            ", touches, seconds per touch, passes made, and offensive distance covered. Unlike usage rate (USG%)—which conflates a quick catch-and-shoot finisher with a floor-pounding ball-handler—optical tracking isolates true ball dominance down to the second.",
+            ", touches, seconds per touch, passes made, and offensive distance covered. Unlike usage rate (USG%)—which conflates a quick catch-and-shoot finisher with a floor-pounding ball-handler—optical tracking records ball-handling duration alongside touches and passing.",
         ),
         callout_box(
             "Definition: What Is Usage Rate (USG%), and Why Doesn't It Measure Possession Time?",
@@ -234,7 +234,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "Method Note: Why Pair Team LMMs with a Mundlak Within-Star Decomposition?",
             [
-                "Cross-sectional regressions reveal whether ball-dominant teams score more, but cannot separate tactical causation from roster construction. Team-level Linear Mixed Models (with franchise random intercepts and explicit star-talent controls) absorb static franchise traits and star quality;",
+                "Cross-sectional regressions reveal whether ball-dominant teams score more, but cannot separate tactical causation from roster construction. Team-level Linear Mixed Models (with franchise random intercepts and explicit star-talent proxies) help control for static franchise traits and star quality;",
                 "The Mundlak decomposition goes one step further for repeat primary handlers (≥3 seasons, ≥3.5 min/g TOP): it splits each star's seasonal possession time into their career average (" * tex("\\gamma_{\\text{between}}") * ") and year-to-year deviations from their own norm (" * tex("\\gamma_{\\text{within}}") * "), testing whether team offense improves or worsens when the exact same star holds the ball longer.",
             ];
             kind = :insight,
@@ -313,12 +313,12 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
                 "• Degrees of Freedom (DoF): The number of parameters estimated by the model; higher DoF indicates greater model complexity.",
                 "• AIC & " * tex("\\Delta\\mathrm{AIC}") * ": Akaike Information Criterion, balancing goodness-of-fit against complexity—lower is better. " * tex("\\Delta\\mathrm{AIC} = \\mathrm{AIC} - \\mathrm{AIC}_{\\min}") * " measures distance from the best-fitting model in the table (< 2 is essentially tied; > 10 is clearly inferior—note M5 vs. M6 differs by only 1.96, so the quadratic term is unnecessary).",
                 "• Marginal " * tex("R^2") * " & Conditional " * tex("R^2") * ": Variance explained in mixed-effects models. Marginal " * tex("R^2") * " measures the share of rORtg variance explained by fixed predictors alone (style and talent), while Conditional " * tex("R^2") * " also includes franchise-level random intercepts (" * tex("u_k") * ").",
-                "• LRT " * tex("p") * "-value (vs. M0): Likelihood Ratio Test assessing whether the model's fit improvement over the null baseline (M0) is statistically significant (" * tex("p < 0.05") * " conventional threshold; " * tex("p < 0.0001") * " overwhelming evidence).",
+                "• LRT " * tex("p") * "-value (vs. M0): Likelihood Ratio Test assessing whether the model's fit improvement over the null baseline (M0) is statistically significant (" * tex("p < 0.05") * " conventional threshold; " * tex("p < 0.0001") * " strong statistical evidence).",
             ];
             kind = :insight,
         ),
         DOM.p(
-            "Adding a quadratic TOP term (M6 vs. M5) reveals no significant regular-season inverted-U curvature ($(_poss_fmt_num(fe_full_quad_sq["estimate"]; signed = true)), $(tex("p $(_poss_fmt_pval_eq(fe_full_quad_sq["p_value"]))"))). As Figure 2B shows, holding star talent at league average flattens the naive curve dramatically.",
+            "Adding a quadratic TOP term (M6 vs. M5) reveals no significant regular-season inverted-U curvature ($(_poss_fmt_num(fe_full_quad_sq["estimate"]; signed = true)), $(tex("p $(_poss_fmt_pval_eq(fe_full_quad_sq["p_value"]))"))). As Figure 2B shows, holding star talent at league average flattens the naive curve substantially.",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig2_dominance_vs_offense"]);
@@ -327,17 +327,17 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             caption = "Panel A plots team-seasons, quartile means (±95% CI), and the uncontrolled quadratic fit; Panel B holds star PIE, core TS%, and passing at league average to isolate the controlled slope (teal) against the confounded naive curve (dashed vermilion).",
         ),
         DOM.p(
-            "Why does controlled primary-handler TOP retain a modest regular-season rORtg edge ($(_poss_fmt_num(fe_full_top["estimate"]; signed = true)) pts/100) yet produce zero statistically significant regular-season winning gain (Win% $(_poss_fmt_pp(ff_win_top["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_win_top["p_value"]))")); NetRtg $(_poss_fmt_num(ff_net_top["estimate"]; signed = true)), $(tex("p $(_poss_fmt_pval_eq(ff_net_top["p_value"]))")))? Figure 3 decomposes the exact Four Factors trade-off:",
+            "Why does controlled primary-handler TOP retain a modest regular-season rORtg edge ($(_poss_fmt_num(fe_full_top["estimate"]; signed = true)) pts/100) yet produce zero statistically significant regular-season winning gain (Win% $(_poss_fmt_pp(ff_win_top["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_win_top["p_value"]))")); NetRtg $(_poss_fmt_num(ff_net_top["estimate"]; signed = true)), $(tex("p $(_poss_fmt_pval_eq(ff_net_top["p_value"]))")))? Figure 3 decomposes the Four Factors trade-off:",
         ),
         DOM.p(
             "• ",
             DOM.strong("Ball dominance manufactures free throws"),
-            ": A +1 SD increase in primary TOP boosts relative FTA rate by $(_poss_fmt_pp(ff_fta_top["estimate"])) ($(tex("p $(_poss_fmt_pval_eq(ff_fta_top["p_value"]))"))), while its direct effect on shot quality (eFG%) is insignificant ($(_poss_fmt_pp(ff_efg_top["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_efg_top["p_value"]))"))). Pick-and-roll heavy engines act as low-turnover foul-drawing floor-raisers.",
+            ": A +1 SD higher primary TOP associates with $(_poss_fmt_pp(ff_fta_top["estimate"])) higher relative FTA rate ($(tex("p $(_poss_fmt_pval_eq(ff_fta_top["p_value"]))"))), while its direct association with shot quality (eFG%) is insignificant ($(_poss_fmt_pp(ff_efg_top["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_efg_top["p_value"]))"))). Pick-and-roll heavy engines act as low-turnover foul-drawing floor-raisers.",
         ),
         DOM.p(
             "• ",
-            DOM.strong("Passing elevates shot quality and assists, with a turnover/foul trade-off"),
-            ": Controlling for talent, +1 SD in team passes lifts relative eFG% by $(_poss_fmt_pp(ff_efg_pass["estimate"])) ($(tex("p $(_poss_fmt_pval_eq(ff_efg_pass["p_value"]))"))) and AST% by $(_poss_fmt_pp(ff_ast_pass["estimate"])) ($(tex("p $(_poss_fmt_pval_eq(ff_ast_pass["p_value"]))"))), offset by slightly higher turnovers ($(_poss_fmt_pp(ff_tov_pass["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_tov_pass["p_value"]))"))) and lower FTA rate ($(_poss_fmt_pp(ff_fta_pass["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_fta_pass["p_value"]))"))).",
+            DOM.strong("Passing aligns with higher shot quality and assists, with a turnover/foul trade-off"),
+            ": Controlling for talent proxies, each +1 SD higher team passes associates with $(_poss_fmt_pp(ff_efg_pass["estimate"])) higher relative eFG% ($(tex("p $(_poss_fmt_pval_eq(ff_efg_pass["p_value"]))"))) and $(_poss_fmt_pp(ff_ast_pass["estimate"])) higher AST% ($(tex("p $(_poss_fmt_pval_eq(ff_ast_pass["p_value"]))"))), offset by slightly higher turnovers ($(_poss_fmt_pp(ff_tov_pass["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_tov_pass["p_value"]))"))) and lower FTA rate ($(_poss_fmt_pp(ff_fta_pass["estimate"])), $(tex("p $(_poss_fmt_pval_eq(ff_fta_pass["p_value"]))"))).",
         ),
         DOM.p(
             "• ",
@@ -473,14 +473,14 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             caption = "Table 5: Mundlak within-between longitudinal LMM predicting team rORtg for repeat ball-handlers (Marginal R² = $(_poss_fmt_pct(mods["within_player_r2m"]))).",
         ),
         DOM.p(
-            "The takeaway is unambiguous: ",
+            "The pattern is consistent: ",
             DOM.strong("giving the same superstar even more clock time does not boost team offense—rather, when a star is forced to shoulder extra possession minutes due to thin secondary creation, team efficiency declines"),
             ". Figure 6A illustrates three franchise transitions:",
         ),
         DOM.p(
             "• ",
             DOM.strong("Golden State Warriors (2014 → 2019)"),
-            ": Under Mark Jackson in 2013–14, Stephen Curry held the ball 7.39 min/g on 262.7 team passes/g for a +0.62 rORtg. Under Steve Kerr's motion system (2015–2019), Curry's TOP fell to 4.77–5.79 min/g while passes jumped to 306.6–323.3/g, rocketing team rORtg to +4.96–+7.94 and three championships.",
+            ": Under Mark Jackson in 2013–14, Stephen Curry held the ball 7.39 min/g on 262.7 team passes/g for a +0.62 rORtg. Under Steve Kerr's motion system (2015–2019), Curry's TOP fell to 4.77–5.79 min/g while passes jumped to 306.6–323.3/g, lifting team rORtg to +4.96–+7.94 alongside three championships.",
         ),
         DOM.p(
             "• ",
@@ -550,7 +550,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
     ]
 
     sec7 = [
-        DOM.h2("7. The Playoff Crucible & Profiles of All 13 NBA Champions"),
+        DOM.h2("7. Playoff Translation & Profiles of All 13 NBA Champions"),
         DOM.p(
             "Seven-game playoff series strip away regular-season comfort through tailored traps, switching, and fatigue. Stratifying all $(ds["n_paired_playoff_teams"]) playoff teams into tertiles of regular-season #1 TOP (Table 7 & Figure 7) reveals a steep advancement gap:",
         ),
@@ -569,8 +569,8 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             " and star ",
             tex("\\mathrm{PIE}_{\\max}"),
             " (Table 8), ",
-            DOM.strong("regular-season team passing is the sole style predictor that significantly preserves playoff offense and generates playoff wins"),
-            ": +1 SD in RS passes predicts $(_poss_fmt_num(po_d_pass["estimate"]; signed = true)) rORtg retention ($(tex("p $(_poss_fmt_pval_eq(po_d_pass["p_value"]))"))) and $(_poss_fmt_num(po_w_pass["estimate"]; signed = true)) extra playoff wins ($(tex("p $(_poss_fmt_pval_eq(po_w_pass["p_value"]))"))).",
+            DOM.strong("among the tested style predictors, regular-season team passing is the sole metric that significantly associates with playoff offensive retention and wins"),
+            ": +1 SD in RS passes corresponds to $(_poss_fmt_num(po_d_pass["estimate"]; signed = true)) rORtg retention ($(tex("p $(_poss_fmt_pval_eq(po_d_pass["p_value"]))"))) and $(_poss_fmt_num(po_w_pass["estimate"]; signed = true)) higher playoff wins ($(tex("p $(_poss_fmt_pval_eq(po_w_pass["p_value"]))"))).",
         ),
         data_table(
             ["RS Style Predictor (Controlling RS $(tex("\\mathrm{rORtg}")) & $(tex("\\mathrm{PIE}_{\\max}")) )", "PO rORtg Delta Est.", "p-value", "Playoff Wins Est.", "p-value"],
@@ -604,7 +604,7 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("2025 Oklahoma City (Shai Gilgeous-Alexander, 6.64 min, 73rd pctile)"),
             " and ",
             DOM.strong("2026 New York (Jalen Brunson, 8.00 min, 100th pctile, +6.45 playoff rORtg surge)"),
-            " proved that elite low-turnover ball-handlers flanked by modern five-out spacing can also conquer the postseason. Historically, however, they remain rare exceptions rather than the baseline championship template.",
+            " showed that high-usage guards with low turnover rates, strong midrange scoring, and modern five-out spacing can also succeed in the postseason. Across the 2014–2026 distribution, however, such paths remain less common and place demanding requirements on personnel and shooting.",
         ),
         data_table(
             ["Season", "Team", "Primary Handler", "RS TOP (Pctile)", "RS HHI", "RS Passes (Pctile)", "RS rORtg", "PO rORtg", "PO Delta"],
@@ -625,9 +625,9 @@ function possession_content_en(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "On-Court Synthesis: Why Five-Man Motion Is Usually More Effective—And How to Absorb On-Ball Core Strengths",
             [
-                "The data does not endorse directionless passing without a threat: as Figure 8A shows, extreme ball dispersion without a primary advantage creator (right tail of 1/HHI) drops below 45% winning. Great offense pairs creation gravity with rapid, shared decision-making:",
-                "1) A Jokić/Warriors-style multi-pass, off-ball movement attack enjoys the strongest historical playoff resilience and title odds—provided passes are paired with real screening, cutting, and shooting pressure rather than passive perimeter swings;",
-                "2) Even with a dominant on-ball star, the real multiplier is not holding the ball for eight seconds every trip, but collapsing the shell and triggering quick 0.5-second reads so all five players attack the advantage.",
+                "The data does not endorse directionless passing without a threat: as Figure 8A shows, extreme ball dispersion without a primary advantage creator (right tail of 1/HHI) drops below 45% winning. In the historical sample, competitive offenses typically pair creation gravity with rapid, shared decision-making:",
+                "1) A Jokić/Warriors-style multi-pass, off-ball movement attack tends to show stronger historical playoff resilience and title odds—provided passes are paired with real screening, cutting, and shooting pressure rather than passive perimeter swings;",
+                "2) Even with a dominant on-ball star, the larger upside often comes not from holding the ball for eight seconds every trip, but from collapsing the shell and triggering quick 0.5-second reads so all five players attack the advantage.",
             ];
             kind = :verdict,
         ),

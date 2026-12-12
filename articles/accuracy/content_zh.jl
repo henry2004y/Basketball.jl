@@ -182,7 +182,7 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
             (
                 label = "训练三分 5 连中的门槛",
                 value = _acc_fmt_pct(tp_w35["prob_n200"]),
-                note = "哪怕真实三分只有 35%，一小时投 200 球也有近半概率看到 5 连中；仅 30 球内轻松连中才指向 60% 准度",
+                note = "哪怕真实三分只有 35%，一小时投 200 球也有近半概率看到 5 连中；通常只有频繁在 30 球内打出 5 连中，才更倾向于指向 55%–60% 左右的准度",
             ),
             (
                 label = "NBA 三分 50% 信号稳定阈值",
@@ -226,7 +226,7 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("\\sqrt{p(1-p)/N}"),
             "。这个看似温和的 ",
             tex("1/\\sqrt{N}"),
-            " 法则，在篮球常见的出手数下有着惊人的不确定性：当真实三分命中率 ",
+            " 法则，在篮球常见的出手数下仍存在相当可观的不确定性：当真实三分命中率 ",
             tex("p = 35\\%"),
             " 时，如果只看一场野球的 ",
             tex("N = 20"),
@@ -284,7 +284,7 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
         data_table(
             ["真实命中率 / 群体场景", "出手数 " * tex("N"), "95% 区间半宽", "说明"],
             [
-                ["三分 35%（单场野球）", "20", _acc_fmt_pct(p35_n20["wilson_half_width"]; digits = 1), "单场手感波动完全掩盖真实水平差异"],
+                ["三分 35%（单场野球）", "20", _acc_fmt_pct(p35_n20["wilson_half_width"]; digits = 1), "单场抽样波动极大，很容易掩盖水平相近球员之间的真实差异"],
                 ["三分 35%（一小时训练）", "100", _acc_fmt_pct(p35_n100["wilson_half_width"]; digits = 1), "足以大致分辨业余菜鸟与准星射手，但仍难区分 35% 与 42%"],
                 ["三分 35%（高阶精度基准）", "400", _acc_fmt_pct(p35_n400["wilson_half_width"]; digits = 1), "接近传统媒体认为三分命中率稳定的大样本门槛"],
                 ["罚球 75%（百球测试）", "100", _acc_fmt_pct(p75_n100["wilson_half_width"]; digits = 1), "因 " * tex("p") * " 远离 50% 且群体方差更大，稳定性显著高于三分"],
@@ -369,7 +369,7 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "既然小样本包含大量随机噪音，直接把 ",
             tex("K / N"),
-            " 当作球员的“真实命中率”几乎一定会系统性高估好样本、低估差样本。借助上面介绍的共轭 Beta-Binomial 贝叶斯框架，只要确定人群先验 ",
+            " 当作球员的“真实命中率”，在统计期望上往往会系统性高估偏高样本、低估偏低样本。借助上面介绍的共轭 Beta-Binomial 贝叶斯框架，只要确定人群先验 ",
             tex("\\text{Beta}(\\alpha_0, \\beta_0)"),
             "（均值 ",
             tex("\\mu_0"),
@@ -389,7 +389,7 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("M_0 \\approx $(_acc_fmt_int(pr_am_3p["effective_n"]))"),
             "）为例：如果一名球友在某场野球三分 6 中 4（表面高达 $(_acc_fmt_pct(sc_4_6["obs_pct"]))），由于数据权重 ",
             tex("w"),
-            " 只有 $(_acc_fmt_pct(sc_4_6["shrinkage_weight"]))，他的后验真实命中率均值其实会回拉到 $(_acc_fmt_pct(sc_4_6["post_mean"]))（95% 可信区间 $(_acc_fmt_ci(sc_4_6["ci95_low"], sc_4_6["ci95_high"]))）；而如果他在一小时训练里实打实投出 100 中 55（$(_acc_fmt_pct(sc_55_100["obs_pct"]))），数据权重升至 $(_acc_fmt_pct(sc_55_100["shrinkage_weight"]))，后验均值便稳稳落在 $(_acc_fmt_pct(sc_55_100["post_mean"]))（95% 区间 $(_acc_fmt_ci(sc_55_100["ci95_low"], sc_55_100["ci95_high"]))）。进一步利用 Beta-Binomial 后验预测分布，我们还能直接预测他“下一组 10 投”最可能投进几球。",
+            " 只有 $(_acc_fmt_pct(sc_4_6["shrinkage_weight"]))，他的后验真实命中率均值其实会回拉到 $(_acc_fmt_pct(sc_4_6["post_mean"]))（95% 可信区间 $(_acc_fmt_ci(sc_4_6["ci95_low"], sc_4_6["ci95_high"]))）；而如果他在一小时训练里实打实投出 100 中 55（$(_acc_fmt_pct(sc_55_100["obs_pct"]))），数据权重升至 $(_acc_fmt_pct(sc_55_100["shrinkage_weight"]))，后验均值落在 $(_acc_fmt_pct(sc_55_100["post_mean"]))（95% 区间 $(_acc_fmt_ci(sc_55_100["ci95_low"], sc_55_100["ci95_high"]))）。进一步利用 Beta-Binomial 后验预测分布，我们还能直接预测他“下一组 10 投”最可能投进几球。",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig2_bayesian_shrinkage"]);
@@ -484,15 +484,15 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.ul(
             DOM.li(
                 DOM.strong("罚球 10 连中（" * tex("k = 10") * "）："),
-                "真实罚球只有 75% 的人，数学期望需投 $(_acc_fmt_num(ft_w75["expected_shots"]; digits = 1)) 球完成一次 10 连中（投 50 球有 $(_acc_fmt_pct(ft_w75["prob_n50"])) 概率达成，投 100 球高达 $(_acc_fmt_pct(ft_w75["prob_n100"]))）；真实 80% 的射手期望只需 $(_acc_fmt_num(ft_w80["expected_shots"]; digits = 1)) 球（50 球内概率 $(_acc_fmt_pct(ft_w80["prob_n50"]))，100 球内 $(_acc_fmt_pct(ft_w80["prob_n100"]))）。换言之，在一轮 50–100 球的罚球训练里“能轻松打出 10 连中”，真实水平很可能只在 75%–80%，远未达到 90%；只有当你总是在二三十球内（",
+                "真实罚球只有 75% 的人，数学期望需投 $(_acc_fmt_num(ft_w75["expected_shots"]; digits = 1)) 球完成一次 10 连中（投 50 球有 $(_acc_fmt_pct(ft_w75["prob_n50"])) 概率达成，投 100 球高达 $(_acc_fmt_pct(ft_w75["prob_n100"]))）；真实 80% 的射手期望只需 $(_acc_fmt_num(ft_w80["expected_shots"]; digits = 1)) 球（50 球内概率 $(_acc_fmt_pct(ft_w80["prob_n50"]))，100 球内 $(_acc_fmt_pct(ft_w80["prob_n100"]))）。换言之，在一轮 50–100 球的罚球训练里“能轻松打出 10 连中”，真实水平很可能只在 75%–80%，远未达到 90%；通常只有当你常常能在二三十球内（",
                 tex("\\mathbb{E}[T_{10}] \\approx $(_acc_fmt_num(ft_w90["expected_shots"]; digits = 1))"),
-                " 球）就能自然做到 10 连中，才真正指向 85%–90% 级别。",
+                " 球）完成 10 连中，才更倾向于指向 85%–90% 级别。",
             ),
             DOM.li(
                 DOM.strong("三分 5 连中（" * tex("k = 5") * "）："),
-                "哪怕训练空位三分真实只有 35%，只要投满一小时 200 球，出现至少一次 5 连中的概率也有 $(_acc_fmt_pct(tp_w35["prob_n200"]))（接近抛硬币）；真实 40% 的球友，投 100 球有 $(_acc_fmt_pct(tp_w40["prob_n100"])) 概率、投 200 球有 $(_acc_fmt_pct(tp_w40["prob_n200"])) 概率打出 5 连中；真实 50% 的训练准星期望需 $(_acc_fmt_num(tp_w50["expected_shots"]; digits = 1)) 球出现 5 连中（50 球内概率 $(_acc_fmt_pct(tp_w50["prob_n50"]))）。只有那种“刚热身二三十球（",
+                "哪怕训练空位三分真实只有 35%，只要投满一小时 200 球，出现至少一次 5 连中的概率也有 $(_acc_fmt_pct(tp_w35["prob_n200"]))（接近抛硬币）；真实 40% 的球友，投 100 球有 $(_acc_fmt_pct(tp_w40["prob_n100"])) 概率、投 200 球有 $(_acc_fmt_pct(tp_w40["prob_n200"])) 概率打出 5 连中；真实 50% 的训练准星期望需 $(_acc_fmt_num(tp_w50["expected_shots"]; digits = 1)) 球出现 5 连中（50 球内概率 $(_acc_fmt_pct(tp_w50["prob_n50"]))）。通常只有经常在热身二三十球内（",
                 tex("\\mathbb{E}[T_5] \\approx $(_acc_fmt_num(tp_w60["expected_shots"]; digits = 1))"),
-                " 球）就信手拈来的 5 连中”，才真正对应 55%–60% 的空位神射水准。",
+                " 球）就能打出的 5 连中，才更有力地支持 55%–60% 左右的空位投射水准。",
             ),
         ),
         figure_block(
@@ -666,13 +666,13 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             DOM.strong("第一，真实边际 Beta-Binomial 稳定阈值。"),
-            "不同投篮类型的稳定速度天差地别：罚球因为球员间真实分化大（标准差 $(_acc_fmt_pct(stab_ft["true_sd"]))），仅需 $(_acc_fmt_int(stab_ft["n_50"])) 球即可达到 50% 信度；篮下终结与底角三分分别需要 $(_acc_fmt_int(_acc_find_by(nba_stab, "shot_type", "Restricted Area")["n_50"])) 次与 $(_acc_fmt_int(stab_c3["n_50"])) 次；而全联盟三分整体与弧顶三分因为射手间真实差距极窄（标准差分别仅 $(_acc_fmt_pct(stab_3p["true_sd"])) 与 $(_acc_fmt_pct(stab_atb["true_sd"]))），其 ",
+            "不同投篮类型的稳定速度差异显著：罚球因为球员间真实分化大（标准差 $(_acc_fmt_pct(stab_ft["true_sd"]))），仅需 $(_acc_fmt_int(stab_ft["n_50"])) 球即可达到 50% 信度；篮下终结与底角三分分别需要 $(_acc_fmt_int(_acc_find_by(nba_stab, "shot_type", "Restricted Area")["n_50"])) 次与 $(_acc_fmt_int(stab_c3["n_50"])) 次；而全联盟三分整体与弧顶三分因为射手间真实差距极窄（标准差分别仅 $(_acc_fmt_pct(stab_3p["true_sd"])) 与 $(_acc_fmt_pct(stab_atb["true_sd"]))），其 ",
             tex("N_{50}"),
             " 分别高达 $(_acc_fmt_int(stab_3p["n_50"])) 次与 $(_acc_fmt_int(stab_atb["n_50"])) 次，80% 信度阈值更是超过千次出手！",
         ),
         DOM.p(
             DOM.strong("第二，职业比赛的真实连中频次与“分组回归均值陷阱”。"),
-            "我们将每位达标球员按时间顺序切成互不重叠的 100 次三分区块（以及 50 次罚球区块），并用“留出当前区块后的剩余赛季命中率”作为分组基准以消除机械相关性。在三分 36%–40% 的主力射手区间，真实比赛中每 100 球出现至少一次 5 连中的比例为 $(_acc_fmt_pct(sv3_36_40["observed_streak_rate"]))，与独立同分布理论预测 $(_acc_fmt_pct(sv3_36_40["theory_iid_rate"])) 几乎严丝合缝！而在“留出命中率 ",
+            "我们将每位达标球员按时间顺序切成互不重叠的 100 次三分区块（以及 50 次罚球区块），并用“留出当前区块后的剩余赛季命中率”作为分组基准以消除机械相关性。在三分 36%–40% 的主力射手区间，真实比赛中每 100 球出现至少一次 5 连中的比例为 $(_acc_fmt_pct(sv3_36_40["observed_streak_rate"]))，与独立同分布理论预测 $(_acc_fmt_pct(sv3_36_40["theory_iid_rate"])) 非常接近。而在“留出命中率 ",
             tex("\\ge 40\\%"),
             "”的高分组中，实际观测 5 连中率为 $(_acc_fmt_pct(sv3_ge40["observed_streak_rate"]))（低于按照表面 42.5% 计算的 $(_acc_fmt_pct(sv3_ge40["theory_iid_rate"]))）——这恰好印证了第一节的收缩原理：在有限剩余样本下能靠原始命中率跨过 40% 门槛的球员，很大一部分真实三分实力其实在 37%–39% 左右，在留出测试区块中自然向均值回归。",
         ),
@@ -690,10 +690,10 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("第三，严格无数据泄漏的赛季初预测基准。"),
             "将每位球员赛季前 ",
             tex("N_{\\text{obs}} \\in \\{25, 50, 100, 150, 200\\}"),
-            " 次三分作为观察窗口（严格仅使用该时间点之前的罚球与出手结构特征），去预测同一球员赛季剩余全部三分命中率，结果非常震撼：前 25 次三分时，直接外推原始命中率的加权 RMSE 高达 $(_acc_fmt_pct(e3_25_mle["rmse_weighted"]; digits = 2))（扣除剩余赛季二项抽样噪音后的“真实能力 RMSE”为 $(_acc_fmt_pct(e3_25_mle["talent_rmse"]; digits = 2))），而经验贝叶斯收缩直接把误差压低到 $(_acc_fmt_pct(e3_25_eb["rmse_weighted"]; digits = 2))（真实能力 RMSE 仅 $(_acc_fmt_pct(e3_25_eb["talent_rmse"]; digits = 2))）；即使看了 100 次三分，原始命中率误差仍有 $(_acc_fmt_pct(e3_100_mle["rmse_weighted"]; digits = 2))，依然大幅落后于经验贝叶斯的 $(_acc_fmt_pct(e3_100_eb["rmse_weighted"]; digits = 2))。",
+            " 次三分作为观察窗口（严格仅使用该时间点之前的罚球与出手结构特征），去预测同一球员赛季剩余全部三分命中率，不同方法的预测差距十分明显：前 25 次三分时，直接外推原始命中率的加权 RMSE 高达 $(_acc_fmt_pct(e3_25_mle["rmse_weighted"]; digits = 2))（扣除剩余赛季二项抽样噪音后的“真实能力 RMSE”为 $(_acc_fmt_pct(e3_25_mle["talent_rmse"]; digits = 2))），而经验贝叶斯收缩直接把误差压低到 $(_acc_fmt_pct(e3_25_eb["rmse_weighted"]; digits = 2))（真实能力 RMSE 仅 $(_acc_fmt_pct(e3_25_eb["talent_rmse"]; digits = 2))）；即使看了 100 次三分，原始命中率误差仍有 $(_acc_fmt_pct(e3_100_mle["rmse_weighted"]; digits = 2))，依然大幅落后于经验贝叶斯的 $(_acc_fmt_pct(e3_100_eb["rmse_weighted"]; digits = 2))。",
         ),
         isnothing(jokic_ex) ? DOM.p("") : DOM.p(
-                "一个极具代表性的 $(ds["season_label"]) 赛季真实案例是尼古拉·约基奇（Nikola Jokić）：他在赛季前 100 次三分出手投出了惊人的 $(_acc_fmt_pct(jokic_ex["obs_pct"]))，但经验贝叶斯模型在当时便将其收缩预测为 $(_acc_fmt_pct(jokic_ex["eb_pred"]))——而约基奇在赛季剩余 $(_acc_fmt_int(jokic_ex["n_rem"])) 次三分出手中的实际命中率恰好是 $(_acc_fmt_pct(jokic_ex["rem_pct"]))！此外，在 2015–2025 跨赛季（第 ",
+                "一个极具代表性的 $(ds["season_label"]) 赛季真实案例是尼古拉·约基奇（Nikola Jokić）：他在赛季前 100 次三分出手投出了高达 $(_acc_fmt_pct(jokic_ex["obs_pct"])) 的命中率，经验贝叶斯模型在当时将其收缩预测为 $(_acc_fmt_pct(jokic_ex["eb_pred"]))，而约基奇在赛季剩余 $(_acc_fmt_int(jokic_ex["n_rem"])) 次三分出手中的实际命中率最终回落至 $(_acc_fmt_pct(jokic_ex["rem_pct"]))。此外，在 2015–2025 跨赛季（第 ",
                 tex("t"),
                 " 年预测第 ",
                 tex("t+1"),
@@ -705,7 +705,7 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig7_nba_prediction_benchmark"]);
             number = "图 7",
             title = "2024–25 赛季初样本外预测基准与“均值回归”实景",
-            caption = "左图（A）对比随着早春观察窗口扩大，原始命中率、经验贝叶斯与多信号联合模型在剩余赛季三分上的加权预测 RMSE；右图（B）展示前 100 次三分与剩余赛季命中率的实测散点，平缓的蓝色收缩线精准捕捉了向均值回归的斜率。",
+            caption = "左图（A）对比随着早春观察窗口扩大，原始命中率、经验贝叶斯与多信号联合模型在剩余赛季三分上的加权预测 RMSE；右图（B）展示前 100 次三分与剩余赛季命中率的实测散点，平缓的蓝色收缩线较好地刻画了向均值回归的斜率。",
         ),
         data_table(
             ["NBA 投篮类型", "达标球员数", "群体均值", "真实标准差", "50% 信度阈值", "80% 信度阈值"],
@@ -792,18 +792,18 @@ function accuracy_content_zh(res::AbstractDict, fig_dir::AbstractString)
             ),
             DOM.li(
                 DOM.strong("方案 B（仅记录第几球首次完成 5 连中 " * tex("T_5") * "）："),
-                "当真实三分在 40%–60% 时，RMSE 飙升至 $(_acc_fmt_pct(pr_40_wait["rmse"]; digits = 2))–14.4%，相对信息效率仅剩约 21%–24%——因为一旦未达成或者早早达成，大量后续出手的命中率细节都被丢弃了。",
+                "当真实三分在 40%–60% 时，RMSE 上升至 $(_acc_fmt_pct(pr_40_wait["rmse"]; digits = 2))–14.4%，相对信息效率仅剩约 21%–24%——因为一旦未达成或者早早达成，大量后续出手的命中率细节都被丢弃了。",
             ),
             DOM.li(
                 DOM.strong("方案 C（只记“出现过至少一次 5 连中” " * tex("L_N \\ge 5") * "）："),
-                "对于高命中率射手信息量甚至进一步坍缩（因为 50% 与 60% 射手在 100 球内几乎都会打出 5 连中，无法区分彼此）。",
+                "对于高命中率射手，其信息量会进一步衰减（因为 50% 与 60% 射手在 100 球内绝大多数都会打出 5 连中，因而很难据此区分彼此）。",
             ),
         ),
         callout_box(
             "实战评估建议：给热爱量化投篮的球友的三条极简法则",
             [
-                "1. 别再拿“有没有连中 5 个 / 10 个”当唯一标尺，哪怕随手用手机计数器记下“总投篮数与总命中数”，估计精度也能提升 4 倍以上（有效样本信息量从 ~22% 跃升至 100%）。",
-                "2. 永远先问“分母 " * tex("N") * " 是多少”：如果一个人投 100 球罚球完成了 10 连中，他的真实命中率中心值大约在 77% 而非 90%；如果一小时投 200 个三分才勉强看见一次 5 连中，他真实训练三分可能只有 43% 上下（而在野球对抗中大约对应 34%）。",
+                "1. 别再拿“有没有连中 5 个 / 10 个”当唯一标尺，哪怕随手用手机计数器记下“总投篮数与总命中数”，相对信息效率也能提升 4 倍以上（有效样本信息量从约 22% 提升至 100%，相应显著降低估计误差）。",
+                "2. 评估连中时应先确认“分母 " * tex("N") * " 是多少”：如果一个人投 100 球罚球完成了 10 连中，他的真实命中率中心值大约在 77% 而非 90%；如果一小时投 200 个三分才勉强看见一次 5 连中，他真实训练三分可能只有 43% 上下（而在野球对抗中大约对应 34%）。",
                 "3. 本仓库已在独立统计模块中封装了完整的 Beta-Binomial 共轭推断、精确马尔可夫连中逆问题求解以及情境转换校准工具，所有本文表与图均由可复现分析脚本自动生成。",
             ];
             kind = :insight,

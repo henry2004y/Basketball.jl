@@ -227,7 +227,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             ").",
         ),
         DOM.p(
-            "First, the data expose a sharp mechanical calibration jump: Shot 1 converts at $(_hh_fmt_pct(ft["pct_shot1"])), whereas Shot 2 jumps to $(_hh_fmt_pct(ft["pct_shot2"])) ($(_hh_fmt_pp(ft["warmup_jump_pp"]))). Thus, Shot 2 must never be benchmarked against pooled Shot 1+2 averages. Naively pooling Shot 2 after a Shot 1 make ($(_hh_fmt_pct(ft["naive_p2_given_make"]))) versus after a miss ($(_hh_fmt_pct(ft["naive_p2_given_miss"]))) shows a $(_hh_fmt_pp(ft["naive_pair_diff_pp"])) gap—mostly inflated by player-skill heterogeneity.",
+            "First, the data expose a sharp mechanical calibration jump: Shot 1 converts at $(_hh_fmt_pct(ft["pct_shot1"])), whereas Shot 2 jumps to $(_hh_fmt_pct(ft["pct_shot2"])) ($(_hh_fmt_pp(ft["warmup_jump_pp"]))). Thus, Shot 2 should not be directly benchmarked against pooled Shot 1+2 averages. Naively pooling Shot 2 after a Shot 1 make ($(_hh_fmt_pct(ft["naive_p2_given_make"]))) versus after a miss ($(_hh_fmt_pct(ft["naive_p2_given_miss"]))) shows a $(_hh_fmt_pp(ft["naive_pair_diff_pp"])) gap—mostly inflated by player-skill heterogeneity.",
         ),
         DOM.p(
             "Using an exact within-player Cochran–Mantel–Haenszel (CMH) stratified estimator across $(ft["cmh_n_players"]) players eliminates both between-player skill differences and the Shot 1-to-2 calibration shift simultaneously. A clean, statistically significant signal remains: making Shot 1 raises the same shooter's Shot 2 conversion by $(_hh_fmt_pp(ft["cmh_diff_pp"])) (SE $(_hh_fmt_pp(ft["cmh_se_pp"])), ",
@@ -238,7 +238,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             tex("$(_hh_fmt_num(ft["glm_prev_make_logit"]; digits=3, signed=true))"),
             " (marginal effect $(_hh_fmt_pp(ft["glm_marginal_pp"])), ",
             tex("p $(_hh_fmt_pval_eq(ft["glm_prev_make_p_value"]))"),
-            "). In unguarded repetition, short-term neuromuscular carryover is real—though its size is ~1.6% to 2.2% rather than +20%.",
+            "). In unguarded repetition, these results support modest short-term carryover—though its magnitude is ~1.6% to 2.2% rather than +20%.",
         ),
         DOM.p(
             "When extending the test across all in-game free throws separated by many minutes of gameplay ($(_hh_fmt_int(ft_seq_k1["n_games"])) player-games with ≥4 FTA), the observed ",
@@ -312,7 +312,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "Second, ",
-            DOM.strong("after adjusting for shot difficulty, the league-wide sequential hot hand vanishes"),
+            DOM.strong("after adjusting for pre-shot observables, the league-wide sequential hot hand sits near zero"),
             ". Against a conditional-Bernoulli null (",
             tex("y^*_{igt} \\sim \\text{Bernoulli}(\\widehat{\\text{xFG}}_{igt})"),
             ", $(_hh_fmt_int(ds["n_perm"])) replicates), the debiased residual contrast is $(_hh_fmt_pp(fg_k1["debiased_resid_pp"])) at ",
@@ -329,9 +329,9 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             tex("k=3"),
             " (",
             tex("p $(_hh_fmt_pval_eq(fg_k3["resid_p_value"]))"),
-            "). Player-clustered logistic regression with an exact ",
+            "). Player-clustered logistic regression with a fixed ",
             tex("\\text{logit}(\\widehat{\\text{xFG}}_{igt})"),
-            " offset confirms a prior-make slope of ",
+            " offset similarly shows a null prior-make slope of ",
             tex("$(_hh_fmt_num(fg["prev_make_logit"]; digits=4, signed=true))"),
             " ($(_hh_fmt_pp(fg["prev_make_pp"])), ",
             tex("p $(_hh_fmt_pval_eq(fg["prev_make_p_value"]))"),
@@ -351,7 +351,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
                 " of the time, whereas a 65% rim finisher hits three in a row " *
                 tex("0.65^3 \\approx 27.5\\%") *
                 " of the time—nearly six times as often. Consequently, the ≥+3 bucket heavily concentrates closer, higher-baseline finishers: mean distance drops back to $(_hh_fmt_num(sp_p3["mean_dist"])) ft, 3PT share falls to $(_hh_fmt_pct(sp_p3["three_pt_rate"])), and expected xFG% climbs to $(_hh_fmt_pct(sp_p3["mean_xfg"]; digits = 2)).",
-                "This is exactly why Figure 4A cannot be read without the residuals in Figure 4B: at ≥+3, observed FG% ($(_hh_fmt_pct(sp_p3["raw_fg_pct"]; digits = 2))) and expected xFG% ($(_hh_fmt_pct(sp_p3["mean_xfg"]; digits = 2))) align almost identically (residual $(_hh_fmt_pp(100.0 * sp_p3["mean_resid"]))), proving the rebound reflects who reaches three consecutive makes rather than a hot-hand boost. Symmetrically, the ≤-3 bucket concentrates missed-three sequences (3PT rate $(_hh_fmt_pct(sp_m3["three_pt_rate"]))), pulling expected xFG% down to $(_hh_fmt_pct(sp_m3["mean_xfg"]; digits = 2)).",
+                "This is exactly why Figure 4A cannot be read without the residuals in Figure 4B: at ≥+3, observed FG% ($(_hh_fmt_pct(sp_p3["raw_fg_pct"]; digits = 2))) and expected xFG% ($(_hh_fmt_pct(sp_p3["mean_xfg"]; digits = 2))) align closely (residual $(_hh_fmt_pp(100.0 * sp_p3["mean_resid"]))), showing the rebound reflects who reaches three consecutive makes rather than a hot-hand boost. Symmetrically, the ≤-3 bucket concentrates missed-three sequences (3PT rate $(_hh_fmt_pct(sp_m3["three_pt_rate"]))), pulling expected xFG% down to $(_hh_fmt_pct(sp_m3["mean_xfg"]; digits = 2)).",
             ];
             kind = :insight,
         ),
@@ -390,7 +390,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong(_hh_fmt_pp(sub_3p["prev_make_pp"])),
             " residual (",
             tex("p $(_hh_fmt_pval_eq(sub_3p["prev_make_p"]))"),
-            "). Rather than shooters cooling down, this reflects dynamic defensive closeouts—defenders close the extra half-step on hot perimeter shooters, an adjustment invisible to static shot coordinates.",
+            "). Rather than shooters cooling down, this likely reflects tighter defensive closeouts—defenders closing an extra half-step on hot perimeter shooters, an adjustment invisible to static shot coordinates.",
         ),
         DOM.p(
             "• ",
@@ -419,13 +419,13 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             tex("p $(_hh_fmt_pval_eq(tg_60["prev_make_p"]))"),
             "), dip at 60–180 seconds ($(_hh_fmt_pp(tg_180["prev_make_pp"])), ",
             tex("p $(_hh_fmt_pval_eq(tg_180["prev_make_p"]))"),
-            "), and settle flat at zero beyond three minutes.",
+            "), and settle near zero (statistically null) beyond three minutes.",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig5_shot_type_decay"]);
             number = "Figure 5",
             title = "Difficulty-Adjusted Hot-Hand Effect by Shot Type and Inter-Shot Time Gap",
-            caption = "Panel A: 3-pointers show a $(_hh_fmt_pp(sub_3p["prev_make_pp"])) post-make dip (consistent with tighter closeouts), rim finishes show $(_hh_fmt_pp(sub_rim["prev_make_pp"])) momentum, and mid-range/pullups are null. Panel B: Any faint short-interval bump under 60s fades completely after 3 minutes.",
+            caption = "Panel A: 3-pointers show a $(_hh_fmt_pp(sub_3p["prev_make_pp"])) post-make dip (consistent with tighter closeouts), rim finishes show $(_hh_fmt_pp(sub_rim["prev_make_pp"])) momentum, and mid-range/pullups are null. Panel B: Any faint short-interval bump under 60s fades toward zero after 3 minutes.",
         ),
     )
 
@@ -582,17 +582,17 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "• ",
-            DOM.strong("A Striking Free-Throw Contrast"),
-            ": Across $(giannis["ft_pair_n"]) two-shot free-throw trips, Giannis displays a massive ",
+            DOM.strong("A Notable Free-Throw Contrast"),
+            ": Across $(giannis["ft_pair_n"]) two-shot free-throw trips, Giannis displays a ",
             DOM.strong(_hh_fmt_pp(giannis["ft_pair_diff_pp"])),
-            " Shot 2 lift after making Shot 1 (whereas Curry's $(_hh_fmt_pct(curry["ft_pct"])) accuracy leaves too few misses across $(curry["ft_pair_n"]) trips, $(_hh_fmt_pp(curry["ft_pair_diff_pp"]))). This mirrors the league-wide finding: unguarded mechanical rhythm matters most where shooting consistency is fragile.",
+            " Shot 2 lift after making Shot 1 (subject to single-season sampling noise, whereas Curry's $(_hh_fmt_pct(curry["ft_pct"])) accuracy leaves too few misses across $(curry["ft_pair_n"]) trips, $(_hh_fmt_pp(curry["ft_pair_diff_pp"]))). This mirrors the league-wide finding: unguarded mechanical rhythm matters most where shooting consistency is fragile.",
         ),
         DOM.p(
             "• ",
             DOM.strong("Anatomy of Their Hottest Nights"),
             ": Figure 8 tracks both stars' top excess-make nights of $(ds["season_label"]): Curry on $(c_hot["game_date"]) vs. $(c_hot["opp_team_abbrev"]) ($(c_hot["fgm"])/$(c_hot["fga"]) FG, $(c_hot["fg3m"])/$(c_hot["fg3a"]) 3PT, +$(_hh_fmt_num(c_hot["excess_makes"]; digits=1)) excess makes, max streak $(c_hot["max_make_streak"])) and Giannis on $(g_hot["game_date"]) vs. $(g_hot["opp_team_abbrev"]) ($(g_hot["fgm"])/$(g_hot["fga"]) FG, +$(_hh_fmt_num(g_hot["excess_makes"]; digits=1)) excess makes, max streak $(g_hot["max_make_streak"])). Crucially, under pure independent ",
             tex("\\text{Bernoulli}(\\widehat{\\text{xFG}}_{t})"),
-            " draws with zero Zone state, nights at least that hot occur with probability $(_hh_fmt_pct(c_hot["prob_ge_obs"]; digits=2)) for Curry and $(_hh_fmt_pct(g_hot["prob_ge_obs"]; digits=2)) for Giannis—meaning roughly one such eruption (and one matching cold night, e.g., Curry's $(c_cold["fgm"])/$(c_cold["fga"]) on $(c_cold["game_date"]) at $(_hh_fmt_pct(c_cold["prob_le_obs"]; digits=1)) and Giannis's $(g_cold["fgm"])/$(g_cold["fga"]) on $(g_cold["game_date"]) at $(_hh_fmt_pct(g_cold["prob_le_obs"]; digits=1))) is virtually guaranteed in a ~70-game season by pure chance.",
+            " draws with zero Zone state, nights at least that hot occur with probability $(_hh_fmt_pct(c_hot["prob_ge_obs"]; digits=2)) for Curry and $(_hh_fmt_pct(g_hot["prob_ge_obs"]; digits=2)) for Giannis—meaning roughly one such eruption in expectation (and one matching cold night, e.g., Curry's $(c_cold["fgm"])/$(c_cold["fga"]) on $(c_cold["game_date"]) at $(_hh_fmt_pct(c_cold["prob_le_obs"]; digits=1)) and Giannis's $(g_cold["fgm"])/$(g_cold["fga"]) on $(g_cold["game_date"]) at $(_hh_fmt_pct(g_cold["prob_le_obs"]; digits=1))) is unsurprising over a ~70-game season by pure chance.",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig7_curry_vs_giannis"]);
@@ -640,7 +640,7 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.h2("7. Synthesis & Limitations: Why Pickup Players Still Feel \"The Zone\""),
         DOM.p(
             "Across $(_hh_fmt_int(ds["n_total_shots"])) shots in the $(ds["season_label"]) NBA season, the verdict is nuanced and clear: ",
-            DOM.strong("supernatural field-goal \"Zone\" states that add +10–20% to shot-making do not exist in NBA data"),
+            DOM.strong("supernatural field-goal \"Zone\" states that add +10–20% to shot-making are not supported by this NBA regular-season dataset"),
             ". Once we strip away Miller–Sanjurjo selection bias and shot-difficulty shifts via pre-shot ",
             tex("\\widehat{\\text{xFG}}"),
             ", league-wide field-goal sequences show zero net sequential carryover and negligible night-to-night variance.",
@@ -651,8 +651,8 @@ function hothand_content_en(res::AbstractDict, fig_dir::AbstractString)
             " (",
             tex("\\hat{\\sigma}_{\\text{FT}} = $(_hh_fmt_num(od_ft["sigma_game"]; digits=3)),\\; p $(_hh_fmt_pval_eq(od_ft["p_value"]))"),
             "). Second, ",
-            DOM.strong("rim finishes carry $(_hh_fmt_pp(sub_rim["prev_make_pp"])) momentum while 3-pointers dip $(_hh_fmt_pp(sub_3p["prev_make_pp"])) due to tighter defensive closeouts"),
-            ". Finally, pickup players experience the Zone far more vividly than NBA tracking indicates for two reasons: (1) recreational defenses do not punish heat checks with NBA-level closeouts and traps, allowing confidence and open looks to compound; and (2) pure randomness already produces 4–5 make streaks and 1% eruption nights every season, which human memory selectively remembers.",
+            DOM.strong("rim finishes carry $(_hh_fmt_pp(sub_rim["prev_make_pp"])) momentum while 3-pointers dip $(_hh_fmt_pp(sub_3p["prev_make_pp"])), likely reflecting tighter defensive closeouts"),
+            ". Finally, pickup players experience the Zone far more vividly than NBA tracking indicates for two reasons: (1) recreational defenses do not punish heat checks with NBA-level closeouts and traps, allowing confidence and open looks to compound; and (2) pure randomness produces 4–5 make streaks and ~1% eruption nights in expectation over a season, which human memory selectively remembers.",
         ),
         callout_box(
             "Methodological Limitations & Future Directions",

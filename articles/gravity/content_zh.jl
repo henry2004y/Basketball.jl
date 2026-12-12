@@ -234,7 +234,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(mc_eq_d["sd_pts_allowed"]; digits = 1),
                 " 分。因此实力占优的强队哪怕冒着让库里砍 40+ 分（单防下概率 ",
                 _grav_fmt_num(mc_eq_s["star_40plus_pct"]; digits = 1),
-                "%）的风险也往往选择不包夹以稳控方差；唯有当对手场上缺乏射程与四打三发牌点时，坚决包夹才是占优解。",
+                "%）的风险也往往选择不包夹以稳控方差；在模型设定下，通常只有当对手场上缺乏足够射程与四打三发牌点（或单防代价过高）时，坚决包夹才更可能成为占优解。",
             ),
         ];
         kind = :verdict,
@@ -369,7 +369,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "图 1 与表 1 揭示了一个关键区分：",
-            DOM.strong("同样是负引力空洞，内部分裂出了两条完全不同的战术路线。"),
+            DOM.strong("同样是负引力空洞，在战术功能上呈现出明显不同的分化。"),
             "以戈贝尔为代表的纯终结蓝领（2025–26 总引力 ",
             _grav_fmt_num(gobert26["gravity_score"]; digits = 2),
             "），每 36 分钟潜在助攻仅 ",
@@ -390,11 +390,11 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "此外，图 2 清晰展示了季后赛针对性防守博弈如何剧烈改写引力分布：在同时有常规赛与季后赛官方数据的 ",
+                "此外，图 2 清晰展示了季后赛针对性防守博弈如何显著改变引力分布：在同时有常规赛与季后赛官方数据的 ",
                 _grav_fmt_int(ds["n_playoff_shift_players"]),
                 " 名球员中，季后赛高引力核心与纯无球射手的引力普遍大幅抬升——例如亚历山大的总引力从常规赛 ",
                 _grav_fmt_num(sga_po["grav_reg"]; digits = 1),
-                " 飙升至季后赛 ",
+                " 上升至季后赛 ",
                 _grav_fmt_num(sga_po["grav_po"]; digits = 1),
                 "（净增 ",
                 _grav_fmt_num(sga_po["delta_total"]; digits = 1, signed = true),
@@ -404,13 +404,13 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(ant_po["grav_po"]; digits = 1),
                 "（",
                 _grav_fmt_num(ant_po["delta_total"]; digits = 1, signed = true),
-                "），而纯射手卢克·肯纳德的无球牵制甚至从 ",
+                "），而纯射手卢克·肯纳德的无球牵制也从 ",
                 _grav_fmt_num(ken_po["grav_reg"]; digits = 1),
-                " 暴涨至 ",
+                " 大幅升至 ",
                 _grav_fmt_num(ken_po["grav_po"]; digits = 1),
                 "（",
                 _grav_fmt_num(ken_po["delta_total"]; digits = 1, signed = true),
-                "）。这说明在七场四胜制中，防守方会主动挤压边缘空洞、把赌注集中压到最致命的投射点身上。",
+                "）。这表明在七场四胜制的针对性对位中，防守方往往会进一步收缩对边缘空间点的协防，并将更多防守资源集中到威胁最大的持球与投射点上。",
             ),
         ),
     )
@@ -419,7 +419,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec2 = DOM.section(
         DOM.h2("二、实证一（球员层）：贴身紧逼与高施压，到底能把顶尖球员压低多少？"),
         DOM.p(
-            "判断“放单防还是必须包夹”的第一个实证前提，是量化单防紧逼本身究竟能多大程度降低顶尖射手的出手质量（xFG% / x3P%）。如果在单防严密贴防下，顶尖射手的效率就已经大幅跳水，那么防守方根本没必要付出包夹带来的漏人代价；反之，如果他们即便顶着极端紧逼依然保持超预期命中率，单防的痛感就会急剧放大。",
+            "判断“放单防还是必须包夹”的第一个实证前提，是量化单防紧逼本身究竟能多大程度降低顶尖射手的出手质量（xFG% / x3P%）。如果在单防严密贴防下，顶尖射手的效率就已经明显下降，那么防守方通常就没有必要付出包夹带来的轮转漏人代价；反之，如果他们即便顶着极端紧逼依然保持超预期命中率，单防的痛感就会急剧放大。",
         ),
         DOM.p(
             "利用 NBA×AWS 同步发布的 ",
@@ -449,7 +449,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             ),
         ),
         DOM.p(
-            "但图 3B 揭示了更残酷的现实——",
+            "但图 3B 呈现了防守方面临的另一重难题：",
             DOM.strong("顶尖引力核之所以昂贵，正因为他们存在“高施压抗衰减红利”。"),
             "在控制施压强度后，球员总引力每增加 10 分，其投篮命中率超出预期值额外高出 ",
             _grav_fmt_num(abv_fg_grav["estimate"] * 1000.0; digits = 2, signed = true),
@@ -467,7 +467,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             _grav_fmt_pp(curry26["fg_pct_above_expected"] * 100.0; digits = 1, signed = true),
             "（三分高出预期 ",
             _grav_fmt_pp(curry26["fg3_pct_above_expected"] * 100.0; digits = 1, signed = true),
-            "）的效率！换言之，单防紧逼确实把库里的投篮难度逼到了谷底，但即便如此，单防仍然很难用常规动作将其真实效率压到联盟平均线以下。",
+            "）的效率。换言之，单防紧逼确实把库里的预期命中率压到了极低水平，但即便如此，常规单防仍然很难将其真实效率压制到联盟平均线以下。",
         ),
     )
 
@@ -520,7 +520,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "实证结果揭开了一个反直觉的机制：",
-            DOM.strong("“负引力”之所以成为球队毒药，往往不是因为空洞球员自己被放空，而是因为他既没有空间牵制又缺乏 4 打 3 二传惩罚能力。"),
+            DOM.strong("“负引力”之所以容易成为球队进攻短板，往往不是因为空洞球员自己被放空，而是因为他既没有空间牵制又缺乏 4 打 3 二传惩罚能力。"),
             "在控制阵容最高引力与最低引力的完整交互模型中，最高引力与“负引力发牌潜力（潜在助攻）”的交互项显著为正（",
             tex("\\hat{\\gamma} = " * _grav_fmt_num(m3_inter["estimate"]; digits = 4, signed = true)),
             "，",
@@ -531,7 +531,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("\\hat{\\gamma}_{\\text{obs}} = " * _grav_fmt_num(m3_obs_inter["estimate"]; digits = 4, signed = true)),
             "，",
             tex("p = " * _grav_fmt_pval(m3_obs_inter["p_value"])),
-            "），其传导渠道正是大幅拉高球队受助攻率（受助攻率交互项 ",
+            "），其中一个重要的表现路径是显著拉高球队受助攻率（受助攻率交互项 ",
             tex("\\hat{\\gamma}_{\\text{AST}} = " * _grav_fmt_num(m4_ast_inter["estimate"]; digits = 4, signed = true)),
             "，",
             tex("p < 0.0001"),
@@ -543,7 +543,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "双人组拆解（图 4B）把“库里—追梦共生体”刻画得淋漓尽致：2025–26 赛季，库里与追梦格林同时在场 ",
+                "双人组拆解（图 4B）清晰体现了“库里—追梦”组合的高度互补性：2025–26 赛季，库里与追梦格林同时在场 ",
                 _grav_fmt_int(duo_cd["poss"]),
                 " 个回合，球队百回合得分高达 ",
                 _grav_fmt_num(duo_cd["off_rating"]; digits = 1),
@@ -553,7 +553,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_pct(duo_cd["ast_pct"]; digits = 1),
                 "）；然而一旦库里下场，追梦与波杰姆斯基搭档 ",
                 _grav_fmt_int(duo_dp["poss"]),
-                " 个回合百回合骤降至 ",
+                " 个回合百回合明显回落至 ",
                 _grav_fmt_num(duo_dp["off_rating"]; digits = 1),
                 "（净胜分 ",
                 _grav_fmt_num(duo_dp["net_rating"]; digits = 1, signed = true),
@@ -563,7 +563,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(duo_dm["off_rating"]; digits = 1),
                 "（净胜分 ",
                 _grav_fmt_num(duo_dm["net_rating"]; digits = 1, signed = true),
-                "）！正引力核提供被包夹的势能，负引力发牌点负责把被夹击释放出的 4 打 3 空间变现；一旦缺少顶级的正引力源，负引力点就彻底退化为进攻阻力。",
+                "）。正引力核提供吸引协防与包夹的势能，负引力发牌点则有助于将 4 打 3 空间转化为传导机会；一旦缺少高水平的正引力牵制，这类负引力点在进攻端往往更容易转化为空间阻力。",
             ),
         ),
     )
@@ -639,8 +639,8 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             caption = "表 3：2025–26 & 2026–27 赛季高引力球星（及库里个人）在“单打高分”与“出球盘活”两类比赛中的团队产出对比。",
         ),
         DOM.p(
-            "图 5 与表 3 给出了非常震撼却完全符合教练直觉的发现：",
-            DOM.strong("“赌一个人投不死一个队”不仅在直觉上流传，在 2025–27 赛季的真实比赛数据中同样成立。"),
+            "图 5 与表 3 呈现出与传统执教直觉高度一致的经验模式：",
+            DOM.strong("在 2025–27 赛季的单场数据中，“高出手单打”类比赛的团队进攻效率与胜率确实普遍低于“高助攻出球”类比赛。"),
             "在球员组内混合效应回归中，即使同时控制了球星当场的真实命中率（",
             tex("\\hat{\\beta}_{\\text{TS}} = " * _grav_fmt_num(lmm_ts["estimate"]; digits = 2, signed = true)),
             " 分），球星每多 1 个标准差的“助攻/出手比”，球队百回合得分就额外提高 ",
@@ -663,13 +663,13 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "库里自己的样本更加极端：在他高出手单打的 ",
+                "在库里的个人样本中，这一对比更为明显：在他高出手单打的 ",
                 _grav_fmt_int(curry_solo["n_games"]),
-                " 场比赛里，他场均轰下 ",
+                " 场比赛里，他场均得到 ",
                 _grav_fmt_num(curry_solo["mean_pts"]; digits = 1),
                 " 分、真实命中率高达 ",
                 string(_grav_fmt_num(curry_solo["mean_ts_pct"]; digits = 1), "%"),
-                "，但队友有效命中率被锁在 ",
+                "，但队友有效命中率仅为 ",
                 string(_grav_fmt_num(curry_solo["mean_teammate_efg_pct"]; digits = 1), "%"),
                 "，勇士百回合仅 ",
                 _grav_fmt_num(curry_solo["mean_team_ortg"]; digits = 1),
@@ -681,11 +681,11 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(curry_pass["mean_pts"]; digits = 1),
                 " 分但盘活队友打出 ",
                 string(_grav_fmt_num(curry_pass["mean_teammate_efg_pct"]; digits = 1), "%"),
-                " 有效命中率时，勇士百回合暴涨至 ",
+                " 有效命中率时，勇士百回合得分升至 ",
                 _grav_fmt_num(curry_pass["mean_team_ortg"]; digits = 1),
                 " 分、胜率达到 ",
                 string(_grav_fmt_num(curry_pass["win_pct"]; digits = 1), "%"),
-                "！（当然，这里包含双向因果：队友手冷时球星被迫强投接管；因此接下来我们需要建立结构化的攻防博弈理论模型来拆解纯粹的策略效应。）",
+                "。（当然，这里包含双向因果：队友手冷时球星被迫强投接管；因此接下来我们需要建立结构化的攻防博弈理论模型来拆解纯粹的策略效应。）",
             ),
         ),
     )
@@ -725,7 +725,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig6"]);
             number = "图 6",
             title = "最优防守策略二维相图（左）与 48 分钟单打体能/球权天花板（右）",
-            caption = "左图（A）以“球星单防效率”为横轴、“队友四打三效率”为纵轴，黑色实线为包夹与单防期望失分相等的零边界（左上方蓝色区域支持放单单防，右下方红色区域支持坚决包夹），并标出真实勇士与联盟典型阵容落点；右图（B）展示单防下球星从 12 次一路飙升至 42 次终结回合时的体能衰减与团队进攻天花板。",
+            caption = "左图（A）以“球星单防效率”为横轴、“队友四打三效率”为纵轴，黑色实线为包夹与单防期望失分相等的零边界（左上方蓝色区域支持放单单防，右下方红色区域支持坚决包夹），并标出真实勇士与联盟典型阵容落点；右图（B）展示单防下球星从 12 次逐步增至 42 次终结回合时的体能衰减与团队进攻天花板。",
         ),
         data_table(
             ["典型球星与阵容配置", "单防效率 (PPP)", "队友 4v3 效率 (PPP)", "单防预期 ORtg", "包夹预期 ORtg", "最优包夹强度", "推荐策略分区"],
@@ -744,7 +744,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             caption = "表 4：基于 2025–27 实证参数标定的六类典型 NBA 阵容最优防守策略对比。",
         ),
         DOM.p(
-            "图 6 与表 4 清楚解释了为什么“包不包夹库里”永远没有放之四海而皆准的答案，一切取决于对手场上另外四人的 4 打 3 惩罚效率是否跨过盈亏平衡线（基准参数下为 ",
+            "图 6 与表 4 说明，在模型框架下，“是否包夹库里”并不存在单一的通用答案，而关键取决于球星单防效率与对手其余四人的 4 打 3 惩罚效率之间的相对关系，尤其是后者是否跨过盈亏平衡线（基准参数下为 ",
             _grav_fmt_num(base_sol["breakeven_4v3_ppp"]; digits = 3),
             " PPP）：",
             DOM.strong("当库里身边站着追梦格林和多名外线射手时，"),
@@ -760,21 +760,21 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             _grav_fmt_num(arch_cns["teammate_4v3_ppp"]; digits = 2),
             "–",
             _grav_fmt_num(arch_edm["teammate_4v3_ppp"]; digits = 2),
-            " PPP，包夹瞬间立省 ",
+            " PPP，在模型中持续包夹可减少约 ",
             _grav_fmt_num(abs(arch_edm["ortg_diff_double_minus_single"]); digits = 1),
             " 至 ",
             _grav_fmt_num(abs(arch_cns["ortg_diff_double_minus_single"]); digits = 1),
-            " 分/百回合（杜兰特火箭档为 ",
+            " 分/百回合的预期失分（杜兰特火箭档为 ",
             _grav_fmt_num(abs(arch_kdh["ortg_diff_double_minus_single"]); digits = 1),
-            " 分/百回合）——这正是猛龙当年敢对勇士祭出 Box-and-1（一盯四联）以及对手在火箭/森林狼关键回合大胆放空非射手去夹击核心的数学根基。",
+            " 分/百回合）——这也从博弈模型层面解释了当年猛龙对勇士采用 Box-and-1（一盯四联），以及部分对手在火箭或森林狼关键回合选择放空非射手去夹击核心的战术逻辑。",
         ),
         DOM.p(
             string(
-                "图 6B 进一步从 48 分钟体能与球权天花板角度验证了“一个人很难投死一个队”：即使在单防下让顶尖持球射手享有超高的 ",
+                "图 6B 进一步从 48 分钟体能与球权上限的角度，在理论模型中刻画了“单核高产仍受团队上限约束”的机制：即使在单防下让顶尖持球射手享有较高的 ",
                 _grav_fmt_num(cal_p["star_ppp_single"]; digits = 2),
                 " PPP，随着他个人出手回合从 20 次拉满到极限的 ",
                 _grav_fmt_int(fat_curve[end]["star_scoring_poss"]),
-                " 次（真实占有率超 42%，单场狂砍约 ",
+                " 次（真实占有率超 42%，单场得分约 ",
                 _grav_fmt_int(fat_curve[end]["star_expected_pts"]),
                 " 分），受制于体能衰减以及高使用率并未提升其余回合效率，整支球队的百回合得分最高也只爬升到 ",
                 _grav_fmt_num(fat_curve[end]["team_ortg"]; digits = 1),
@@ -792,7 +792,7 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(base_sol["breakeven_4v3_ppp"]; digits = 3),
                 " PPP），对 ",
                 _grav_fmt_int(cal_p["team_poss"]),
-                " 回合的完整比赛执行 5,000 次蒙特卡洛模拟，考察防守方从“劣势弱队（净效率 −8）”到“绝对强队（净效率 +8）”时的胜率变化。",
+                " 回合的完整比赛执行 5,000 次蒙特卡洛模拟，考察防守方从“明显劣势方（净效率 −8）”到“明显占优强队（净效率 +8）”时的胜率变化。",
             ),
         ),
         figure_block(
@@ -835,8 +835,8 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
             caption = "表 5：盈亏平衡边界处三种防守策略的 5,000 场蒙特卡洛胜率与方差对比。",
         ),
         DOM.p(
-            "表 5 与图 7 揭示了两层深刻的博弈规律：",
-            DOM.strong("第一，极端纯单防与极端死包夹在期望上往往同时输给“混合动态协防”（虚线全程胜率最高）。"),
+            "表 5 与图 7 提示了两层重要的博弈启示：",
+            DOM.strong("第一，在盈亏平衡边界模拟中，极端纯单防与极端死包夹在期望上均不如“混合动态协防”（虚线在所示优势区间内胜率最高）。"),
             "这是因为持续单防纵容了过高的单点高产（球星 40+ 分概率高达 ",
             string(_grav_fmt_num(mc_eq_s["star_40plus_pct"]; digits = 1), "%"),
             "），而一成不变的死包夹则不断送上高命中率的 4 打 3 机会；只有随战术轮次动态切换协防强度（",
@@ -856,11 +856,11 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
                     " 分。",
                 ),
             ),
-            "这正好解释了 NBA 季后赛著名的“强队守则”：当防守方拥有 +8 的硬实力优势时，采取单防任由对手超巨去砍 40 分（胜率 ",
+            "这也在一定程度上解释了 NBA 季后赛中常见的“强队守则”：当防守方拥有 +8 的整体实力优势时，采取单防即便允许对方核心拿下 40 分（胜率 ",
             string(_grav_fmt_num(mc_fav_s["defense_win_prob"]; digits = 1), "%"),
-            "）反而高于无脑夹击（",
+            "），其模拟胜率反而高于全程死包夹（",
             string(_grav_fmt_num(mc_fav_d["defense_win_prob"]; digits = 1), "%"),
-            "），因为锁死角色球员四打三手感、把比赛留在低方差轨道上最能兑现自身天赋优势。",
+            "），因为限制角色球员的四打三产出、将比赛控制在较低方差区间更有利于兑现自身实力优势。",
         ),
     )
 
@@ -870,9 +870,9 @@ function gravity_content_zh(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "面对库里等顶尖球员：教练组的三步实时决策树",
             [
-                "第一步 · 查清身边的“空洞属性”：如果对手场上的负引力点具备高水平四打三发牌能力（如追梦格林），切忌从开场就无脑死包夹，否则只会替对手喂出最高效的 70%+ 受助攻团队进攻。",
-                "第二步 · 优先采用混合动态协防：用追防、顶防与换防拉低单防预期命中率（把三分接球空间压到极限），仅在弱侧站着纯蓝领非射手、或库里连续高潮引发防守轮转失衡时，精准切换到局部包夹（Box-and-1 / 弱侧全放）。",
-                "第三步 · 结合己方强弱地位管理方差：己方实力明显占优时，宁可承受对方球星高难单打拿 35–40 分，也要死掐其与队友的串联；处于劣势方时，则需通过高侵略性夹击赌抢断与高波动来寻找爆冷窗口。",
+                "第一步 · 查清身边的“空洞属性”：如果对手场上的负引力点具备高水平四打三发牌能力（如追梦格林），通常不宜从开场就机械地全程死包夹，否则容易给对手送出高受助攻率（可达 70% 左右）的高效团队进攻机会。",
+                "第二步 · 优先采用混合动态协防：用追防、顶防与换防拉低单防预期命中率（尽可能压缩其三分接球空间），仅在弱侧站着纯蓝领非射手、或库里连续高潮引发防守轮转失衡时，再有针对性地切换到局部包夹（如 Box-and-1 或弱侧放空）。",
+                "第三步 · 结合己方强弱地位管理方差：己方实力明显占优时，即使对方球星通过高难单打拿下 35–40 分，也可以优先限制其与队友的串联；处于劣势方时，则可考虑通过更具侵略性的夹击制造失误与更高波动，以争取爆冷空间。",
             ];
             kind = :insight,
         ),

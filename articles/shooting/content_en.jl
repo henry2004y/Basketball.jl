@@ -118,7 +118,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             note = "$(_fmt_int(ds["ft_panel_players"])) NBA players across $(ds["n_seasons"]) seasons",
         ),
         (
-            label = "True FT% Gain (Yr 1 → Yr 8)",
+            label = "Model-Estimated FT% Gain (Yr 1 → Yr 8)",
             value = isnothing(ft_g8) ? "—" : _fmt_delta_pct(ft_g8["delta_pp"]; digits = 2),
             note = isnothing(ft_g8) ? "" : "For a 75% Yr-1 baseline (95% CI: $(_fmt_delta_pct(ft_g8["ci_lower_pp"]; digits=2)) to $(_fmt_delta_pct(ft_g8["ci_upper_pp"]; digits=2)))",
         ),
@@ -128,7 +128,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             note = "Year 1 → Year 10 aggregate rise (mixes growth, era & selection)",
         ),
         (
-            label = "True 3P% Gain (Yr 1 → Yr 8)",
+            label = "Model-Estimated 3P% Gain (Yr 1 → Yr 8)",
             value = isnothing(tp_g8) ? "—" : _fmt_delta_pct(tp_g8["delta_pp"]; digits = 2),
             note = "For a 35% Yr-1 baseline (controls for era & volume)",
         ),
@@ -137,8 +137,8 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
     verdict = callout_box(
         "Executive Verdict: Yes — Shooting Improves, Mostly Early, and Unevenly",
         [
-            "After stripping out survivorship bias and league-wide era drift, NBA players do measurably improve their free-throw shooting over their careers: the log-experience slope in our random-slope Binomial GLMM is $(tex("\\hat{\\beta}_1 = $(_fmt_num(ft_slope["estimate"]))")) ($(tex("\\mathrm{SE} = $(_fmt_num(ft_slope["se"])),\\; p $(_fmt_pval_eq(ft_slope["p_value"]))"))). For a typical 75% rookie baseline, that translates to $(_fmt_delta_pct(ft_g5["delta_pp"])) by Year 5 and $(_fmt_delta_pct(ft_g8["delta_pp"])) by Year 8 — real, and more modest than raw cross-sectional averages imply.",
-            "Crucially, improvement follows a logarithmic curve with diminishing returns, occurring mainly in the first 3–5 years in the league, and exhibits substantial heterogeneity across individuals (random-slope standard deviation $(tex("\\hat{\\sigma}_{\\text{slope}} = $(_fmt_num(ft_re["sigma_slope"]))"))). The correlation between rookie baseline skill and career slope is $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))")), indicating that weaker players exhibit genuinely larger mechanical upside even after removing regression-to-the-mean noise.",
+            "After controlling for survivorship bias and league-wide era drift, NBA players do measurably improve their free-throw shooting over their careers: the log-experience slope in our random-slope Binomial GLMM is $(tex("\\hat{\\beta}_1 = $(_fmt_num(ft_slope["estimate"]))")) ($(tex("\\mathrm{SE} = $(_fmt_num(ft_slope["se"])),\\; p $(_fmt_pval_eq(ft_slope["p_value"]))"))). For a typical 75% rookie baseline, that translates to $(_fmt_delta_pct(ft_g5["delta_pp"])) by Year 5 and $(_fmt_delta_pct(ft_g8["delta_pp"])) by Year 8 — real, and more modest than raw cross-sectional averages imply.",
+            "Crucially, improvement follows a logarithmic curve with diminishing returns, occurring mainly in the first 3–5 years in the league, and exhibits substantial heterogeneity across individuals (random-slope standard deviation $(tex("\\hat{\\sigma}_{\\text{slope}} = $(_fmt_num(ft_re["sigma_slope"]))"))). The latent correlation between rookie baseline skill and career slope is $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))")), indicating that lower-baseline players still tend to show larger modeled upside even after accounting for binomial regression-to-the-mean noise.",
         ];
         kind = :verdict,
     )
@@ -146,7 +146,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
     sec1 = [
         DOM.h2("1. Revisiting a Decade-Old HoopChina Question"),
         DOM.p(
-            "From fan debates to front-office draft evaluations, few questions in basketball are as classic as whether shooting can truly be taught. Can a non-shooting forward rookie really develop a reliable three-point shot after entering the league? How much can a poor free-throw shooting center actually improve through offseason grinding? Ten years ago, on HoopChina, I used an intuitive and classic approach: using Free Throw Percentage (FT%) as a proxy for \"pure shooting skill\" and calculating average shooting percentage by NBA career year. Free throws remain the closest thing to a controlled laboratory on a basketball court — always 15 feet, always uncontested, identical rim and ball.",
+            "From fan debates to front-office draft evaluations, few questions in basketball are as classic as whether shooting can truly be taught. Can a non-shooting forward rookie really develop a reliable three-point shot after entering the league? How much can a poor free-throw shooting center actually improve through offseason grinding? Ten years ago, on HoopChina, I used an intuitive and classic approach: using Free Throw Percentage (FT%) as a proxy for \"pure shooting skill\" and calculating average shooting percentage by NBA career year. Free throws remain the closest thing to a controlled experiment on a basketball court — fixed 15-foot distance, zero defense, and highly consistent rim geometry and conditions.",
         ),
         DOM.p(
             "Yet plotting raw averages by career year conflates five distinct statistical forces: (1) survivorship bias — the composition of players who stay in the league longer may shift across career years, (2) binomial sampling noise (a 40-attempt season carries far less information than a 400-attempt season), (3) historical era drift (the 2025 league-wide shooting environment differs from 1997), (4) the coupling of professional experience and biological aging, and (5) changes in three-point shot diet (volume-efficiency trade-offs). To deliver a scientific answer, we must disentangle all five with a modern longitudinal statistical model.",
@@ -156,7 +156,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
     sec2 = [
         DOM.h2("2. Data & Longitudinal Binomial GLMM Framework"),
         DOM.p(
-            "Using data from Basketball Reference, we analyze $(_fmt_int(ds["n_rows"])) player-seasons covering $(_fmt_int(ds["n_players"])) NBA players from $(ds["season_min"] - 1)–$(ds["season_min"]) through $(ds["season_max"] - 1)–$(ds["season_max"]), encompassing $(_fmt_int(ds["total_fta"])) free-throw attempts and $(_fmt_int(ds["total_fg3a"])) three-point attempts. Rather than treating seasonal percentages as equally weighted Gaussian observations, we model exact seasonal makes $(tex("k_{it}")) out of attempts $(tex("n_{it}")) for player $(tex("i")) in season $(tex("t")) via a longitudinal Binomial Generalized Linear Mixed Model (GLMM):",
+            "Using data from Basketball Reference, we analyze $(_fmt_int(ds["n_rows"])) player-seasons covering $(_fmt_int(ds["n_players"])) NBA players from $(ds["season_min"] - 1)–$(ds["season_min"]) through $(ds["season_max"] - 1)–$(ds["season_max"]), encompassing $(_fmt_int(ds["total_fta"])) free-throw attempts and $(_fmt_int(ds["total_fg3a"])) three-point attempts. Rather than treating seasonal percentages as equally weighted Gaussian observations, we model observed seasonal makes $(tex("k_{it}")) out of attempts $(tex("n_{it}")) for player $(tex("i")) in season $(tex("t")) via a longitudinal Binomial Generalized Linear Mixed Model (GLMM):",
         ),
         tex_block(
             "\\begin{aligned}\n" *
@@ -171,9 +171,9 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "Method Primer: What Is a Binomial GLMM?",
             [
                 "This statistical method breaks down into three intuitive building blocks:",
-                "1. Binomial likelihood: Instead of treating a 7-for-10 (70%) season and a 350-for-500 (70%) season as equally reliable numbers, the model treats every free throw as a make/miss trial. Every season is automatically weighted by its exact attempt volume $(tex("n_{it}")) — high-volume seasons carry proportionally more weight, and noisy low-volume seasons never distort the curve, without crudely discarding low-volume seasons.",
+                "1. Binomial likelihood: Instead of treating a 7-for-10 (70%) season and a 350-for-500 (70%) season as equally reliable numbers, the model approximates every free throw as a make/miss trial. Every season is naturally weighted by its attempt volume $(tex("n_{it}")) — high-volume seasons carry proportionally more weight, and noisy low-volume seasons never distort the curve, without crudely discarding low-volume seasons.",
                 "2. Generalized linear (logit link): Because shooting percentages are bounded between 0% and 100%, the model maps probabilities onto the log-odds scale via $(tex("\\operatorname{logit}(p) = \\ln\\!\\left(\\frac{p}{1-p}\\right)")), adds experience and season effects linearly there, and converts back to percentages. This naturally respects the 100% ceiling: climbing from 65% to 70% is mechanically easier than climbing from 85% to 90%.",
-                "3. Mixed effects (Fixed + Random): Fixed effects capture league-wide patterns — the shared learning trend $(tex("\\beta_1 \\ln(E_{it})")) and season-specific era shifts $(tex("\\gamma_t")). Random effects give each individual player their own personal baseline $(tex("b_{0i}")) and personal improvement slope $(tex("b_{1i}")). Because change is measured strictly relative to each player's own baseline, shifts in cohort composition cannot masquerade as late-career improvement.",
+                "3. Mixed effects (Fixed + Random): Fixed effects capture league-wide patterns — the shared learning trend $(tex("\\beta_1 \\ln(E_{it})")) and season-specific era shifts $(tex("\\gamma_t")). Random effects give each individual player their own personal baseline $(tex("b_{0i}")) and personal improvement slope $(tex("b_{1i}")). Because change is measured strictly relative to each player's own baseline, shifts in cohort composition are largely prevented from masquerading as individual improvement.",
             ];
             kind = :insight,
         ),
@@ -203,7 +203,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             caption = "Panel A shows the aggregate cross-sectional FT% curve by NBA career year. Panel B stratifies players by career longevity: Year-1 starting levels differ modestly across tiers, while every surviving cohort still climbs sharply after Year 1.",
         ),
         DOM.p(
-            "A clean first check that completely removes cross-player composition shifts is a matched within-player comparison tracking the exact same players with $(tex("n \\ge 50")) attempts at both career milestones:",
+            "A clean first check that removes cross-player cohort composition shifts is a matched within-player comparison tracking the exact same players with $(tex("n \\ge 50")) attempts at both career milestones:",
         ),
         data_table(
             [
@@ -304,7 +304,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
         data_table(
             ["Model", "df", "$(tex("\\ell")) (LogLik)", "AIC", "$(tex("\\Delta\\mathrm{AIC}"))", "Dispersion $(tex("\\phi"))", "LRT $(tex("p")) (vs M0)"],
             ft_cmp_rows;
-            caption = "Table 2: Nested Binomial GLMM comparison for NBA Free Throw Percentage (FT%). Model M3 (random slopes) wins decisively.",
+            caption = "Table 2: Nested Binomial GLMM comparison for NBA Free Throw Percentage (FT%). Model M3 (random slopes) outperforms all three alternatives.",
         ),
         callout_box(
             "How to Read Table 2",
@@ -313,7 +313,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
                 "• Log-Likelihood ($(tex("\\ell"))): How well the model matches all 1.64 million observed free throws (higher / less negative is better).",
                 "• AIC & $(tex("\\Delta\\mathrm{AIC}")): Balances goodness-of-fit against model complexity (lower is better; $(tex("\\Delta\\mathrm{AIC} = 0")) marks the winning model, and gaps above 10 already constitute strong evidence).",
                 "• Dispersion ($(tex("\\phi"))): Compares observed season-to-season variance to pure binomial coin-flip variance (ideal = 1.0; ~$(_fmt_num(ft["random_slope_dispersion"]; digits=2)) signals mild extra-binomial noise from injuries and role shifts).",
-                "• LRT $(tex("p")) (Likelihood Ratio Test): Formal test against the no-growth null model M0; $(tex("p < 0.0001")) means the improvement in fit is virtually impossible by chance alone.",
+                "• LRT $(tex("p")) (Likelihood Ratio Test): Formal test against the no-growth null model M0; $(tex("p < 0.0001")) means the improvement in fit is very unlikely by binomial sampling noise alone.",
             ];
             kind = :insight,
         ),
@@ -341,7 +341,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "\\operatorname{logit}(p_{it}) = \\beta_0 + \\beta_{\\text{exp}} \\ln(E_{it}) + \\beta_{\\text{age}} (A_{it} - 25) + \\beta_{\\text{age}^2} (A_{it} - 25)^2 + \\beta_{\\text{entry}} (A_{i0} - 21) + \\gamma_t + b_{0i}",
         ),
         DOM.p(
-            "In this decomposition, NBA experience retains a strong positive effect ($(tex("\\hat{\\beta}_{\\text{exp}} = $(_fmt_num(age_logexp["estimate"])),\\; p $(_fmt_pval_eq(age_logexp["p_value"]))"))), while biological aging exhibits only a gentle concave curvature ($(tex("\\hat{\\beta}_{\\text{age}} = $(_fmt_num(age_lin["estimate"])),\\; \\hat{\\beta}_{\\text{age}^2} = $(_fmt_num(age_sq["estimate"]; digits=5))")); rookie entry age $(tex("\\hat{\\beta}_{\\text{entry}} = $(_fmt_num(entry_age["estimate"])),\\; p $(_fmt_pval_eq(entry_age["p_value"]))"))). In short: pro shooting coaching and repetition drive rapid early gains, and unlike vertical athleticism, pure free-throw touch shows remarkably little late-career age decay.",
+            "In this decomposition, NBA experience retains a strong positive effect ($(tex("\\hat{\\beta}_{\\text{exp}} = $(_fmt_num(age_logexp["estimate"])),\\; p $(_fmt_pval_eq(age_logexp["p_value"]))"))), while biological aging exhibits only a gentle concave curvature ($(tex("\\hat{\\beta}_{\\text{age}} = $(_fmt_num(age_lin["estimate"])),\\; \\hat{\\beta}_{\\text{age}^2} = $(_fmt_num(age_sq["estimate"]; digits=5))")); rookie entry age $(tex("\\hat{\\beta}_{\\text{entry}} = $(_fmt_num(entry_age["estimate"])),\\; p $(_fmt_pval_eq(entry_age["p_value"]))"))). In short, factors accumulating alongside NBA tenure — on-court adaptation, repetition, and coaching — appear to drive rapid early gains, while pure free-throw touch shows little late-career age decay.",
         ),
     ]
 
@@ -376,7 +376,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "Our model also directly estimates the correlation between a player's rookie baseline $(tex("b_{0i}")) and his personal improvement slope $(tex("b_{1i}")): $(tex("\\hat{\\rho} = \\operatorname{Corr}(b_{0i},\\, b_{1i}) = $(_fmt_num(ft_re["rho_intercept_slope"]))")). Why is this number negative? A negative correlation means the two quantities move in opposite directions: players who enter with a lower baseline $(tex("b_{0i}")) tend to have a larger positive career slope $(tex("b_{1i}")), whereas rookies who already shoot 85%+ have smaller slopes. Visually, this appears as the gentle downward-sloping cloud from top-left to bottom-right in Figure 5, Panel B.",
         ),
         DOM.p(
-            "Crucially, this is not merely statistical regression to the mean. Correlating raw Year-1 FT% with raw change automatically produces a spurious negative correlation whenever rookies have an unlucky first season. Because the Binomial GLMM separates binomial sampling noise from latent skill, $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))")) reflects a genuine relationship between true baseline touch and true improvement rate. Combined with the nonlinear logit ceiling on the percentage scale, a hypothetical 65% rookie gains $(_fmt_delta_pct(ft_g8_65["delta_pp"])) by Year 8 compared to $(_fmt_delta_pct(ft_g8_85["delta_pp"])) for an 85% rookie.",
+            "Crucially, this is not merely statistical regression to the mean. Correlating raw Year-1 FT% with raw change automatically produces a spurious negative correlation whenever rookies have an unlucky first season. Because the Binomial GLMM separates binomial sampling noise from latent skill, $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))")) supports a genuine relationship between latent baseline touch and modeled improvement rate. Combined with the nonlinear logit ceiling on the percentage scale, a hypothetical 65% rookie gains $(_fmt_delta_pct(ft_g8_65["delta_pp"])) by Year 8 compared to $(_fmt_delta_pct(ft_g8_85["delta_pp"])) for an 85% rookie.",
         ),
         figure_block(
             joinpath(fig_dir, "fig5_heterogeneity_ft.svg");
@@ -395,8 +395,8 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
         figure_block(
             joinpath(fig_dir, "fig6_player_trajectories_ft.svg");
             number = "Figure 6",
-            title = "Nine NBA Legends: Seasonal FT% vs. GLMM True-Skill Trajectories (1996–2025)",
-            caption = "Raw seasonal FT% (bubbles sized by FTA, $(tex("\\pm 1")) binomial SE bars), with the red line showing each player's random-slope GLMM true-skill curve.",
+            title = "Nine NBA Legends: Seasonal FT% vs. GLMM Fitted-Skill Trajectories (1996–2025)",
+            caption = "Raw seasonal FT% (bubbles sized by FTA, $(tex("\\pm 1")) binomial SE bars), with the red line showing each player's random-slope GLMM fitted latent-skill curve.",
         ),
     ]
 
@@ -421,7 +421,7 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "Meanwhile, modeling individual three-point attempt rate ($(tex("\\mathrm{3PAr}"))) reveals a striking contrast: although Figure 2 shows league-wide $(tex("\\mathrm{3PAr}")) doubled over thirty years (21.2% → 42.1%), once we strip out the league-wide era tide via season fixed effects $(tex("\\gamma_t")), ",
             DOM.strong("a typical player's personal 3PAr relative to that season's league average is virtually flat — even slightly negative and statistically insignificant"),
-            " ($(tex("\\hat{\\beta}_1 = $(_fmt_num(par_slope["estimate"])),\\; p $(_fmt_pval_eq(par_slope["p_value"]))")); $(_fmt_delta_pct(par_g8["delta_pp"]; digits = 1)) by Year 8 for a 25% 3PAr baseline). That proves the doubling of three-point share is primarily ",
+            " ($(tex("\\hat{\\beta}_1 = $(_fmt_num(par_slope["estimate"])),\\; p $(_fmt_pval_eq(par_slope["p_value"]))")); $(_fmt_delta_pct(par_g8["delta_pp"]; digits = 1)) by Year 8 for a 25% 3PAr baseline). That shows the doubling of three-point share is primarily ",
             DOM.strong("an era-wide tactical revolution"),
             " (rookies and veterans shooting more threes together with the era) rather than an individual aging trajectory (as core stars take on more usage, they sometimes develop more midrange shots and rim attacks, slightly diluting their personal three-point share).",
         ),
@@ -483,27 +483,27 @@ function shooting_content_en(res::AbstractDict, fig_dir::AbstractString)
             "• Jason Kidd: Famously mocked early in his career as 'Ason Kidd' (no jumper), Kidd lifted his FT% in our sample from 75.0% in his first three seasons to 84.3% in his final three (GLMM shrunk change +5.5%) while doubling his three-point volume and maintaining accuracy, becoming a championship-winning floor-spacing point guard for Dallas late in his career.",
         ),
         DOM.p(
-            "• Kawhi Leonard: The classic template for shooting-coach reconstruction. Working with San Antonio Spurs shooting coach Chip Engelland, Leonard locked in his shooting mechanics, climbing from 80.3% FT% in his first three seasons to 86.6% in his most recent three (GLMM Year 1→8 +7.1%), while raising his 3P% from 37.6% to 41.5%.",
+            "• Kawhi Leonard: A classic template for shooting-coach refinement. Working with San Antonio Spurs shooting coach Chip Engelland, Leonard stabilized and refined his shooting mechanics, climbing from 80.3% FT% in his first three seasons to 86.6% in his most recent three (GLMM Year 1→8 +7.1%), while raising his 3P% from 37.6% to 41.5%.",
         ),
         DOM.p(
-            "• Brook Lopez: Illustrates another illuminating path of development — 'range unlock.' Unlike the first two, Lopez entered the NBA with elite free-throw touch (80.1% in his first three seasons and over 80% for his career), yet attempted only $(_fmt_int(get(lopez, "early_3pa", 31))) total three-pointers across his first eight seasons ($(_fmt_int(get(lopez, "early_3pm", 3))) makes). From Year 9 onward, he unlocked perimeter range while preserving his free-throw accuracy, attempting $(_fmt_int(get(lopez, "late_3pa", 3024))) threes and making $(_fmt_int(get(lopez, "late_3pm", 1072))) ($(_fmt_pct(get(lopez, "late_3p_pct", 0.354)))) — textbook proof that strong free-throw touch is the strongest leading indicator of latent three-point upside.",
+            "• Brook Lopez: Illustrates another illuminating path of development — 'range unlock.' Unlike the first two, Lopez entered the NBA with elite free-throw touch (80.1% in his first three seasons and over 80% for his career), yet attempted only $(_fmt_int(get(lopez, "early_3pa", 31))) total three-pointers across his first eight seasons ($(_fmt_int(get(lopez, "early_3pm", 3))) makes). From Year 9 onward, he expanded into reliable perimeter range while preserving his free-throw accuracy, attempting $(_fmt_int(get(lopez, "late_3pa", 3024))) threes and making $(_fmt_int(get(lopez, "late_3pm", 1072))) ($(_fmt_pct(get(lopez, "late_3p_pct", 0.354)))) — echoing the practical observation that strong free-throw touch often signals latent three-point upside.",
         ),
         DOM.h3("Lower Tail: Why Even MVPs and Finals MVPs Can Regress at the Line"),
         DOM.p(
-            "• Andre Iguodala: The 2015 Finals MVP shot a crisp 78.5% FT over his first three seasons before sliding to 68.9% in his final three (GLMM Year 1→8 shrunk change -12.2% across 3,918 FTA), showing that cumulative shoulder and wrist injuries, altered shooting rhythm, and confidence swings can cause even good free-throw shooters to experience long-term decline.",
+            "• Andre Iguodala: The 2015 Finals MVP shot a crisp 78.5% FT over his first three seasons before sliding to 68.9% in his final three (GLMM Year 1→8 shrunk change -12.2% across 3,918 FTA), suggesting that cumulative injuries, altered shooting rhythm, and confidence swings can contribute to long-term decline even among solid free-throw shooters.",
         ),
         DOM.p(
-            "• Giannis Antetokounmpo: A two-time regular-season MVP and 2021 Finals MVP. Across his first three seasons, with a leaner frame and fluid mechanics, he shot 72.1% FT (peaking near 77% in Year 3), before adding substantial muscle mass to dominate the paint and repeatedly tweaking his form, sliding to 64.0% in his most recent three seasons (GLMM -9.7% across 7,134 FTA) — a textbook case of dramatic physical bulk-up interfering with fine shooting touch.",
+            "• Giannis Antetokounmpo: A two-time regular-season MVP and 2021 Finals MVP. Across his first three seasons, with a leaner frame and fluid mechanics, he shot 72.1% FT (peaking near 77% in Year 3), before adding substantial muscle mass to dominate the paint and repeatedly tweaking his form, sliding to 64.0% in his most recent three seasons (GLMM -9.7% across 7,134 FTA) — often cited as a case where major physical changes and form adjustments coincided with declining shooting accuracy.",
         ),
         DOM.p(
-            "• Russell Westbrook: The 2017 regular-season MVP shot 81.6% FT over his first three seasons and remained an 82%–85% free-throw shooter during his Oklahoma City Thunder peak. After the NBA's 2017–18 rule prohibited his signature walk past the three-point line between free throws, his FT% dropped sharply, falling to 66.5% in his latest three seasons (GLMM -8.5% across 7,352 FTA) — vivid evidence of how acutely sensitive free-throw shooting is to muscle memory and fixed pre-shot routines.",
+            "• Russell Westbrook: The 2017 regular-season MVP shot 81.6% FT over his first three seasons and remained an 82%–85% free-throw shooter during his Oklahoma City Thunder peak. After the NBA's 2017–18 rule prohibited his signature walk past the three-point line between free throws, his FT% declined noticeably, falling to 66.5% in his latest three seasons (GLMM -8.5% across 7,352 FTA) — a parallel shift suggesting free-throw consistency may be sensitive to fixed rhythms and pre-shot routines (alongside aging, hand injuries, and role changes).",
         ),
     ]
 
     sec9 = [
         DOM.h2("9. Conclusion & Full Reproducibility"),
         DOM.p(
-            "Looking back at that HoopChina post from ten years ago, today's statistical verdict both confirms the original intuition and refines the details: NBA shooting genuinely is a trainable skill. Improvement is concentrated in Years 1 through 5 (following the logarithmic law of skill acquisition), withstands controls for survivorship selection, overdispersion, era drift, and shot volume, and shows up both at the free-throw line and beyond the arc. At the same time, it is never automatic or strictly one-directional — a typical player's true net career gain is roughly +2% to +4%, with legends like Jason Kidd, Kawhi Leonard, and Brook Lopez rewriting their scouting labels in the right tail, while the superstar declines in the lower tail remind us that shooting touch is equally fragile and requires lifelong maintenance.",
+            "Looking back at that HoopChina post from ten years ago, today's statistical verdict both confirms the original intuition and refines the details: NBA shooting genuinely is a trainable skill. Improvement is concentrated in Years 1 through 5 (following a logarithmic learning pattern), withstands controls for survivorship selection, overdispersion, era drift, and shot volume, and shows up both at the free-throw line and beyond the arc. At the same time, it is never automatic or strictly one-directional — a typical player's model-estimated net career gain is roughly +2% to +4%, with legends like Jason Kidd, Kawhi Leonard, and Brook Lopez rewriting their scouting labels in the right tail, while the superstar declines in the lower tail remind us that shooting touch is equally fragile and requires lifelong maintenance.",
         ),
         DOM.div(
             "# Run unit tests, recompute statistical models, and build the bilingual site:\n" *

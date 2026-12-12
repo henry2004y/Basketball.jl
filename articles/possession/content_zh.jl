@@ -116,7 +116,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             class = "article-title",
         ),
         DOM.p(
-            "球场上一个经久不衰的战术争论是：究竟应该像传统团队篮球那样“多传球、多跑位、五人协同创造机会”，还是把球长时间交给队内最顶尖的控球大核去驱动一切？基于 $(ds["season_min"] - 1)–$(ds["season_max"]) 共 $(ds["n_seasons"]) 个赛季的 NBA 官方光学追踪（Player Tracking）与球队高阶数据，我们用多维控球指标、混合效应模型与个体内纵向分解，给出了超越直觉的参考实证答案。";
+            "球场上一个经久不衰的战术争论是：究竟应该像传统团队篮球那样“多传球、多跑位、五人协同创造机会”，还是把球长时间交给队内最顶尖的控球大核去驱动一切？基于 $(ds["season_min"] - 1)–$(ds["season_max"]) 共 $(ds["n_seasons"]) 个赛季的 NBA 官方光学追踪（Player Tracking）与球队高阶数据，我们结合多维控球指标、混合效应模型与个体内纵向分解，对这一问题进行了系统的实证检验。";
             class = "article-subtitle",
         ),
         DOM.div(
@@ -141,9 +141,9 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 note = "相对进攻效率 p = $(_poss_fmt_pval(fe_full_top["p_value"]))；但胜率 p = $(_poss_fmt_pval(ff_win_top["p_value"])) 不显著",
             ),
             (
-                label = "同球星纵向真实斜率",
+                label = "同球星纵向关联斜率",
                 value = "$(_poss_fmt_num(w_in["estimate"]; signed = true)) rORtg/分",
-                note = "同一球星被迫多持球 +1 分钟/场时球队进攻反降（p = $(_poss_fmt_pval(w_in["p_value"]))）",
+                note = "同一球星单季控球较自身均值 +1 分钟/场时，球队进攻效率同步偏低（p = $(_poss_fmt_pval(w_in["p_value"]))）",
             ),
             (
                 label = "季后赛进攻留存关键",
@@ -154,10 +154,10 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
     )
 
     verdict = callout_box(
-        "核心结论：单核长时间控球能在常规赛保下限、造罚球，但真正决定上限与季后赛天花板的是传球协同与快速决策",
+        "核心结论：单核长时间控球在常规赛更有助于造罚球、稳下限，而传球协同与快速决策与季后赛进攻留存及上限高度更为相关",
         [
-            "如果只看常规赛表面数据，高控球时间球队确实进攻更强（头号持球手控球最高 25% 的球队平均 rORtg 为 $(_poss_fmt_num(q4["r_ortg_mean"]; signed = true))，最低 25% 组为 $(_poss_fmt_num(q1["r_ortg_mean"]; signed = true))）。但这背后有两层关键真相：第一，最核心的混杂因素是“球星天赋本身”：球星水准（NBA 官方球员影响力估值 PIE 与核心真实命中率，定义见第二节）单独就解释了 $(_poss_fmt_pct(m_m4["marginal_r2"])) 的球队进攻差异，控制天赋后单核控球时长的斜率从 $(_poss_fmt_num(fe_naive["estimate"]; signed = true)) 回落至 $(_poss_fmt_num(fe_full_top["estimate"]; signed = true))（$(tex("p $(_poss_fmt_pval_eq(fe_full_top["p_value"]))"))），主要通过拉高罚球率（$(_poss_fmt_pp(ff_fta_top["estimate"]))）得分，对常规赛胜率则无显著提升（$(tex("p $(_poss_fmt_pval_eq(ff_win_top["p_value"]))"))）。",
-            "第二，一旦使用 Mundlak 模型追踪同一位球星在不同赛季间的变化，个体内斜率居然是显著负值（$(tex("\\hat{\\beta}_{\\text{within}} = $(_poss_fmt_num(w_in["estimate"]; signed = true))")) 分/百回合，$(tex("p $(_poss_fmt_pval_eq(w_in["p_value"]))"))）：也就是说，同一位顶尖球星每被迫多持球 1 分钟，球队进攻反而变差。到了季后赛，极端高控球球队的分区决赛率（$(_poss_fmt_pct(tier_high["conf_finals_rate"]))）与夺冠率（$(_poss_fmt_pct(tier_high["champion_rate"]))）大约只有低集中度球队（$(_poss_fmt_pct(tier_low["conf_finals_rate"])) / $(_poss_fmt_pct(tier_low["champion_rate"]))）的一半，而常规赛团队传球数则是唯一能显著提升季后赛进攻留存与胜场数的球风指标。",
+            "如果只看常规赛表面数据，高控球时间球队确实进攻更强（头号持球手控球最高 25% 的球队平均 rORtg 为 $(_poss_fmt_num(q4["r_ortg_mean"]; signed = true))，最低 25% 组为 $(_poss_fmt_num(q1["r_ortg_mean"]; signed = true))）。但这背后有两个关键的统计发现：第一，最核心的混杂因素是“球星天赋本身”：球星水准（NBA 官方球员影响力估值 PIE 与核心真实命中率，定义见第二节）单独就解释了 $(_poss_fmt_pct(m_m4["marginal_r2"])) 的球队进攻差异，控制天赋后单核控球时长的斜率从 $(_poss_fmt_num(fe_naive["estimate"]; signed = true)) 回落至 $(_poss_fmt_num(fe_full_top["estimate"]; signed = true))（$(tex("p $(_poss_fmt_pval_eq(fe_full_top["p_value"]))"))），主要通过拉高罚球率（$(_poss_fmt_pp(ff_fta_top["estimate"]))）得分，对常规赛胜率则无显著提升（$(tex("p $(_poss_fmt_pval_eq(ff_win_top["p_value"]))"))）。",
+            "第二，一旦使用 Mundlak 模型追踪同一位球星在不同赛季间的变化，个体内斜率呈显著负值（$(tex("\\hat{\\beta}_{\\text{within}} = $(_poss_fmt_num(w_in["estimate"]; signed = true))")) 分/百回合，$(tex("p $(_poss_fmt_pval_eq(w_in["p_value"]))"))）：也就是说，在同一位顶尖球星的跨赛季对比中，其控球时间每高于自身均值 1 分钟，所在球队的进攻效率平均更低（往往伴随次级持球点缺失或阵容协同不足）。到了季后赛，极端高控球球队的分区决赛率（$(_poss_fmt_pct(tier_high["conf_finals_rate"]))）与夺冠率（$(_poss_fmt_pct(tier_high["champion_rate"]))）大约只有低集中度球队（$(_poss_fmt_pct(tier_low["conf_finals_rate"])) / $(_poss_fmt_pct(tier_low["champion_rate"]))）的一半；而在本文检验的常规赛球风指标中，团队传球数是唯一与季后赛进攻留存及胜场数均呈显著正相关的指标。",
         ];
         kind = :verdict,
     )
@@ -168,7 +168,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "无论是日常野球场还是职业赛场，关于“最佳进攻组织方式”的争论从未停歇。喜欢团队配合的球友往往推崇多传球、多无球跑位、五个人共同分享球权，让每个人都在流动的进攻中获得空位；而另一派观点则很现实：当球队拥有一位突破、投射和阅读防守都处于顶尖水准的持球大核时，把大量控球时间集中在他手中发起挡拆与单打，利用他的个人威胁逼迫对手协防，难道不是更直接、失误更少、更能稳定产出进攻火力的方式吗？",
         ),
         DOM.p(
-            "事实上，NBA 恰好为我们提供了一座天然的光学追踪实验室。自 2013–14 赛季引入全场光学追踪系统以来，联盟精确记录了每一名球员每场比赛的",
+            "事实上，NBA 恰好为我们提供了一座天然的光学追踪实验室。自 2013–14 赛季引入全场光学追踪系统以来，联盟系统记录了每一名球员每场比赛的",
             DOM.strong("真实控球时长（Time of Possession，单位：分钟）"),
             "、触球次数、单次触球时长、传球次数以及无球进攻跑动距离。这让我们不再只能用“使用率（USG%）”或“助攻数”去猜球风：一个只用 2 秒就完成接球干拔或高位策应的球员可能同样拥有极高的使用率，而真正的“持球大核”必须用持球秒数来衡量。",
         ),
@@ -274,7 +274,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "方法简介：为什么要同时做团队混合效应模型与 Mundlak 个体内分解？",
             [
-                "仅仅做普通的横截面回归只能回答“控球更集中的球队是不是往往进攻更好”，但无法回答“如果让同一套班底的球星更多地拿球，进攻会不会变好”。球队随机截距模型（LMM）先通过控制球队长期特质和当季球星天赋（PIE 与 TS%），剥离掉“强队恰好都有强星”的静态偏误；",
+                "仅仅做普通的横截面回归只能回答“控球更集中的球队是不是往往进攻更好”，但无法回答“如果让同一套班底的球星更多地拿球，进攻会不会变好”。球队随机截距模型（LMM）先通过控制球队长期特质和当季球星天赋代理指标（PIE 与 TS%），尽可能缓解“强队恰好都有强星”的静态混杂偏误；",
                 "而 Mundlak 个体内-个体间分解更进一步：它把一位球星（至少出场 3 个赛季且场均控球不少于 3.5 分钟）每个赛季的控球时间拆成两项：他整个生涯的平均控球习惯（个体间效应 " * tex("\\gamma_{\\text{between}}") * "），以及他在某一年相对自己习惯的多控或少控波动（个体内效应 " * tex("\\gamma_{\\text{within}}") * "）。这样就能在锁定同一名球员的前提下，观察他接手更多球权还是分球给队友时，球队进攻究竟是上升还是下降。",
             ];
             kind = :insight,
@@ -287,7 +287,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "很多球迷直观上觉得当今 NBA 越来越“一星四射、大核包办”，但真实追踪数据揭示了一个相当反直觉的宏观趋势（图 1）：自 2013–14 赛季以来，全联盟各队头号持球手的平均场均控球时间其实从 $(_poss_fmt_num(t_first["top1_top_pg_mean"])) 分钟稳步下降至 2025–26 赛季的 $(_poss_fmt_num(t_last["top1_top_pg_mean"])) 分钟，占全队控球时长比重从 $(_poss_fmt_pct(t_first["top1_top_share_mean"])) 降至 $(_poss_fmt_pct(t_last["top1_top_share_mean"]))，全队控球集中度 HHI 从 $(_poss_fmt_num(t_first["top_hhi_mean"]; digits = 3)) 降至 $(_poss_fmt_num(t_last["top_hhi_mean"]; digits = 3))。",
         ),
         DOM.p(
-            "与此同时，头号持球手平均每次触球时间从 $(_poss_fmt_num(t_first["top1_sec_per_touch_mean"])) 秒缩短为 $(_poss_fmt_num(t_last["top1_sec_per_touch_mean"])) 秒，全队场均进攻跑动距离与进攻端移动速度（$(_poss_fmt_num(t_first["team_avg_speed_off_mean"])) → $(_poss_fmt_num(t_last["team_avg_speed_off_mean"])) mph）则呈上升势头。虽然 2017–2023 年间联盟极值（如约翰·沃尔、詹姆斯·哈登与卢卡·东契奇的单季表现）一度站上场均 9 分钟以上，但整个联盟的底层趋势一直是",
+            "与此同时，头号持球手平均每次触球时间从 $(_poss_fmt_num(t_first["top1_sec_per_touch_mean"])) 秒缩短为 $(_poss_fmt_num(t_last["top1_sec_per_touch_mean"])) 秒，全队场均进攻跑动距离与进攻端移动速度（$(_poss_fmt_num(t_first["team_avg_speed_off_mean"])) → $(_poss_fmt_num(t_last["team_avg_speed_off_mean"])) mph）则呈上升势头。虽然 2017–2023 年间联盟极值（如约翰·沃尔、詹姆斯·哈登与卢卡·东契奇的单季表现）一度站上场均 9 分钟以上，但整个联盟十余年来的总体趋势仍指向",
             DOM.strong("更快的决策、更分散的多持球点，以及更高的无球移动速度"),
             "。",
         ),
@@ -353,7 +353,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 "• 自由度（DoF）：模型一共估计了多少个参数，自由度越大说明模型越复杂。",
                 "• AIC 与 " * tex("\\Delta\\mathrm{AIC}") * "：赤池信息准则（Akaike Information Criterion），用来在“拟合优度”和“防止过拟合”之间做权衡——数值越小越好。" * tex("\\Delta\\mathrm{AIC} = \\mathrm{AIC} - \\mathrm{AIC}_{\\min}") * " 表示当前模型与表中最佳模型的差距：小于 2 说明两者几乎打平，大于 10 则说明拟合明显落后（如 M5 与 M6 仅差 1.96，说明加上二次项并无必要）。",
                 "• 边际 " * tex("R^2") * " 与条件 " * tex("R^2") * "：混合效应模型的方差解释比例。边际 " * tex("R^2") * " 只看固定效应（控球风格、球星天赋等变量）能解释多少球队进攻效率差异；条件 " * tex("R^2") * " 则在此基础上再计入球队自身长期随机效应（" * tex("u_k") * "）的贡献。",
-                "• 似然比检验 " * tex("p") * " 值（vs. M0）：检验当前模型相比什么都不加的空模型（M0），对数似然值的提升是否具有统计显著性。" * tex("p < 0.05") * " 通常视为显著，" * tex("p < 0.0001") * " 说明解释力提升极度显著。",
+                "• 似然比检验 " * tex("p") * " 值（vs. M0）：检验当前模型相比什么都不加的空模型（M0），对数似然值的提升是否具有统计显著性。" * tex("p < 0.05") * " 通常视为显著，" * tex("p < 0.0001") * " 说明解释力提升高度显著。",
             ];
             kind = :insight,
         ),
@@ -374,12 +374,12 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "• ",
             DOM.strong("单核持球赢在造罚球与稳失误"),
-            "：头号持球手控球每增加 1 个标准差，全队相对罚球率显著提高 $(_poss_fmt_pp(ff_fta_top["estimate"]))（$(tex("p $(_poss_fmt_pval_eq(ff_fta_top["p_value"]))"))），而对相对有效命中率 eFG% 的直接拉动则不显著（$(_poss_fmt_pp(ff_efg_top["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_efg_top["p_value"]))"))）。强持球手不断调用挡拆与单打，本质上是一种低失误、靠制造犯规稳定下限的进攻方式。",
+            "：头号持球手控球每高出 1 个标准差，对应全队相对罚球率显著偏高 $(_poss_fmt_pp(ff_fta_top["estimate"]))（$(tex("p $(_poss_fmt_pval_eq(ff_fta_top["p_value"]))"))），而与相对有效命中率 eFG% 的直接关联则不显著（$(_poss_fmt_pp(ff_efg_top["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_efg_top["p_value"]))"))）。强持球手不断调用挡拆与单打，本质上是一种低失误、靠制造犯规稳定下限的进攻方式。",
         ),
         DOM.p(
             "• ",
             DOM.strong("多传球赢在投篮质量与助攻协同，但伴随失误与罚球权衡"),
-            "：控制天赋后，团队场均传球数每增加 1 个标准差，显著提升相对有效命中率 eFG%（$(_poss_fmt_pp(ff_efg_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_efg_pass["p_value"]))"))）和助攻率（$(_poss_fmt_pp(ff_ast_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_ast_pass["p_value"]))"))），但同时会略微增加失误率（$(_poss_fmt_pp(ff_tov_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_tov_pass["p_value"]))"))）并减少直接造罚球（$(_poss_fmt_pp(ff_fta_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_fta_pass["p_value"]))"))），因此两者在常规赛纯进攻效率上几乎相互抵消。",
+            "：控制天赋代理指标后，团队场均传球数每高出 1 个标准差，对应相对有效命中率 eFG%（$(_poss_fmt_pp(ff_efg_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_efg_pass["p_value"]))"))）和助攻率（$(_poss_fmt_pp(ff_ast_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_ast_pass["p_value"]))"))）均显著偏高，但同时伴随略高的失误率（$(_poss_fmt_pp(ff_tov_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_tov_pass["p_value"]))"))）与偏低的罚球率（$(_poss_fmt_pp(ff_fta_pass["estimate"]))，$(tex("p $(_poss_fmt_pval_eq(ff_fta_pass["p_value"]))"))），因此在常规赛纯进攻效率上正负效应大致相互抵消。",
         ),
         DOM.p(
             "• ",
@@ -428,7 +428,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec5 = [
         DOM.h2("五、风格象限与“快传轴心”的启示"),
         DOM.p(
-            "把常规赛球队按头号持球手控球时间中位数与全队场均传球数中位数切成 2×2 四个象限（表 3 与图 4），常规赛与季后赛之间的分化立刻变得一目了然：",
+            "把常规赛球队按头号持球手控球时间中位数与全队场均传球数中位数切成 2×2 四个象限（表 3 与图 4），常规赛与季后赛之间的统计分化便清晰显现：",
         ),
         data_table(
             ["进攻流派象限", "样本数", "头号控球时长", "全队传球数", "常规赛 rORtg", "常规赛胜率", "季后赛 rORtg 变化", "分决 / 冠军数"],
@@ -451,9 +451,9 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "更有意思的是，如果我们只筛选场均触球至少 65 次的“球队进攻发动机”，按照他们",
             DOM.strong("平均每次触球停留秒数"),
-            "分成三类（表 4 与图 5），就能回答一个关键战术误区：“团队配合是不是意味着没有核心？”完全不是！以尼古拉·约基奇、多曼塔斯·萨博尼斯为代表的",
+            "分成三类（表 4 与图 5），就可以回应一个常见的战术误解——“团队配合是否意味着没有核心？”数据并不支持这种非此即彼的看法。以尼古拉·约基奇、多曼塔斯·萨博尼斯为代表的",
             DOM.strong("快传轴心（Quick-Touch Hub）"),
-            "虽然也是全队进攻绝对核心，但平均每次触球仅 $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) 秒、场均累计持球只有 $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) 分钟（不到大核持球流派 $(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) 分钟的一半），却同样带动球队打出了 $(_poss_fmt_num(arch_hub["team_r_ortg_mean"]; signed = true)) 的相对进攻效率与 ",
+            "虽然同样承担着全队核心发起职责，但平均每次触球仅 $(_poss_fmt_num(arch_hub["avg_sec_per_touch_mean"])) 秒、场均累计持球只有 $(_poss_fmt_num(arch_hub["time_of_poss_pg_mean"])) 分钟（不到大核持球流派 $(_poss_fmt_num(arch_hel["time_of_poss_pg_mean"])) 分钟的一半），却同样带动球队打出了 $(_poss_fmt_num(arch_hub["team_r_ortg_mean"]; signed = true)) 的相对进攻效率与 ",
             DOM.strong(_poss_fmt_pct(arch_hub["team_w_pct_mean"])),
             " 的团队胜率。从图 5B 可以看出，在未控制球员与阵容天赋的常规赛原始均值对比中，三类核心所在球队的胜率（$(_poss_fmt_pct(arch_hub["team_w_pct_mean"]))、$(_poss_fmt_pct(arch_bal["team_w_pct_mean"])) 与 $(_poss_fmt_pct(arch_hel["team_w_pct_mean"]))）和相对进攻效率（95% 置信区间彼此重叠）并无显著的单调分化；这恰恰说明，快传轴心的核心意义在于用不到一半的持球时长即可支撑起与大核流派相当的常规赛团队产出，而要剥离球星天赋混杂、看清风格本身的净效应，仍需依赖前述混合效应模型与下文同球星纵向对比及季后赛检验。",
         ),
@@ -501,7 +501,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec6 = [
         DOM.h2("六、同一球星的纵向对比：Mundlak 个体内分解与经典转型"),
         DOM.p(
-            "如果前面的团队模型仍有“不同球星不可比”的疑虑，那么 Mundlak 个体内模型（表 5，覆盖 $(mods["within_player_n_players"]) 名至少打满 3 季的稳定主控手、共 $(mods["within_player_n_obs"]) 个球员赛季）就是一把更锋利的手术刀。结果令人震撼：当我们锁定",
+            "如果前面的团队模型仍有“不同球星不可比”的疑虑，那么 Mundlak 个体内模型（表 5，覆盖 $(mods["within_player_n_players"]) 名至少打满 3 季的稳定主控手、共 $(mods["within_player_n_obs"]) 个球员赛季）则提供了更进一步的个体内检验视角。估计结果呈现出明显的方向反转：当我们锁定",
             DOM.strong("同一名球星"),
             "的个人得分效率（",
             tex("z_{\\mathrm{TS}}"),
@@ -521,12 +521,12 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "这意味着什么？",
             DOM.strong("并非“球星多持球就能带飞球队”，而是“当一名球星被迫独自扛起更多持球时间时，往往说明球队缺少第二持球点与团队协同，进攻效率反而明显下滑”"),
-            "。图 6 左栏三条球队转型轨迹直观印证了这一统计规律：",
+            "。图 6 左栏展示的三支代表性球队的跨赛季轨迹，为这一统计关联提供了具体案例参照：",
         ),
         DOM.p(
             "• ",
             DOM.strong("金州勇士（2014 → 2019）"),
-            "：2013–14 赛季马克·杰克逊执教下，史蒂芬·库里场均持球高达 7.39 分钟，球队传球仅 262.7 次，团队 rORtg 只有 +0.62；2014–15 赛季史蒂夫·科尔推行传切体系后，库里场均持球降到 5.62 分钟（此后进一步降至 5.09–5.79 分钟），全队传球跃升至 306.6–323.3 次，团队 rORtg 瞬间飙升至 +5.66 至 +7.94，并建立五年三冠王朝。",
+            "：2013–14 赛季马克·杰克逊执教下，史蒂芬·库里场均持球高达 7.39 分钟，球队传球仅 262.7 次，团队 rORtg 只有 +0.62；2014–15 赛季史蒂夫·科尔推行传切体系后，库里场均持球降到 5.62 分钟（此后进一步降至 5.09–5.79 分钟），全队传球跃升至 306.6–323.3 次，团队 rORtg 同步跃升至 +5.66 至 +7.94，并建立五年三冠王朝。",
         ),
         DOM.p(
             "• ",
@@ -536,7 +536,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "• ",
             DOM.strong("休斯顿火箭与詹姆斯·哈登（2017–2026）"),
-            "：哈登在德安东尼体系下的 2017–2019 年把大核控球推向艺术化巅峰（场均持球 8.81–9.26 分钟、每次触球 5.78–6.37 秒，造出 +5.18 至 +6.26 的恐怖常规赛 rORtg），而当年保罗在场的 2018 年（持球略降至 8.81 分）恰是他常规赛净效率与季后赛高度最好的一年（79.3% 胜率、西决抢七）。",
+            "：哈登在德安东尼体系下的 2017–2019 年把大核控球推向艺术化巅峰（场均持球 8.81–9.26 分钟、每次触球 5.78–6.37 秒，打出了 +5.18 至 +6.26 的顶尖常规赛 rORtg），而当年保罗在场的 2018 年（持球略降至 8.81 分）恰是他常规赛净效率与季后赛高度最好的一年（79.3% 胜率、西决抢七）。",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig6_within_star_trajectories"]);
@@ -596,9 +596,9 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
     ]
 
     sec7 = [
-        DOM.h2("七、季后赛终极检验与 13 支总冠军档案"),
+        DOM.h2("七、季后赛表现检验与 13 支总冠军档案"),
         DOM.p(
-            "常规赛可以靠单一发动机在 82 场长跑里对中下游球队降维打击，但季后赛七场四胜制的针对性夹击、换防与体能消耗，才是检验进攻体系抗压性的终极试金石。将全部 $(ds["n_paired_playoff_teams"]) 支季后赛球队按常规赛控球集中度三等分后（表 7 与图 7），分化非常鲜明：",
+            "常规赛中，单一持球核心可以在 82 场赛程中稳定应对多样化的对手；而季后赛七场四胜制下的针对性夹击、换防调整与体能消耗，则是观察进攻体系抗压能力的重要场景。将全部 $(ds["n_paired_playoff_teams"]) 支季后赛球队按常规赛控球集中度三等分后（表 7 与图 7），分化非常鲜明：",
         ),
         data_table(
             ["常规赛控球集中度三分位", "样本数", "RS 头号控球", "RS rORtg", "PO rORtg", "季后赛 rORtg 变化", "进分区决赛率", "夺冠率"],
@@ -615,8 +615,8 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             " 与球星天赋 ",
             tex("\\mathrm{PIE}_{\\max}"),
             " 后（表 8），",
-            DOM.strong("常规赛全队传球数成为唯一显著正向预测季后赛进攻留存与胜场数的球风因子"),
-            "：每多 1 个标准差的传球，季后赛相对进攻效率多保留 $(_poss_fmt_num(po_d_pass["estimate"]; signed = true)) 分（$(tex("p $(_poss_fmt_pval_eq(po_d_pass["p_value"]))"))），季后赛多赢 $(_poss_fmt_num(po_w_pass["estimate"]; signed = true)) 场（$(tex("p $(_poss_fmt_pval_eq(po_w_pass["p_value"]))"))）。",
+            DOM.strong("在纳入模型的球风因子中，常规赛全队传球数是唯一同时显著正向预测季后赛进攻留存与胜场数的指标"),
+            "：常规赛传球数每高出 1 个标准差，对应季后赛相对进攻效率多留存 $(_poss_fmt_num(po_d_pass["estimate"]; signed = true)) 分（$(tex("p $(_poss_fmt_pval_eq(po_d_pass["p_value"]))"))），对应季后赛胜场高出 $(_poss_fmt_num(po_w_pass["estimate"]; signed = true)) 场（$(tex("p $(_poss_fmt_pval_eq(po_w_pass["p_value"]))"))）。",
         ),
         data_table(
             ["常规赛球风预测因子（已控制 RS $(tex("\\mathrm{rORtg}")) 与 $(tex("\\mathrm{PIE}_{\\max}"))）", "对季后赛 rORtg 变化效应", "p 值", "对季后赛胜场效应", "p 值"],
@@ -650,7 +650,7 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("2025 雷霆（亚历山大 6.64 分钟，第 73 百分位）"),
             " 与 ",
             DOM.strong("2026 尼克斯（布伦森 8.00 分钟，第 100 百分位，季后赛 rORtg 大涨 +6.45）"),
-            " 证明，当持球核心具备极低失误率、超强中距离惩罚与五外空间配置时，现代高持球后卫同样有能力攻克季后赛高墙。只是从十余年的概率分布来看，这条道路依然属于万里挑一的高难度例外，而不是普遍可复制的夺冠公式。",
+            " 表明，当持球核心具备低失误率、高效中距离惩罚能力并搭配五外空间配置时，现代高持球后卫同样能够在季后赛取得成功。不过从 2014–2026 年的整体分布来看，此类路径的占比仍然偏低，对核心能力与阵容配置的要求更为苛刻。",
         ),
         data_table(
             ["夺冠年份", "球队", "头号持球手", "RS 控球时长 (分位)", "RS HHI", "RS 传球数 (分位)", "RS rORtg", "PO rORtg", "季后赛变化"],
@@ -671,9 +671,9 @@ function possession_content_zh(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "回到球场：“五人传切”打法为什么大多时候是更有效的，又该如何吸收“持球核心”的优势？",
             [
-                "数据给出的答案并不是非黑即白的“绝对不能持球”。图 8 左栏也清楚地告诉我们：如果一支球队没有任何能撕裂防线的稳定持球点，单纯把球均分给七八个角色球员（最右侧的极端高分散球队），胜率反而跌破 45%。真正最强大的篮球，是在拥有具备牵制力的核心的前提下，尽可能压缩无谓的停球读秒：",
-                "1）如果你打的是“约基奇/勇士式”的多传球多跑位体系，你的上限与季后赛容错率确实站在历史大概率正确的一边——前提是传球必须伴随真实的掩护、切入和投射威胁，而不是外线无效倒球；",
-                "2）即便队内有顶尖单打手，真正让球队进攻更恐怖的也不是让他每回合运球八秒，而是他持球吸引夹击后能否像快传轴心那样迅速做出“0.5 秒决策”，让剩下的四名队友参与进终结里。",
+                "数据给出的答案并不是非黑即白的“绝对不能持球”。图 8 左栏也清楚地告诉我们：如果一支球队没有任何能撕裂防线的稳定持球点，单纯把球均分给七八个角色球员（最右侧的极端高分散球队），胜率反而跌破 45%。从历史样本的统计规律来看，更具竞争力的进攻配置通常在保留核心牵制力的同时，尽量减少低效的停球消耗：",
+                "1）如果你打的是“约基奇/勇士式”的多传球多跑位体系，在过去十余年的季后赛样本中，这类体系往往对应更高的进攻留存率与晋级概率——前提是传球必须伴随真实的掩护、切入和投射威胁，而不是外线无效倒球；",
+                "2）即便队内有顶尖单打手，更能放大球队进攻上限的往往也不是让他每回合长时间运球，而是他持球吸引夹击后能否像快传轴心那样迅速做出“0.5 秒决策”，让剩下的四名队友参与进终结里。",
             ];
             kind = :verdict,
         ),

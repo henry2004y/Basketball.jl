@@ -242,10 +242,10 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "）。",
         ),
         DOM.p(
-            "首先，数据清晰再现了一个常被忽略的物理“校准效应”：两罚中第 1 罚的平均命中率为 $(_hh_fmt_pct(ft["pct_shot1"]))，而第 2 罚直接跃升至 $(_hh_fmt_pct(ft["pct_shot2"]))（上升 $(_hh_fmt_pp(ft["warmup_jump_pp"]))）。因此，绝对不能拿第 2 罚命中率去对比整体平均罚球命中率。若直接把所有球员混在一起比较，第 1 罚命中后第 2 罚命中率为 $(_hh_fmt_pct(ft["naive_p2_given_make"]))，第 1 罚投丢后第 2 罚命中率为 $(_hh_fmt_pct(ft["naive_p2_given_miss"]))，看似相差 $(_hh_fmt_pp(ft["naive_pair_diff_pp"]))——但其中绝大部分来自“库里第 1 罚更常进、字母哥第 1 罚更常丢”的球员能力混淆（辛普森悖论）。",
+            "首先，数据清晰再现了一个常被忽略的物理“校准效应”：两罚中第 1 罚的平均命中率为 $(_hh_fmt_pct(ft["pct_shot1"]))，而第 2 罚直接跃升至 $(_hh_fmt_pct(ft["pct_shot2"]))（上升 $(_hh_fmt_pp(ft["warmup_jump_pp"]))）。因此，不应直接拿第 2 罚命中率去对比整体平均罚球命中率。若直接把所有球员混在一起比较，第 1 罚命中后第 2 罚命中率为 $(_hh_fmt_pct(ft["naive_p2_given_make"]))，第 1 罚投丢后第 2 罚命中率为 $(_hh_fmt_pct(ft["naive_p2_given_miss"]))，看似相差 $(_hh_fmt_pp(ft["naive_pair_diff_pp"]))——但其中绝大部分来自“库里第 1 罚更常进、字母哥第 1 罚更常丢”的球员能力混淆（辛普森悖论）。",
         ),
         DOM.p(
-            "当我们采用严格限制在同一名球员内部配对的 Cochran–Mantel–Haenszel（CMH）分层检验（覆盖 $(ft["cmh_n_players"]) 名既有罚进也有罚丢记录的球员），“球员差异”与“第 1 罚到第 2 罚的固定热身跃迁”同时被消除。此时仍然保留了一个稳健而精确的正向效应：第 1 罚命中使同一名球员第 2 罚的命中率提高 $(_hh_fmt_pp(ft["cmh_diff_pp"]))（标准误 $(_hh_fmt_pp(ft["cmh_se_pp"]))，",
+            "当我们采用严格限制在同一名球员内部配对的 Cochran–Mantel–Haenszel（CMH）分层检验（覆盖 $(ft["cmh_n_players"]) 名既有罚进也有罚丢记录的球员），“球员差异”与“第 1 罚到第 2 罚的固定热身跃迁”同时被消除。此时仍然保留了一个统计上稳健且显著的正向效应：第 1 罚命中使同一名球员第 2 罚的命中率提高 $(_hh_fmt_pp(ft["cmh_diff_pp"]))（标准误 $(_hh_fmt_pp(ft["cmh_se_pp"]))，",
             tex("z = $(_hh_fmt_num(ft["cmh_z"]))"),
             "，",
             tex("p $(_hh_fmt_pval_eq(ft["cmh_p_value"]))"),
@@ -253,7 +253,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("$(_hh_fmt_num(ft["glm_prev_make_logit"]; digits = 3, signed = true))"),
             "（平均边际效应 $(_hh_fmt_pp(ft["glm_marginal_pp"]))，",
             tex("p $(_hh_fmt_pval_eq(ft["glm_prev_make_p_value"]))"),
-            "）。这证明：在纯粹重复、无对抗的精细运动技能中，神经肌肉校准的短时延续确实存在——只不过幅度大约在 1.6 至 2.2 个百分点，远非人们口中“命中率暴涨 20%”的神话。",
+            "）。这一结果支持以下判断：在纯粹重复、无对抗的精细运动技能中，可能确实存在短时的动作或状态校准延续——只不过幅度大约在 1.6 至 2.2 个百分点，远小于日常印象中“命中率暴涨 20%”的夸张说法。",
         ),
         DOM.p(
             "有趣的是，当把检验从“同一回合两罚之间”拉长到“整场比赛跨越数十分钟的所有罚球序列”（$(_hh_fmt_int(ft_seq_k1["n_games"])) 场单场至少 4 罚的比赛）时，原始的 ",
@@ -272,7 +272,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             title = "NBA 罚球里的校准效应、球员混淆与真实组内手感",
             caption = "左图：两罚第一罚到第二罚存在 $(_hh_fmt_pp(ft["warmup_jump_pp"])) 的校准跃迁；未分层的第二罚条件命中率对比被球员实力差异放大。右图：消除球员差异后，同回合 CMH 配对检验仍呈显著正值（$(_hh_fmt_pp(ft["cmh_diff_pp"]))，" *
                 tex("p $(_hh_fmt_pval_eq(ft["cmh_p_value"]))") *
-                "），而跨回合的场内置换检验归零。",
+                "），而跨回合的场内置换检验未见显著效应（接近于零）。",
         ),
     )
 
@@ -289,7 +289,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec3 = DOM.section(
         DOM.h2("3. 运动战投篮：剥离“Heat Check 难度惩罚”与真实手感"),
         DOM.p(
-            "相比罚球，运动战投篮（$(_hh_fmt_int(ds["n_fg"])) 次非超远压哨出手）最大的障碍在于“出手难度内生变化”：球员连进两球后往往信心爆棚，开始在三分线外两步强投干拔（即篮球迷常说的 Heat Check）；同时对方防守也会迅速缩紧空间、甚至采取双人夹击。如果只统计原始命中率，这种“主动和被动增加的出手难度”会与可能存在的手感完全抵消。",
+            "相比罚球，运动战投篮（$(_hh_fmt_int(ds["n_fg"])) 次非超远压哨出手）最大的障碍在于“出手难度内生变化”：球员连进两球后往往信心大增，开始在三分线外两步强投干拔（即篮球迷常说的 Heat Check）；同时对方防守也会迅速缩紧空间、甚至采取双人夹击。如果只统计原始命中率，这种“主动和被动增加的出手难度”可能会掩盖甚至抵消原本潜在的手感效应。",
         ),
         DOM.p(
             "为了分离“投得更难”与“投得更准”，我们构建了一套严格的投篮前预期命中率（",
@@ -304,7 +304,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig3_xfg_calibration"]);
             number = "图 3",
             title = "出手前预期命中率模型（xFG）的校准曲线与区域表现",
-            caption = "左图：十分位预测难度 " * tex("\\widehat{\\text{xFG}}") * " 与实际观测命中率的校准曲线。右图：五大球场区域的实际命中率与平均预期命中率高度一致，确保后续残差检验不受空间难度混淆。",
+            caption = "左图：十分位预测难度 " * tex("\\widehat{\\text{xFG}}") * " 与实际观测命中率的校准曲线。右图：五大球场区域的实际命中率与平均预期命中率高度一致，有助于大幅削弱空间位置难度对后续残差检验的混淆。",
         ),
         DOM.p(
             "一旦把每次出手的“实际命中与否”拆解为“预期难度 ",
@@ -315,7 +315,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "第一，",
-            DOM.strong("Heat Check 行为效应是高度显著的客观事实"),
+            DOM.strong("命中后出手难度上升（与 Heat Check 相一致的行为模式）在数据中高度显著"),
             "。当一名球员命中上一球后（",
             tex("k=1"),
             "），他下一球的平均出手距离拉远 $(_hh_fmt_num(fg_k1["delta_dist_ft"]; signed = true)) 英尺，三分出手占比上升 $(_hh_fmt_pp(fg_k1["delta_3pr_pp"]))，直接导致预期命中率 ",
@@ -328,7 +328,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "第二，",
-            DOM.strong("在精确控制了每次出手的预期难度之后，全联盟平均的“逐球热手效应”几乎等于零"),
+            DOM.strong("在基于出手前可观测特征控制每次出手的预期难度之后，全联盟平均的“逐球热手效应”接近于零"),
             "。在保留真实每球 ",
             tex("\\widehat{\\text{xFG}}_{igt}"),
             " 序列的条件伯努利零假设（",
@@ -343,7 +343,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("p $(_hh_fmt_pval_eq(fg_k3["resid_p_value"]))"),
             "）。以 ",
             tex("\\text{logit}(\\widehat{\\text{xFG}}_{igt})"),
-            " 为精确偏置项、按球员聚类的 Logistic 回归也给出完全一致的零结果：上一球命中系数为 ",
+            " 为固定偏置项（offset）、按球员聚类的 Logistic 回归也给出了高度一致的无显著效应结果：上一球命中系数为 ",
             tex("$(_hh_fmt_num(fg["prev_make_logit"]; digits = 4, signed = true))"),
             "（边际效应 $(_hh_fmt_pp(fg["prev_make_pp"]))，",
             tex("p $(_hh_fmt_pval_eq(fg["prev_make_p_value"]))"),
@@ -353,7 +353,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig4_heat_check_vs_hothand"]);
             number = "图 4",
             title = "连续命中/打铁后的出手难度变化（Heat Check）与控难度净残差",
-            caption = "左图：原始命中率（蓝线）与投篮前预期命中率 " * tex("\\widehat{\\text{xFG}}") * "（橙虚线）几乎贴合，并在 +1/+2 位置同步下探，印证投进后出手变难。右图：扣除预期命中率后的净残差在全部区间均围绕零轴微小波动，未出现随连中递增的阶梯式飙升。",
+            caption = "左图：原始命中率（蓝线）与投篮前预期命中率 " * tex("\\widehat{\\text{xFG}}") * "（橙虚线）几乎贴合，并在 +1/+2 位置同步下探，印证投进后出手变难。右图：扣除预期命中率后的净残差在全部区间均围绕零轴微小波动，未出现随连中递增的阶梯式上升。",
         ),
         callout_box(
             "读图提示：为什么图 4A 中 ≥+3 处的原始命中率与预期命中率双双回升？",
@@ -391,7 +391,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
     )
 
     sec4 = DOM.section(
-        DOM.h2("4. 细分投篮类型与时间衰减：三分被防死，篮下有惯性"),
+        DOM.h2("4. 细分投篮类型与时间衰减：三分呈微负残差，篮下呈小幅动量"),
         DOM.p(
             "全联盟平均值为零，是否掩盖了不同投篮类型的结构性差异？把 $(_hh_fmt_int(ds["n_fg"])) 次运动战出手拆成四大类后，一个极有篮球战术含金量的分化出现了：",
         ),
@@ -431,13 +431,13 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             tex("p $(_hh_fmt_pval_eq(tg_60["prev_make_p"]))"),
             "），但并未达到 5% 显著性水平；在 60–180 秒区间回落至 $(_hh_fmt_pp(tg_180["prev_make_pp"]))（",
             tex("p $(_hh_fmt_pval_eq(tg_180["prev_make_p"]))"),
-            "），超过 3 分钟后彻底归零。",
+            "），超过 3 分钟后则基本接近于零（统计上不显著）。",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig5_shot_type_decay"]);
             number = "图 5",
             title = "按投篮类型拆分的净手感效应与出手时间间隔衰减",
-            caption = "左图：在控制静态距离与动作后，三分球因防守加压呈轻微负残差（$(_hh_fmt_pp(sub_3p["prev_make_pp"]))），篮下终结呈小幅正动量（$(_hh_fmt_pp(sub_rim["prev_make_pp"]))），中投与急停跳投接近零。右图：60 秒内极短间隔略偏正但不显著，3 分钟以上完全收敛至零。",
+            caption = "左图：在控制静态距离与动作后，三分球呈轻微负残差（$(_hh_fmt_pp(sub_3p["prev_make_pp"]))，可能源于未观测到的外线防守加压），篮下终结呈小幅正动量（$(_hh_fmt_pp(sub_rim["prev_make_pp"]))），中投与急停跳投接近零。右图：60 秒内极短间隔略偏正但不显著，3 分钟以上基本接近于零。",
         ),
     )
 
@@ -460,13 +460,13 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "• 在全部 $(_hh_fmt_int(od_all["n_games"])) 场至少 6 次出手的运动战比赛样本中，单场标准化残差 ",
             tex("Z_{ig}"),
-            " 的分布几乎完美贴合纯独立二项分布的 ",
+            " 的分布非常贴合纯独立二项分布的 ",
             tex("\\mathcal{N}(0, 1)"),
             " 理论曲线：离散比率仅 ",
             tex("\\hat{\\phi} = $(_hh_fmt_num(od_all["dispersion_ratio"]; digits = 3))"),
             "（纯随机理论值为 1.000），极端场次（",
             tex("|Z| \\ge 1.96"),
-            "）占比 $(_hh_fmt_pct(od_all["frac_gt_2sd"]; digits = 2))，几乎等同于理论值 $(_hh_fmt_pct(od_all["expected_frac_gt_2sd"]; digits = 2))。精确估计的单场状态标准差 ",
+            "）占比 $(_hh_fmt_pct(od_all["frac_gt_2sd"]; digits = 2))，几乎等同于理论值 $(_hh_fmt_pct(od_all["expected_frac_gt_2sd"]; digits = 2))。模型估计的单场状态标准差 ",
             tex("\\hat{\\sigma}_{\\text{game}} = $(_hh_fmt_num(od_all["sigma_game"]; digits = 3))"),
             "（95% 剖面置信区间 [$(_hh_fmt_num(od_all["sigma_ci_low"]; digits = 3)), $(_hh_fmt_num(od_all["sigma_ci_high"]; digits = 3))]），",
             tex("\\text{LRT} = $(_hh_fmt_num(od_all["lrt_stat"]))"),
@@ -591,9 +591,9 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.p(
             "• ",
             DOM.strong("罚球线上的反差"),
-            "：在 $(giannis["ft_pair_n"]) 次同回合两罚中，字母哥呈现出惊人的 ",
+            "：在 $(giannis["ft_pair_n"]) 次同回合两罚中，字母哥呈现出颇为明显的 ",
             DOM.strong(_hh_fmt_pp(giannis["ft_pair_diff_pp"])),
-            " 第一罚对第二罚的顺延差（库里因整体 $(_hh_fmt_pct(curry["ft_pct"])) 命中率极高且投丢样本稀少，配对差值为 $(_hh_fmt_pp(curry["ft_pair_diff_pp"]))）。这恰恰呼应了全联盟发现：没有防守人干扰时，机械重复度越不稳定、动作越依赖临场节奏的罚球，越容易出现短程手感的正相关。",
+            " 第一罚对第二罚顺延差（不过单球员单赛季样本仍存在一定抽样波动；库里因整体 $(_hh_fmt_pct(curry["ft_pct"])) 命中率极高且投丢样本稀少，配对差值为 $(_hh_fmt_pp(curry["ft_pair_diff_pp"]))）。这恰恰呼应了全联盟发现：没有防守人干扰时，机械重复度越不稳定、动作越依赖临场节奏的罚球，越容易出现短程手感的正相关。",
         ),
         DOM.p(
             "• ",
@@ -602,7 +602,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             DOM.strong("没有任何 Zone 状态"),
             "、每球严格独立服从 ",
             tex("\\text{Bernoulli}(\\widehat{\\text{xFG}}_{t})"),
-            " 的零假设下，库里打出这种级别爆发夜的概率为 $(_hh_fmt_pct(c_hot["prob_ge_obs"]; digits = 2))，字母哥为 $(_hh_fmt_pct(g_hot["prob_ge_obs"]; digits = 2))——也就是说，在一个大约 70 场的常规赛里，仅靠独立随机涨落就几乎注定会诞生 1 个这样的“封神夜”与 1 个对应的低谷夜（库里 $(c_cold["game_date"]) 对 $(c_cold["opp_team_abbrev"]) $(c_cold["fgm"])/$(c_cold["fga"])，纯随机概率 $(_hh_fmt_pct(c_cold["prob_le_obs"]; digits = 1))；字母哥 $(g_cold["game_date"]) 对 $(g_cold["opp_team_abbrev"]) $(g_cold["fgm"])/$(g_cold["fga"])，纯随机概率 $(_hh_fmt_pct(g_cold["prob_le_obs"]; digits = 1))）。",
+            " 的零假设下，库里打出这种级别爆发夜的概率为 $(_hh_fmt_pct(c_hot["prob_ge_obs"]; digits = 2))，字母哥为 $(_hh_fmt_pct(g_hot["prob_ge_obs"]; digits = 2))——也就是说，在一个大约 70 场的常规赛里，仅靠独立随机涨落，平均也大致预期会出现约 1 场这类高光爆发夜与 1 场对应的低谷夜（库里 $(c_cold["game_date"]) 对 $(c_cold["opp_team_abbrev"]) $(c_cold["fgm"])/$(c_cold["fga"])，纯随机概率 $(_hh_fmt_pct(c_cold["prob_le_obs"]; digits = 1))；字母哥 $(g_cold["game_date"]) 对 $(g_cold["opp_team_abbrev"]) $(g_cold["fgm"])/$(g_cold["fga"])，纯随机概率 $(_hh_fmt_pct(g_cold["prob_le_obs"]; digits = 1))，在整季尺度上并不罕见）。",
         ),
         figure_block(
             joinpath(fig_dir, figs["fig7_curry_vs_giannis"]);
@@ -618,7 +618,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 tex("\\sum (y_t - \\widehat{\\text{xFG}}_t)") *
                 "；橙虚线（右轴）：两状态 HMM 后验状态概率 " *
                 tex("P(\\text{Zone})") *
-                "。两场神迹般的比赛在纯独立投篮下均有约 1% 出现概率，且 HMM 始终未检测到稳态锁定式的 Zone 切换。",
+                "。两场代表性爆发比赛在纯独立投篮下均有约 1% 出现概率，且 HMM 始终未检测到稳态锁定式的 Zone 切换。",
         ),
     )
 
@@ -648,7 +648,7 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.h2("7. 结论与方法论边界：为何业余球友仍会强烈感到“Zone”？"),
         DOM.p(
             "综合 $(ds["season_label"]) 赛季全联盟 $(_hh_fmt_int(ds["n_total_shots"])) 次逐球数据，我们可以给开头的问题一个明确而严谨的答案：",
-            DOM.strong("极致的、动辄提升十几二十个百分点的“运动战超自然 Zone 状态”在 NBA 数据中并不存在"),
+            DOM.strong("极致的、动辄提升十几二十个百分点的“运动战超自然 Zone 状态”在本赛季 NBA 常规赛数据中并未得到统计支持"),
             "；一旦用仅基于出手前信息的 ",
             tex("\\widehat{\\text{xFG}}"),
             " 扣除出手难度并消除 Miller–Sanjurjo 选择偏差，联盟整体的运动战逐球序列几乎与条件独立伯努利过程不可区分，场间潜在方差也不显著。",
@@ -659,15 +659,15 @@ function hothand_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "（",
             tex("\\hat{\\sigma}_{\\text{FT}} = $(_hh_fmt_num(od_ft["sigma_game"]; digits = 3)),\\; p $(_hh_fmt_pval_eq(od_ft["p_value"]))"),
             "）。第二，在运动战中，",
-            DOM.strong("三分球命中后因防守立刻贴身而显现负残差（$(_hh_fmt_pp(sub_3p["prev_make_pp"]))），而篮下进攻呈现 $(_hh_fmt_pp(sub_rim["prev_make_pp"])) 的小幅正动量"),
+            DOM.strong("三分球命中后呈现出微弱的负残差（$(_hh_fmt_pp(sub_3p["prev_make_pp"]))，很可能与外线防守强度随射手起势而迅速收紧有关），而篮下进攻呈现 $(_hh_fmt_pp(sub_rim["prev_make_pp"])) 的小幅正动量"),
             "。第三，为什么我们平时在野球场或半职业比赛中会比 NBA 球员更强烈地感受到“进入 Zone”？主要有两个原因：其一，NBA 顶级防守者会用换防与夹击",
             DOM.strong("主动抹平"),
-            "进攻手的真实手感红利（Heat Check 与防守加压抵消效应），而在防守松散的业余球场，没有高强度扑防去惩罚连进者的信心膨胀，心理自信、动作微调与空位红利更容易同向叠加；其二，即便没有任何状态起伏，纯随机过程本身就会频繁制造 4–5 连中与“70 场里必现 1 场超级爆发”的戏剧性场次，而人类大脑天生擅长记住高光连击、忘却平庸序列。",
+            "进攻手的真实手感红利（Heat Check 与防守加压抵消效应），而在防守松散的业余球场，没有高强度扑防去惩罚连进者的信心膨胀，心理自信、动作微调与空位红利更容易同向叠加；其二，即便没有任何状态起伏，纯随机过程本身就会频繁制造 4–5 连中，并在约 70 场的赛季中预期产生约 1 场级别的戏剧性爆发场次，而人类大脑天生擅长记住高光连击、忘却平庸序列。",
         ),
         callout_box(
             "方法论局限与后续扩展方向",
             [
-                "1. 公开 ESPN Play-by-Play 数据包含精确坐标、时间、分差与投篮动作，但不包含光流追踪级的“最近防守人距离”与“剩余进攻时间”，因此外线连中后防守人贴防加紧造成的难度上升，会被部分吸收进负的残差项中。",
+                "1. 公开 ESPN Play-by-Play 数据包含投篮坐标、时间、分差与投篮动作，但不包含光流追踪级的“最近防守人距离”与“剩余进攻时间”，因此外线连中后防守人贴防加紧造成的难度上升，会被部分吸收进负的残差项中。",
                 "2. 本研究聚焦 $(ds["season_label"]) 单个完整常规赛（$(_hh_fmt_int(ds["n_games"])) 场、$(_hh_fmt_int(ds["n_total_shots"])) 次出手）以保证时间一致与可复现速度；若未来接入光学追踪防守人距离数据或扩展至多个赛季，有望进一步把“防守人反应惩罚”与“纯神经肌肉热手”拆开。",
             ];
             kind = :caution,

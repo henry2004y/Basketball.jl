@@ -7,6 +7,7 @@ using Basketball.HotHand
 using Basketball.Accuracy
 using Basketball.NationalTeam
 using Basketball.Gravity
+using Basketball.Kuminga
 using DataFrames
 using LogExpFunctions
 using Makie
@@ -71,5 +72,6 @@ include("hothand_plots.jl")
 include("accuracy_plots.jl")
 include("nationalteam_plots.jl")
 include("gravity_plots.jl")
+include("kuminga_plots.jl")
 
 end # module BasketballMakieExt

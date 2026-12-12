@@ -147,7 +147,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.span("专题研究 05 · 国家队选材审计与跨联赛迁移"; class = "topic-badge"),
         DOM.h1("中国男篮选出了 CBA 最出色的国内球员吗？"; class = "article-title"),
         DOM.p(
-            "基于 2018–19 至 2025–26 赛季 CBA 国内球员全景数据与 2019–2026 年全部 9 项国际篮联（FIBA）正式赛事单场技术统计，对分位置选材偏误、强队/资历惯性以及 CBA 到世界赛场的表现断崖进行因果与可迁移性实证检验。";
+            "基于 2018–19 至 2025–26 赛季 CBA 国内球员全景数据与 2019–2026 年全部 9 项国际篮联（FIBA）正式赛事单场技术统计，对分位置选材偏离、强队/资历惯性以及 CBA 到世界赛场的表现衰减进行统计建模与可迁移性实证检验。";
             class = "article-subtitle",
         ),
         DOM.div(
@@ -202,7 +202,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 ),
             ),
             (
-                label = "世界强队效率“断崖跌幅”",
+                label = "面对世界强队效率落差",
                 value = string(
                     _nt_fmt_num(
                         Float64(t1_row["fiba_eff_per40"]) - Float64(t1_row["cba_eff_per40"]);
@@ -214,7 +214,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 note = string(
                     "面对一档强队每40分钟效率从 CBA 的 ",
                     _nt_fmt_num(t1_row["cba_eff_per40"]; digits = 2),
-                    " 骤降至 ",
+                    " 回落至 ",
                     _nt_fmt_num(t1_row["fiba_eff_per40"]; digits = 2),
                     "（胜率 ",
                     _nt_fmt_pct(t1_row["win_pct"]),
@@ -236,7 +236,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
     )
 
     verdict = callout_box(
-        "核心结论：球迷说对了一半，但现实比“换人”更残酷",
+        "核心结论：球迷关于选材偏离的观感确有数据支撑，但高对抗赛场的制约不止于“换人”",
         [
             string(
                 "1. 选材确实明显偏离了纯 CBA 战力榜——但偏误高度集中于外线且主要受“资历惯性”与“强队胜率”驱动：",
@@ -277,10 +277,10 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 "）。",
             ),
             string(
-                "3. 然而，阵容替换模拟证明：单靠在 CBA 内部“选最对的 12 个人”，并不足以赢下世界级强队：",
+                "3. 然而，阵容替换模拟估算显示：单靠在 CBA 内部“选出数据最优的 12 人”，恐不足以弥补与世界级强队的差距：",
                 " 混合效应迁移模型显示，当中国男篮遭遇世界/大洋洲一档强队（平均世界排名第 ",
                 _nt_fmt_num(t1_row["avg_opp_rank"]; digits = 1),
-                "）时，球队每40分钟效率均值暴跌 ",
+                "）时，球队每40分钟效率均值大幅下滑 ",
                 _nt_fmt_num(Float64(t1_row["cba_eff_per40"]) - Float64(t1_row["fiba_eff_per40"]); digits = 2),
                 "（从 ",
                 _nt_fmt_num(t1_row["cba_eff_per40"]; digits = 2),
@@ -325,7 +325,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_int(ds["n_cba_raw_rows"]),
                 " 条球员赛季记录与 ",
                 _nt_fmt_int(ds["n_cba_teams_seasons"]),
-                " 条球队战绩，并通过解密 CBA 联赛官方球员数据库接口补全全部中文姓名、精准位置、出生年份与注册协会属性；第二套抓取了国际篮联（FIBA）官网 2019 至 2026 年间中国男篮全部 ",
+                " 条球队战绩，并通过解析 CBA 联赛官方球员数据库接口补全中文姓名、官方注册位置、出生年份与注册协会属性；第二套抓取了国际篮联（FIBA）官网 2019 至 2026 年间中国男篮全部 ",
                 ds["n_fiba_competitions"],
                 " 项官方成年组赛事的 ",
                 ds["n_fiba_games"],
@@ -336,7 +336,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "在构建样本池时，我们执行了四项严格的混淆因素剥离：（1）利用公式结合官方注册信息剔除全部外援以及来自中国台北、中国香港、中国澳门的港澳台球员，确保同位置排名严格限定于具备代表中国男篮出战资格的 ",
+                "在构建样本池时，我们执行了四项关键的样本筛选与混杂控制：（1）利用公式结合官方注册信息剔除全部外援以及来自中国台北、中国香港、中国澳门的港澳台球员，确保同位置排名严格限定于具备代表中国男篮出战资格的 ",
                 _nt_fmt_int(ds["n_cba_unique_domestic_players"]),
                 " 名中国内地本土球员（共 ",
                 _nt_fmt_int(ds["n_cba_domestic_rows"]),
@@ -346,7 +346,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 "李凯尔",
                 "以及 2025 年亚洲杯与 2027 年世预赛期间效力美国 NCAA 的",
                 "王俊杰",
-                "单独分层分析，严防海外与归化样本污染纯 CBA 内部选拔评估（并消除 NCAA 旅美前锋与宁波队同名 CBA 后卫的姓名碰撞）；（4）针对有明确公开记录的重大伤病、退役、NBA 试训或奥运三人篮球国家队征调（如 2021 年东京周期转战三人篮球的",
+                "单独分层分析，避免海外与归化样本影响纯 CBA 内部选拔评估（并消除 NCAA 旅美前锋与宁波队同名 CBA 后卫的姓名碰撞）；（4）针对有明确公开记录的重大伤病、退役、NBA 试训或奥运三人篮球国家队征调（如 2021 年东京周期转战三人篮球的",
                 "胡金秋",
                 "、2022 年脾脏破裂重伤以及 2025 年亚洲杯期间多位核心主力同时伤缺），建立可用性标注库以区分“被动缺阵”与“健康落选”。经过手工校验跨库映射后，全部 139 人次有 CBA 出场基础的 FIBA 有效出场记录实现 ",
                 _nt_fmt_pct(ds["crosswalk_match_rate"]; digits = 1),
@@ -437,7 +437,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
             string(
                 "将 ",
                 _nt_fmt_int(ds["n_selection_panel_rows"]),
-                " 条“合格国内球员 × 赛事”配对面板按赛事等级与位置展开后，出现了鲜明反差：中国男篮的选人并非在所有位置上同等失灵。在决定国家队成绩成败的正式大赛中，中锋位置的选拔基本遵循了国内战力序列：入选大国手在本位置 ",
+                " 条“合格国内球员 × 赛事”配对面板按赛事等级与位置展开后，出现了鲜明反差：中国男篮的选人偏离在各位置间并不均衡。在关键的正式大赛中，中锋位置的选拔基本贴合国内战力序列：入选大国手在本位置 ",
                 tex("\\mathrm{VORP}_{\\mathrm{dom}}"),
                 " 的中位排名高达第 ",
                 _nt_zh_rank(maj_c["median_rank_vorp"]),
@@ -445,18 +445,18 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_pct(maj_c["top5_vorp_avail_hit"]),
                 "（全赛事为 ",
                 _nt_fmt_pct(_nt_find_by2(pos_sum, "event_class", "All", "position_group", "Center")["top5_vorp_avail_hit"]),
-                "）。这与球迷日常观感一致：中锋位置人选长期争议不大，数据也证实该位置是中国男篮选拔最贴近联赛表现的一环。",
+                "）。这与球迷日常观感较为一致：中锋位置人选长期争议较少，数据也显示该位置是中国男篮选拔最贴近联赛表现的一环。",
             ),
         ),
         DOM.p(
             string(
-                "真正的选材断层集中爆发在后卫与锋线位置，尤其是大赛阶段。在正式大赛中，后卫线入选球员在 CBA 的同位置 ",
+                "主要的选材偏离集中在后卫与锋线位置，尤其是正式大赛阶段。在正式大赛中，后卫线入选球员在 CBA 的同位置 ",
                 tex("\\mathrm{VORP}_{\\mathrm{dom}}"),
                 " 中位排名滑落至第 ",
                 _nt_zh_rank(maj_g["median_rank_vorp"]),
                 " 位，前五健康后卫的入选率仅为 ",
                 _nt_fmt_pct(maj_g["top5_vorp_avail_hit"]),
-                "；锋线位置更为严峻，中位排名跌至第 ",
+                "；锋线位置的偏离幅度更大，中位排名降至第 ",
                 _nt_zh_rank(maj_f["median_rank_vorp"]),
                 " 位，前五可用锋线入选率仅剩 ",
                 _nt_fmt_pct(maj_f["top5_vorp_avail_hit"]),
@@ -480,7 +480,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig2"]);
             number = "图 2",
             title = "相同 CBA 产出下，往届国家队履历与俱乐部标签对入选概率的影响",
-            caption = "基于模型 M2（将年龄、母队胜率与外援占有率固定在样本均值），横轴为 CBA 标准化 VORP（z 分数），纵轴为模型预测入选概率。图中最显著的分化来自是否具备往届国家队经历（两条上方实线 vs. 两条下方虚线）；而在控制胜率后，“传统豪门”与“非豪门”曲线几乎重合，说明决定入选概率的关键门槛是过往国手资历与球队胜率，而非俱乐部招牌本身。",
+            caption = "基于模型 M2（将年龄、母队胜率与外援占有率固定在样本均值），横轴为 CBA 标准化 VORP（z 分数），纵轴为模型预测入选概率。图中最显著的分化来自是否具备往届国家队经历（两条上方实线 vs. 两条下方虚线）；而在控制胜率后，“传统豪门”与“非豪门”曲线几乎重合，说明在统计上与入选概率关联最紧密的是过往国手资历与球队胜率，而非俱乐部招牌本身。",
         ),
     ]
 
@@ -551,17 +551,17 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "第一，往届国家队资历是最强大的“门票放大器”。在控制相同的 CBA ",
+                "第一，往届国家队资历是模型中预测力最强的关联变量。在控制相同的 CBA ",
                 tex("z_{\\mathrm{VORP}}"),
                 "、效率、年龄与所在俱乐部战绩之后，曾进入过此前集训正赛名单的球员在全部赛事中入选优势比高达 ",
                 _nt_fmt_num(c_prior_all["odds_ratio"]; digits = 1),
                 " 倍（p ",
                 _nt_zh_pval(c_prior_all["p_value"]),
-                "），而在正式大赛阶段更进一步飙升至 ",
+                "），而在正式大赛阶段进一步上升至 ",
                 _nt_fmt_num(c_prior_maj["odds_ratio"]; digits = 1),
                 " 倍（p ",
                 _nt_zh_pval(c_prior_maj["p_value"]),
-                "）。换言之，国家队在重大赛事中呈现极强的存量阵容锁定效应。",
+                "）。换言之，国家队在重大赛事中呈现出明显的存量阵容延续特征。",
             ),
         ),
         DOM.p(
@@ -607,7 +607,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig3"]);
             number = "图 3",
             title = "国家队选材机制森林图：资历惯性、母队胜率与联赛产出的对决",
-            caption = "横轴为对数几率系数（0 为无影响，正值提高入选概率，置信区间跨越 0 则不显著）。正式大赛中，往届国手履历与母队胜率是跨过 0 线且远离 0 点的决定性因素，而 CBA 个人产出价值（z_VORP）在正式大赛中显著退化。",
+            caption = "横轴为对数几率系数（0 为无影响，正值提高入选概率，置信区间跨越 0 则不显著）。正式大赛中，往届国手履历与母队胜率是置信区间显著大于 0 的主要统计预测因子，而 CBA 个人产出价值（VORP）的统计显著性在正式大赛中明显减弱。",
         ),
     ]
 
@@ -679,7 +679,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 Int(round(Float64(rec_thl["n_snub_windows"]))),
                 " 次可用前五落选）与姜宇星（",
                 Int(round(Float64(rec_jyx["n_snub_windows"]))),
-                " 次落选）。与之形成镜像的是表 6 中的“低产入选（Reaches）”案例：多位入选者当季在 CBA 同位置排名远低于替补遗珠，但其共性十分鲜明——要么拥有高大的 3D 静态模型，要么早已沉淀为教练体系中熟悉的轮换熟面孔。",
+                " 次落选）。与之形成镜像的是表 6 中的“低产入选（Reaches）”案例：多位入选者当季在 CBA 同位置排名远低于替补遗珠，其常见特征多体现为具备一定静态身材与防守定位，或此前已融入教练组熟悉的轮换体系。",
             ),
         ),
         figure_block(
@@ -728,7 +728,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
     ]
 
     sec5 = [
-        DOM.h2("五、CBA 到 FIBA 的强度断崖与分技能可迁移性"),
+        DOM.h2("五、CBA 到 FIBA 的对手强度落差与分技能可迁移性"),
         DOM.p(
             string(
                 "解释为什么“CBA 表现好”并不自动等于“能打国际硬仗”，必须跨越单一联赛维度，将球员的 CBA 赛季基线与他在 FIBA 单场面对不同强度对手的表现直接配对。排除 8 分钟以下的垃圾时间或极短轮换片段后，我们拟合了控制球员个人随机效应、赛事随机效应、对手档位及持续世界排名差距的线性混合效应迁移模型：",
@@ -774,7 +774,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "数据以近乎残酷的梯度呈现了所谓的“硬仗断崖”：当对手属于三档预选赛下游球队（平均世界排名第 ",
+                "数据按对手强度呈现出明显的效率落差：当对手属于三档预选赛下游球队（平均世界排名第 ",
                 _nt_fmt_num(t3_row["avg_opp_rank"]; digits = 1),
                 "）时，中国男篮赢下了 ",
                 _nt_fmt_pct(t3_row["win_pct"]),
@@ -788,19 +788,19 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_num(t3_row["fiba_eff_per40"]; digits = 2),
                 "；然而一旦面对世界/大洋洲一档强队（平均排名第 ",
                 _nt_fmt_num(t1_row["avg_opp_rank"]; digits = 1),
-                "），中国队胜率断崖跌至 ",
+                "），中国队胜率降至 ",
                 _nt_fmt_pct(t1_row["win_pct"]),
                 "，场均净负 ",
                 _nt_fmt_num(abs(Float64(t1_row["avg_margin"])); digits = 1),
-                " 分，场上平均每 40 分钟效率在混合模型中主效应骤降 ",
+                " 分，场上平均每 40 分钟效率在混合模型中的主效应下降 ",
                 _nt_fmt_num(t_tier1_main["estimate"]; digits = 2),
                 " 分（p ",
                 _nt_zh_pval(t_tier1_main["p_value"]),
-                "）。更为致命的是效率斜率本身的压平：一档赛事交互项 ",
+                "）。更值得注意的是效率斜率本身的趋平：一档赛事交互项 ",
                 tex("\\lambda_{\\mathrm{T1}} = " * _nt_fmt_num(t_tier1_inter["estimate"]; digits = 2)),
                 "（p = ",
                 _nt_zh_pval(t_tier1_inter["p_value"]),
-                "）显著为负。这意味着球员在 CBA 打得再爆表，进入世界级身体对抗与防线轮转面前后，其领先国内二流球员的边际效率溢价也会遭到剧烈挤压。",
+                "）显著为负。这意味着即便球员在 CBA 拥有很高的效率产出，面对世界级身体对抗与防线轮转时，其相对国内其他轮换球员的边际效率优势也会明显收窄。",
             ),
         ),
         DOM.p(
@@ -831,11 +831,11 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 tex(string("r = ", _nt_fmt_num(s_fg3["pearson_r"]; digits = 3), ",\\ p = ", _nt_zh_pval(s_fg3["p_value"]))),
                 "），均值从 CBA 的 ",
                 _nt_fmt_pct(s_fg3["cba_mean"]),
-                " 塌陷至 ",
+                " 回落至 ",
                 _nt_fmt_pct(s_fg3["fiba_mean"]),
                 "（相对变动 ",
                 _nt_fmt_num(s_fg3["delta_pct"]; digits = 1, signed = true),
-                "%）。这解释了为什么纯空间投射型后卫/锋线在世界大赛中的正收益极易失效。",
+                "%）。这一现象在一定程度上解释了为何依赖外线投射的后卫与锋线在世界大赛中的效率波动较大、较难稳定兑现联赛数据。",
             ),
         ),
         data_table(
@@ -846,7 +846,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         figure_block(
             joinpath(fig_dir, figs["fig5"]);
             number = "图 5",
-            title = "CBA-to-FIBA 跨联赛表现回归斜率（分对手档位）与硬仗悬崖",
+            title = "CBA-to-FIBA 跨联赛表现回归斜率（分对手档位）与效率落差",
             caption = "左图展示每位入选球员-赛季在各对手档位下的散点拟合线，一档强队下回归线显著压平且远低于 1:1 等效虚线；右图直观量化三档赛事的效率衰减落差。",
         ),
         data_table(
@@ -870,7 +870,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         figure_block(
             joinpath(fig_dir, figs["fig6"]);
             number = "图 6",
-            title = "技术指标跨联赛可迁移性对比：篮板与罚球最稳，三分准星严重坍塌",
+            title = "技术指标跨联赛可迁移性对比：篮板与罚球更稳健，三分命中率衰减显著",
             caption = "左图对比“高强度（一、二档）”与“低强度（三档）”两类对抗环境下，各单项指标在 CBA 与 FIBA 之间的相关系数 r（正值越大越稳定，0 附近代表无预测力）；右图展示面对一档世界强队时的平均产率相对涨跌幅。",
         ),
     ]
@@ -935,7 +935,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_num(cf["mean_selection_gap_eff40"]; digits = 2, signed = true),
                 " 每 40 分钟上下徘徊（大赛均值 ",
                 _nt_fmt_num(cf["major_mean_selection_gap_eff40"]; digits = 2, signed = true),
-                "）。为什么差距如此克制？核心原因有二：第一，中锋位置在绝大多数赛事中已囊括最佳可用人选；第二，在世界强队面前被显著压平的斜率决定了，替补轮换上的 CBA 锋线与后卫即便换成本土排名第一的遗珠，转化为高强度国际化赛场的效率提升也远小于一档强队下的整体结构性鸿沟。",
+                "）。为什么差距如此克制？核心原因有二：第一，中锋位置在绝大多数赛事中已囊括最佳可用人选；第二，在模型估计中，面对世界强队时趋平的迁移斜率意味着：若假设落选球员遵循相近的跨联赛迁移规律，即便将轮换中的 CBA 锋线与后卫替换为本土数据排名靠前的遗珠，预期带来的高强度赛场效率增益仍远小于面对一档强队时的整体效率落差。",
             ),
         ),
         data_table(
@@ -952,8 +952,8 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         figure_block(
             joinpath(fig_dir, figs["fig8"]);
             number = "图 8",
-            title = "四任主帅周期选材偏离趋势与对手世界排名对胜率的决定性影响",
-            caption = "左图呈现从李楠（2019）经杜锋、乔尔杰维奇到郭士强时代入选国手 CBA 排名中位线的演进；右图表明中国男篮单届胜率几乎完全由对手平均世界排名决定，在世界第 29 虚线左侧（世界强队区间）胜率明显偏低。",
+            title = "四任主帅周期选材偏离趋势与对手世界排名对胜率的相关性",
+            caption = "左图呈现从李楠（2019）经杜锋、乔尔杰维奇到郭士强时代入选国手 CBA 排名中位线的演进；右图显示中国男篮单届赛事胜率与对手平均世界排名呈高度负相关，在世界第 29 虚线左侧（世界强队区间）胜率明显偏低。",
         ),
     ]
 
@@ -1019,7 +1019,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_num(hjq_prof["fiba_hi_eff40"]; digits = 1),
                 " EFF/40，真实命中率 ",
                 _nt_fmt_pct(hjq_prof["fiba_hi_ts"]),
-                "），杨瀚森与周琦同样维持了顶级篮下统治力；而在锋线与后卫线上，除了李弘权与赵嘉义凭借高效率无球吃饼保持正向盈余外，其余多数高产外线均有显著跌幅。",
+                "），杨瀚森与周琦同样在篮下保持了较高的效率输出；而在锋线与后卫线上，除了李弘权与赵嘉义凭借高效率无球吃饼保持正向盈余外，其余多数高产外线均有显著跌幅。",
             ),
         ),
         data_table(
@@ -1038,7 +1038,7 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_num(wjj_prof["eff_per40"]; digits = 1),
                 " 的每 40 分钟效率与 ",
                 _nt_fmt_pct(wjj_prof["ts_pct"]),
-                " 的真实命中率——直观证明了海外高对抗体系培养出的年轻侧翼在接轨 FIBA 身体强度方面的天然优势。",
+                " 的真实命中率——这一积极个案提示，经由海外高对抗体系历练的年轻侧翼在适应 FIBA 比赛强度方面可能具备更快的衔接潜力（当然，目前样本量仍非常有限，尚待更多球员与赛事检验）。",
             ),
         ),
         data_table(
@@ -1076,9 +1076,9 @@ function nationalteam_content_zh(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "方法学边界与未观测变量说明",
             [
-                "1. 体能、横移速度与无球防守未被完全编码：CBA 基础技术统计无法直接反映国际大赛最残酷的外线一对一防持球能力与防挡拆挤过能力，这也是部分身材单薄的纯得分后卫落选但蓝领 3D 侧翼入选的潜在战术理据。",
+                "1. 体能、横移速度与无球防守未被完全编码：CBA 基础技术统计无法直接反映国际大赛高强度下的外线一对一防持球能力与防挡拆挤过能力，这也是部分身材单薄的纯得分后卫落选但蓝领 3D 侧翼入选的潜在战术理据。",
                 "2. 集训内部评估与短窗口化学反应：本文检验的是各期 FIBA 官方终选 12 人大名单与出场记录，并未包括未进入最终正赛的初期 20 人集训队淘汰信息。",
-                "3. 联赛结构性改革方向：数据显示，真正压制中国男篮国际竞争力的，不只是“漏选了谁”，更是 CBA 常规赛高强度身体对抗频率与本土外线持球高压决策环境的整体不足。提高选材透明度与客观战力权重可以显著改善窗口期稳定性并杜绝结构性遗珠，但重返世界大赛赢球区间仍必须依赖更深层次的高水平留洋输出与本土联赛对抗升级。",
+                "3. 联赛结构性改革方向：数据显示，真正压制中国男篮国际竞争力的，不只是“漏选了谁”，更是 CBA 常规赛高强度身体对抗频率与本土外线持球高压决策环境的整体不足。提高选材透明度与客观表现权重有望改善窗口期稳定性并减少高产球员的长期遗漏，但要缩小与世界大赛强队的差距，恐怕还需依托更高水平海外历练与本土联赛对抗强度的长期提升。",
             ];
             kind = :caution,
         ),

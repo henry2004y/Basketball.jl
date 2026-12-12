@@ -7,6 +7,7 @@ using Basketball.HotHand
 using Basketball.Accuracy
 using Basketball.NationalTeam
 using Basketball.Gravity
+using Basketball.Kuminga
 using DataFrames
 using Random
 using Statistics
@@ -30,4 +31,6 @@ using Statistics
     include("test_nationalteam_plots.jl")
     include("test_gravity_models.jl")
     include("test_gravity_plots.jl")
+    include("test_kuminga_models.jl")
+    include("test_kuminga_plots.jl")
 end

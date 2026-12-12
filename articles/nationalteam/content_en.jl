@@ -141,7 +141,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
         DOM.span("Topic 05 · National Team Selection & League Translation"; class = "topic-badge"),
         DOM.h1("Did Team China Pick the Best Domestic CBA Players?"; class = "article-title"),
         DOM.p(
-            "An empirical audit of positional selection biases, incumbency inertia, and the CBA-to-FIBA performance cliff across eight CBA seasons (2018–19 to 2025–26) and all nine official FIBA senior men's competitions involving China (2019–2026).";
+            "An empirical audit of positional selection deviations, incumbency inertia, and the CBA-to-FIBA efficiency drop-off across eight CBA seasons (2018–19 to 2025–26) and all nine official FIBA senior men's competitions involving China (2019–2026).";
             class = "article-subtitle",
         ),
         DOM.div(
@@ -195,7 +195,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
             ),
         ),
         (
-            label = "Tier-1 World Efficiency Cliff",
+            label = "Tier-1 World Efficiency Gap",
             value = string(
                 _nt_fmt_num(
                     Float64(t1_row["fiba_eff_per40"]) - Float64(t1_row["cba_eff_per40"]);
@@ -228,7 +228,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
     ])
 
     verdict = callout_box(
-        "Executive Verdict: Supporters Are Half-Right — Yet Roster Swaps Alone Cannot Close the World Gap",
+        "Executive Verdict: Selection Data Matches Fan Skepticism — Yet Domestic Swaps Face Structural Limits",
         [
             string(
                 "1. Selection noticeably deviates from domestic CBA meritocracy — heavily concentrated on the perimeter:",
@@ -246,7 +246,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_pct(maj_f["top5_vorp_avail_hit"]),
                 ", median rank ",
                 _nt_en_rank(maj_f["median_rank_vorp"]),
-                "). Even after separating documented injuries and overseas assignments for Yi Jianlian, Guo Ailun, Hu Jinqiu, and Zhou Qi, numerous healthy domestic stars remained systematically overlooked.",
+                "). Even after separating documented injuries and overseas assignments for Yi Jianlian, Guo Ailun, Hu Jinqiu, and Zhou Qi, numerous healthy domestic performers were omitted despite strong league production.",
             ),
             string(
                 "2. Perceived 'club favoritism' reflects incumbency inertia plus winning-team prestige rather than club nameplates:",
@@ -316,7 +316,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_int(ds["n_cba_raw_rows"]),
                 " player-season lines and ",
                 _nt_fmt_int(ds["n_cba_teams_seasons"]),
-                " team records—enriched by decrypting the official CBA league player registry for exact Chinese names, birth years, positions, and association status—and all ",
+                " team records—enriched by parsing the official CBA league player registry for Chinese names, birth years, registered positions, and association status—and all ",
                 ds["n_fiba_competitions"],
                 " official senior men's FIBA competitions involving China from 2019 to 2026 (",
                 ds["n_fiba_games"],
@@ -417,7 +417,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_pct(maj_c["top5_vorp_avail_hit"]),
                 " of available top-5 CBA centers (",
                 _nt_fmt_pct(_nt_find_by2(pos_sum, "event_class", "All", "position_group", "Center")["top5_vorp_avail_hit"]),
-                " across all events). Consistent with fans' everyday consensus—where Center spots rarely spark major controversy—the data confirms big-man selection aligns closely with domestic league output.",
+                " across all events). Consistent with fans' everyday consensus—where Center spots rarely spark major controversy—the data also show big-man selection aligns closely with domestic league output.",
             ),
         ),
         DOM.p(
@@ -450,7 +450,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig2"]);
             number = "Figure 2",
             title = "Predicted National Team Selection Probability by CBA Value and Prior NT Tenure",
-            caption = "Predictions from logistic model M2 holding age, club win%, and import usage share at sample means across standardized CBA within-season VORP. The dominant separation is prior national-team experience (solid curves vs. dashed curves), while powerhouse vs. non-powerhouse club curves nearly overlap once win% is controlled.",
+            caption = "Predictions from logistic model M2 holding age, club win%, and import usage share at sample means across standardized CBA within-season VORP. The strongest statistical association is prior national-team experience (solid curves vs. dashed curves), while powerhouse vs. non-powerhouse club curves nearly overlap once win% is controlled.",
         ),
     ]
 
@@ -521,11 +521,11 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "First, prior national-team tenure acts as an overwhelming incumbency multiplier: holding CBA output, efficiency, age, and club record fixed, previously capped players carry ",
+                "First, prior national-team tenure is the strongest statistical predictor in the model: holding CBA output, efficiency, age, and club record fixed, previously capped players carry ",
                 _nt_fmt_num(c_prior_all["odds_ratio"]; digits = 2),
                 "× higher selection odds overall (p ",
                 _nt_en_pval(c_prior_all["p_value"]),
-                "), surging to ",
+                "), rising to ",
                 _nt_fmt_num(c_prior_maj["odds_ratio"]; digits = 2),
                 "× in Major tournaments (p ",
                 _nt_en_pval(c_prior_maj["p_value"]),
@@ -568,7 +568,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig3"]);
             number = "Figure 3",
             title = "Selection Driver Forest Plot: Prior Tenure & Club Win Rate vs. CBA Production",
-            caption = "Log-odds coefficients (0 = no effect; 95% CI crossing 0 is insignificant). Prior NT tenure and club win % dominate Major selections while CBA VORP fades.",
+            caption = "Log-odds coefficients (0 = no effect; 95% CI crossing 0 is insignificant). Prior NT tenure and club win % show the clearest positive associations in Major selections, while CBA VORP loses statistical significance.",
         ),
     ]
 
@@ -685,7 +685,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
     ]
 
     sec5 = [
-        DOM.h2("5. CBA-to-FIBA Translation & The Hard-Game Cliff"),
+        DOM.h2("5. CBA-to-FIBA Translation & Tier-1 Efficiency Drop-Off"),
         DOM.p(
             "Whether selecting better CBA stars would transform international outcomes depends on how domestic production survives FIBA defensive pressure. Matching active player-games (excluding sub-8-minute stints) to each player's preceding CBA baseline, we fit linear mixed-effects translation models with player and competition random intercepts:",
         ),
@@ -727,7 +727,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "Table 7 and Figure 5 expose a sharp non-linear cliff. Against Tier-3 Qualifier lower-ranked teams (mean rank ",
+                "Table 7 and Figure 5 expose a sharp non-linear drop-off. Against Tier-3 Qualifier lower-ranked teams (mean rank ",
                 _nt_fmt_num(t3_row["avg_opp_rank"]; digits = 1),
                 "), China won ",
                 _nt_fmt_pct(t3_row["win_pct"]),
@@ -772,7 +772,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
                 tex(string("r = ", _nt_fmt_num(s_ast["pearson_r"]; digits = 2))),
                 ") despite ",
                 _nt_fmt_num(s_ast["delta_pct"]; digits = 1, signed = true),
-                "% volume compression, whereas CBA 3-point shooting collapses completely in Tier-1 games (",
+                "% volume compression, whereas CBA 3-point shooting retains essentially zero cross-league correlation in Tier-1 games (",
                 tex(string("r = ", _nt_fmt_num(s_fg3["pearson_r"]; digits = 3), ",\\ p = ", _nt_en_pval(s_fg3["p_value"]))),
                 "), falling from ",
                 _nt_fmt_pct(s_fg3["cba_mean"]),
@@ -791,7 +791,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
         figure_block(
             joinpath(fig_dir, figs["fig5"]);
             number = "Figure 5",
-            title = "CBA-to-FIBA Efficiency Regression Slopes and the Tier-1 Hard-Game Cliff",
+            title = "CBA-to-FIBA Efficiency Regression Slopes and Tier-1 Drop-Off",
             caption = "Left: regression lines flatten progressively below the 1:1 parity line as opponent tier escalates. Right: minutes-weighted CBA baseline vs. realized FIBA EFF/40 across tiers.",
         ),
         data_table(
@@ -815,7 +815,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
         figure_block(
             joinpath(fig_dir, figs["fig6"]);
             number = "Figure 6",
-            title = "Cross-League Skill Transferability: Rebounding & Free Throws Hold While 3P% Collapses",
+            title = "Cross-League Skill Transferability: Rebounding & Free Throws Hold While 3P% Drops Sharply",
             caption = "Panel A compares CBA-to-FIBA ranking correlation (r) across High Intensity (Tier 1–2) and Low Intensity (Tier 3) regimes; Panel B plots mean percentage shifts vs. CBA against Tier-1 contenders.",
         ),
     ]
@@ -871,7 +871,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _nt_fmt_num(cf["mean_selection_gap_eff40"]; digits = 2, signed = true),
                 " EFF/40 overall (",
                 _nt_fmt_num(cf["major_mean_selection_gap_eff40"]; digits = 2, signed = true),
-                " in Majors): because China already selects its top Centers and World defense compresses CBA perimeter differentials, fixing domestic selection alone raises regional consistency without overturning World-tier results (Figure 8).",
+                " in Majors): assuming omitted players follow a comparable translation slope, because China already selects its top Centers and World defense compresses CBA perimeter differentials, fixing domestic selection alone raises regional consistency without closing the Tier-1 gap (Figure 8).",
             ),
         ),
         data_table(
@@ -889,7 +889,7 @@ function nationalteam_content_en(res::AbstractDict, fig_dir::AbstractString)
             joinpath(fig_dir, figs["fig8"]);
             number = "Figure 8",
             title = "Coaching Eras, Median Selected CBA Rank, and Win Rate vs. Opponent Rank",
-            caption = "Left: chronological trajectory of selected median VORP rank across coaching tenures. Right: tournament win percentage is tightly governed by opponent world rank relative to China (~29).",
+            caption = "Left: chronological trajectory of selected median VORP rank across coaching tenures. Right: tournament win percentage correlates strongly with opponent world rank relative to China (~29).",
         ),
     ]
 

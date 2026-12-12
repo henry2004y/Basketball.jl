@@ -183,7 +183,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(mc_eq_d["sd_pts_allowed"]; digits = 1),
                 " pts via scramble rotations and corner-3 variance. Talented favorites therefore tolerate a ",
                 _grav_fmt_num(mc_eq_s["star_40plus_pct"]; digits = 1),
-                "% chance of a 40+ point star outburst under single coverage to lock down variance, while hard doubling dominates only when the supporting cast lacks shooting and 4-on-3 playmaking.",
+                "% chance of a 40+ point star outburst under single coverage to lock down variance, while under the model setup hard doubling typically gains an edge only when the supporting cast lacks adequate shooting and 4-on-3 playmaking (or single-coverage damage is very high).",
             ),
         ];
         kind = :verdict,
@@ -316,7 +316,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             "Figure 1 and Table 1 reveal a fundamental split inside negative-gravity territory: ",
-            DOM.strong("negative-gravity players divide into two completely different tactical archetypes."),
+            DOM.strong("negative-gravity players diverge substantially in their tactical function."),
             " Rim specialists like Gobert (total Gravity ",
             _grav_fmt_num(gobert26["gravity_score"]; digits = 2),
             ") generate just ",
@@ -351,7 +351,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(ant_po["grav_po"]; digits = 1),
                 " (",
                 _grav_fmt_num(ant_po["delta_total"]; digits = 1, signed = true),
-                "), and specialist shooter Luke Kennard surges from ",
+                "), and specialist shooter Luke Kennard rises sharply from ",
                 _grav_fmt_num(ken_po["grav_reg"]; digits = 1),
                 " to ",
                 _grav_fmt_num(ken_po["grav_po"]; digits = 1),
@@ -391,7 +391,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
             caption = "Panel A shows 3PA-weighted expected 3PT shot quality declining as defender pressure rises. Panel B plots FG% above expected against defender pressure colored by effective Gravity, highlighting Stephen Curry's observed 2025–26 resilience.",
         ),
         DOM.p(
-            "Yet Figure 3B exposes why single coverage alone feels agonizing against superstars: ",
+            "Yet Figure 3B highlights the second challenge defenses face against superstars: ",
             DOM.strong("high-gravity stars systematically outperform tight-pressure expectations."),
             " Controlling for pressure, every +10 points of Gravity adds ",
             _grav_fmt_num(abv_fg_grav["estimate"] * 1000.0; digits = 2, signed = true),
@@ -504,7 +504,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(duo_dm["net_rating"]; digits = 1, signed = true),
                 " net, ",
                 _grav_fmt_int(duo_dm["poss"]),
-                " poss) alongside Moody. Positive-gravity stars create the 4-on-3 fracture; a negative-gravity playmaker monetizes it.",
+                " poss) alongside Moody. Positive-gravity hubs create the 4-on-3 fracture, while negative-gravity playmakers help monetize it; without a high-level positive-gravity anchor, low-gravity players tend to act more as spacing drags.",
             ),
         ),
     )
@@ -578,7 +578,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "Both the raw splits and within-player mixed-effects regressions confirm the coaching intuition. Even after controlling for the star's own true shooting (",
+                "Both raw splits and within-player mixed-effects regressions show an empirical pattern consistent with coaching intuition: in 2025–27 single-game data, high-usage solo-scoring games generally show lower team offensive efficiency and win rates than high-assist pass-out games. Even after controlling for the star's own true shooting (",
                 tex("\\hat{\\beta}_{\\text{TS}} = " * _grav_fmt_num(lmm_ts["estimate"]; digits = 2, signed = true)),
                 " ORtg), a +1 SD increase in assist-to-FGA ratio raises team ORtg by ",
                 _grav_fmt_num(lmm_ast["estimate"]; digits = 2, signed = true),
@@ -606,7 +606,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(curry_pass["mean_pts"]; digits = 1),
                 " pts, ",
                 string(_grav_fmt_num(curry_pass["mean_teammate_efg_pct"]; digits = 1), "%"),
-                " teammate eFG%) surge to ",
+                " teammate eFG%) climb to ",
                 string(_grav_fmt_num(curry_pass["win_pct"]; digits = 1), "%"),
                 ".",
             ),
@@ -669,7 +669,7 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "Figure 6 and Table 4 pinpoint the break-even 4-on-3 threshold at ",
+                "Figure 6 and Table 4 illustrate within the model why there is no universal one-size-fits-all answer on doubling Curry, as the tradeoff depends jointly on single-coverage star efficiency and whether teammates clear the break-even 4-on-3 threshold of ",
                 _grav_fmt_num(base_sol["breakeven_4v3_ppp"]; digits = 3),
                 " PPP. When Curry is flanked by Draymond and shooters (",
                 _grav_fmt_num(arch_cds["teammate_4v3_ppp"]; digits = 2),
@@ -681,13 +681,13 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
                 _grav_fmt_num(arch_cns["teammate_4v3_ppp"]; digits = 2),
                 "–",
                 _grav_fmt_num(arch_edm["teammate_4v3_ppp"]; digits = 2),
-                " 4v3 PPP), hard doubling saves ",
+                " 4v3 PPP), model-implied hard doubling reduces expected scoring by ",
                 _grav_fmt_num(abs(arch_edm["ortg_diff_double_minus_single"]); digits = 1),
                 " to ",
                 _grav_fmt_num(abs(arch_cns["ortg_diff_double_minus_single"]); digits = 1),
                 " points per 100 possessions (",
                 _grav_fmt_num(abs(arch_kdh["ortg_diff_double_minus_single"]); digits = 1),
-                " for Durant + Houston). Figure 6B adds the 48-minute fatigue cap: even scaling solo attempts to ",
+                " for Durant + Houston). Figure 6B further illustrates within the theoretical model how a 48-minute fatigue and usage cap constrains solo production: even scaling solo attempts to ",
                 _grav_fmt_int(fat_curve[end]["star_scoring_poss"]),
                 " possessions (~",
                 _grav_fmt_int(fat_curve[end]["star_expected_pts"]),
@@ -750,11 +750,11 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
         ),
         DOM.p(
             string(
-                "Two strategic laws stand out: first, dynamic mixed coverage (",
+                "Two model insights stand out from the break-even simulations: first, dynamic mixed coverage (",
                 tex("c = 0.5"),
-                ") outperforms both rigid extremes across the entire talent spectrum (",
+                ") outperforms both rigid extremes across the simulated differential range (",
                 _grav_fmt_num(mc_eq_m["mean_pts_allowed"]; digits = 1),
-                " expected points allowed in even matchups). Second, comparing the two pure extremes explains why favored contenders routinely accept letting a superstar score 40 points (",
+                " expected points allowed in even matchups). Second, comparing the two pure extremes partially explains why favored contenders often accept letting a superstar score 40 points (",
                 string(_grav_fmt_num(mc_eq_s["star_40plus_pct"]; digits = 1), "%"),
                 " rate under single coverage vs ",
                 string(_grav_fmt_num(mc_eq_d["star_40plus_pct"]; digits = 1), "%"),
@@ -776,9 +776,9 @@ function gravity_content_en(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "Real-Time Defensive Playbook Against Elite Players",
             [
-                "Step 1 · Scout the Cosmic Voids First: If the supporting negative-gravity players possess elite 4-on-3 playmaking (like Draymond Green), automatic double-teaming feeds an elite 70%+ assisted offense.",
-                "Step 2 · Default to Mixed Dynamic Coverage: Use tight chase/top-lock/switch single coverage to compress catch-and-shoot windows, saving hard doubles (Box-and-1 or full weak-side help) for lineups anchored by non-playmaking non-shooters.",
-                "Step 3 · Manage Variance by Team Strength: Favorites maximize win probability by keeping 4v4 half-court structure intact even at the cost of 35–40 star points; underdogs need aggressive traps and rotation variance to create upset tails.",
+                "Step 1 · Scout the Cosmic Voids First: If the supporting negative-gravity players possess high-level 4-on-3 playmaking (like Draymond Green), rigid full-game doubling tends to yield a high-assist team offense (often near 70%+).",
+                "Step 2 · Default to Mixed Dynamic Coverage: Use tight chase/top-lock/switch single coverage to tighten catch-and-shoot windows, saving targeted hard doubles (Box-and-1 or weak-side help) for lineups anchored by non-playmaking non-shooters.",
+                "Step 3 · Manage Variance by Team Strength: When clearly favored, keeping 4v4 half-court structure intact and limiting teammate playmaking helps protect a talent edge even if the star scores 35–40 points; as an underdog, aggressive traps can create turnover and variance upside.",
             ];
             kind = :insight,
         ),

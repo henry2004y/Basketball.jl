@@ -52,7 +52,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             class = "article-title",
         ),
         DOM.p(
-            "十年前我在虎扑（HoopChina）写过一篇文章，试图通过职业生涯不同年份的罚球命中率变化，探讨投篮究竟是天赋还是可以靠训练提升的技术。十年后的今天，虎扑的老帖子随着数据库更迭早已不知在何处，但借助近 $(ds["n_seasons"]) 个赛季的 NBA 完整数据，我们可以用纵向二项广义线性混合效应模型（Binomial GLMM），彻底剥离幸存者偏差、小样本抽样噪声、时代漂移与生理年龄的影响，给出更严谨的科学答案。";
+            "十年前我在虎扑（HoopChina）写过一篇文章，试图通过职业生涯不同年份的罚球命中率变化，探讨投篮究竟是天赋还是可以靠训练提升的技术。十年后的今天，虎扑的老帖子随着数据库更迭早已不知在何处，但借助近 $(ds["n_seasons"]) 个赛季的 NBA 完整数据，我们可以借助纵向二项广义线性混合效应模型（Binomial GLMM），系统控制幸存者偏差、小样本抽样噪声、时代漂移与生理年龄等混杂因素，从而得出更严谨的实证估计。";
             class = "article-subtitle",
         ),
         DOM.div(
@@ -72,7 +72,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 note = "覆盖 $(ds["n_seasons"]) 个赛季、$(_fmt_int(ds["ft_panel_players"])) 名 NBA 球员",
             ),
             (
-                label = "真实罚球提升（第1→8年）",
+                label = "模型估计罚球提升（第1→8年）",
                 value = isnothing(ft_g8) ? "—" : _fmt_delta_pct(ft_g8["delta_pp"]; digits = 2),
                 note = isnothing(ft_g8) ? "" : "以新秀年 75% 基准（95% CI：$(_fmt_delta_pct(ft_g8["ci_lower_pp"]; digits = 2)) 至 $(_fmt_delta_pct(ft_g8["ci_upper_pp"]; digits = 2))）",
             ),
@@ -82,7 +82,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
                 note = "第 1→10 年汇总涨幅（混杂了进步、时代与筛选效应）",
             ),
             (
-                label = "真实三分提升（第1→8年）",
+                label = "模型估计三分提升（第1→8年）",
                 value = isnothing(tp_g8) ? "—" : _fmt_delta_pct(tp_g8["delta_pp"]; digits = 2),
                 note = "以新秀年 35% 基准（已控制赛季时代与出手量）",
             ),
@@ -93,7 +93,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
         "核心结论：投篮确实能练出来，但进步集中于生涯早期，且个体差异极大",
         [
             "在剔除幸存者偏差与联盟时代漂移后，NBA 球员的罚球命中率在职业生涯中呈现高度显著的个体内增长：随机斜率二项混合效应模型估计的对数球龄斜率为 $(tex("\\hat{\\beta}_1 = $(_fmt_num(ft_slope["estimate"]))"))（$(tex("\\mathrm{SE} = $(_fmt_num(ft_slope["se"])),\\; p $(_fmt_pval_eq(ft_slope["p_value"]))"))）。对于一名新秀年罚球 75% 的典型球员，这意味着第 5 年预期提升 $(_fmt_delta_pct(ft_g5["delta_pp"]))，第 8 年预期提升 $(_fmt_delta_pct(ft_g8["delta_pp"]))——进步真实存在，但幅度比截面汇总曲线更温和。",
-            "更关键的是，投篮进步呈典型的“边际收益递减”对数曲线，主要发生在进入联盟的前 3–5 年，同时存在显著的个体差异性（个体随机斜率标准差 $(tex("\\hat{\\sigma}_{\\text{slope}} = $(_fmt_num(ft_re["sigma_slope"]))"))）。新秀基线水平与生涯斜率之间的真实相关系数为 $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))"))，说明即便剥离了均值回归噪声，起点较低的球员依然拥有更大的技术改造空间。",
+            "更关键的是，投篮进步呈典型的“边际收益递减”对数曲线，主要发生在进入联盟的前 3–5 年，同时存在显著的个体差异性（个体随机斜率标准差 $(tex("\\hat{\\sigma}_{\\text{slope}} = $(_fmt_num(ft_re["sigma_slope"]))"))）。新秀基线水平与生涯斜率之间的潜变量相关系数为 $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))"))，说明即便在模型层面控制了二项抽样噪声带来的均值回归效应，起点较低的球员依然往往拥有更大的技术提升空间。",
         ];
         kind = :verdict,
     )
@@ -101,7 +101,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec1 = [
         DOM.h2("一、重访十年前的虎扑之问"),
         DOM.p(
-            "无论是球迷讨论还是球队管理层选秀评估，“投篮到底能不能练出来”都是篮球世界最经典的争议之一。一个没有投射的前锋新秀，进入联盟后真能开发出稳定三分吗？一名罚球糟糕的中锋，靠休赛期苦练究竟能改观多少？十年前，我在虎扑用了一个直观而经典的思路：以罚球命中率（FT%）作为“纯投篮技术”的代理指标，按职业生涯年份计算平均命中率。因为罚球是篮球场上最接近受控实验室的场景：永远是 15 英尺、永远无人防守、篮筐与用球完全一致。",
+            "无论是球迷讨论还是球队管理层选秀评估，“投篮到底能不能练出来”都是篮球世界最经典的争议之一。一个没有投射的前锋新秀，进入联盟后真能开发出稳定三分吗？一名罚球糟糕的中锋，靠休赛期苦练究竟能改观多少？十年前，我在虎扑用了一个直观而经典的思路：以罚球命中率（FT%）作为“纯投篮技术”的代理指标，按职业生涯年份计算平均命中率。因为罚球是篮球场上最接近受控实验的场景：投篮距离固定为 15 英尺、无防守干扰，且篮筐规格与基本条件高度一致。",
         ),
         DOM.p(
             "然而，直接按球龄画平均命中率曲线，会把五种截然不同的统计效应混为一谈：（1）幸存者偏差：留存更久的球员群体结构可能随球龄变化；（2）二项抽样噪声：单季 40 次罚球与 400 次罚球的信息量天差地别；（3）时代漂移：2025 年的联盟整体投篮环境与 1997 年并不相同；（4）职业训练经验与生理年龄老化的耦合；（5）三分球中的出手结构（产效权衡）变化。要给出科学答案，必须用现代纵向统计模型逐一拆解。",
@@ -111,7 +111,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
     sec2 = [
         DOM.h2("二、数据样本与纵向 Binomial GLMM 模型框架"),
         DOM.p(
-            "借助 Basketball Reference网站的数据，我们整理了 $(ds["season_min"] - 1)–$(ds["season_min"]) 至 $(ds["season_max"] - 1)–$(ds["season_max"]) 共 $(ds["n_seasons"]) 个 NBA 常规赛季的 $(_fmt_int(ds["n_rows"])) 条球员赛季记录，覆盖 $(_fmt_int(ds["n_players"])) 名球员、累计 $(_fmt_int(ds["total_fta"])) 次罚球出手与 $(_fmt_int(ds["total_fg3a"])) 次三分出手。我们不把单季命中率当作等权重高斯变量处理，而是直接对球员 $(tex("i")) 在赛季 $(tex("t")) 的精准命中数 $(tex("k_{it}")) 与出手数 $(tex("n_{it}")) 建立纵向二项广义线性混合效应模型：",
+            "借助 Basketball Reference网站的数据，我们整理了 $(ds["season_min"] - 1)–$(ds["season_min"]) 至 $(ds["season_max"] - 1)–$(ds["season_max"]) 共 $(ds["n_seasons"]) 个 NBA 常规赛季的 $(_fmt_int(ds["n_rows"])) 条球员赛季记录，覆盖 $(_fmt_int(ds["n_players"])) 名球员、累计 $(_fmt_int(ds["total_fta"])) 次罚球出手与 $(_fmt_int(ds["total_fg3a"])) 次三分出手。我们不把单季命中率当作等权重高斯变量处理，而是直接对球员 $(tex("i")) 在赛季 $(tex("t")) 的实际命中数 $(tex("k_{it}")) 与出手数 $(tex("n_{it}")) 建立纵向二项广义线性混合效应模型：",
         ),
         tex_block(
             "\\begin{aligned}\n" *
@@ -126,9 +126,9 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "方法简介：什么是二项广义线性混合效应模型（Binomial GLMM）？",
             [
                 "这个数学方法可以拆成三个非常直观的部分：",
-                "① 二项分布（Binomial）：为什么不直接用普通回归去拟合单季命中率？因为命中率不仅被锁在 0% 到 100% 之间，而且不同赛季的出手次数天差地别——10 中 7（70%）和 500 中 350（70%）的统计含金量完全不同。二项模型把每一次罚球都视为一次“进或不进”的独立试验，天然按照出手次数 $(tex("n_{it}")) 对每个赛季精准加权，出手越多、话语权越重，无需粗暴丢弃小样本赛季。",
+                "① 二项分布（Binomial）：为什么不直接用普通回归去拟合单季命中率？因为命中率不仅被锁在 0% 到 100% 之间，而且不同赛季的出手次数差异很大——10 中 7（70%）和 500 中 350（70%）的统计含金量完全不同。二项模型将每次罚球近似视为一次“进或不进”的独立试验，自然依据出手次数 $(tex("n_{it}")) 对各赛季赋予相应权重，出手越多、话语权越重，无需粗暴丢弃小样本赛季。",
                 "② 广义线性与对数几率（Generalized Linear / logit）：由于命中率 $(tex("p_{it}")) 不能超过 100%，模型先用对数几率变换 $(tex("\\operatorname{logit}(p) = \\ln\\!\\left(\\frac{p}{1-p}\\right)")) 把概率映射到实数轴，在该尺度上线性叠加球龄与时代效应，最后再转换回百分比。这天然刻画了现实中的“天花板效应”——从 65% 练到 70% 比从 85% 练到 90% 更容易。",
-                "③ 混合效应（Mixed Effects = 固定效应 + 随机效应）：固定效应刻画全联盟的共同规律，包括随球龄对数增长的平均进步趋势 $(tex("\\beta_1 \\ln(E_{it})")) 以及每个赛季的整体大环境 $(tex("\\gamma_t"))；随机效应则允许每位球员拥有自己的个体起点 $(tex("b_{0i}")) 和专属成长斜率 $(tex("b_{1i}"))。因为模型始终衡量的是每位球员相对于“他自己起点”的纵向变化，哪怕不同生涯长度的球员群体结构存在差异，也不会把群体筛选误当成个人投篮进步。",
+                "③ 混合效应（Mixed Effects = 固定效应 + 随机效应）：固定效应刻画全联盟的共同规律，包括随球龄对数增长的平均进步趋势 $(tex("\\beta_1 \\ln(E_{it})")) 以及每个赛季的整体大环境 $(tex("\\gamma_t"))；随机效应则允许每位球员拥有自己的个体起点 $(tex("b_{0i}")) 和专属成长斜率 $(tex("b_{1i}"))。因为模型始终衡量的是每位球员相对于“他自己起点”的纵向变化，能够在很大程度上避免将不同生涯长度群体间的结构差异误判为个人投篮进步。",
             ];
             kind = :insight,
         ),
@@ -158,7 +158,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             caption = "左图（Panel A）为按球龄汇总的截面罚球命中率曲线；右图（Panel B）按生涯长度分层，显示各组新秀第 1 年起点差距很小，但在每个留队分组内部，命中率都在进入联盟后持续攀升。",
         ),
         DOM.p(
-            "作为完全剔除跨球员筛选效应的直接验证，我们追踪在两个球龄节点均至少出手 $(tex("n \\ge 50")) 次的同一批球员，计算配对差值：",
+            "为消除跨球龄截面样本构成变化带来的混杂，我们进一步追踪在两个球龄节点均至少出手 $(tex("n \\ge 50")) 次的同一批球员，计算配对前后差值：",
         ),
         data_table(
             [
@@ -211,10 +211,10 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
         DOM.h2("四、检验干扰因素之二：近三十年联盟时代变化"),
         DOM.p(
             "观察图 2 可以发现一个极具启发性的历史事实：在 $(ds["season_min"] - 1)–$(ds["season_max"]) 这近三十年里，NBA 联盟整体的",
-            DOM.strong("三分命中率几乎纹丝不动"),
+            DOM.strong("三分命中率整体基本保持平稳"),
             "（从 $(_fmt_pct(diag["era_start_3p"])) 到 $(_fmt_pct(diag["era_end_3p"]))，长期稳定在 35%–36% 区间），联盟",
             DOM.strong("罚球命中率也仅呈温和缓升"),
-            "（从 $(_fmt_pct(diag["era_start_ft"])) 升至 $(_fmt_pct(diag["era_end_ft"]))）；真正发生翻天覆地剧变的，是",
+            "（从 $(_fmt_pct(diag["era_start_ft"])) 升至 $(_fmt_pct(diag["era_end_ft"]))）；真正发生显著结构变化的，是",
             DOM.strong("三分出手占比"),
             "（$(tex("\\mathrm{3PAr} = \\mathrm{3PA} / \\mathrm{FGA}"))）从 $(_fmt_pct(diag["era_start_3par"])) 直接翻倍至 $(_fmt_pct(diag["era_end_3par"]))。",
         ),
@@ -259,14 +259,14 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
         data_table(
             ["模型设定", "自由度 df", "对数似然 $(tex("\\ell"))", "AIC", "$(tex("\\Delta\\mathrm{AIC}"))", "过度离散 $(tex("\\phi"))", "似然比 $(tex("p"))（对比 M0）"],
             ft_cmp_rows;
-            caption = "表 2：NBA 罚球命中率（FT%）四个嵌套 Binomial GLMM 对比。M3（个体随机斜率模型）以压倒性优势胜出。",
+            caption = "表 2：NBA 罚球命中率（FT%）四个嵌套 Binomial GLMM 对比。M3（个体随机斜率模型）在拟合优度与信息准则上明显优于其余三个模型。",
         ),
         callout_box(
             "如何读懂表 2 中的统计指标？",
             [
                 "• 自由度（df）：模型使用的可调节参数个数，数值越大表示模型越复杂。",
                 "• 对数似然（$(tex("\\ell"))）：衡量模型预测与 164 万次真实罚球结果的吻合程度，数值越大越好（负数越接近 0 越佳）。",
-                "• AIC 与 $(tex("\\Delta\\mathrm{AIC}"))：综合“拟合好不好”与“参数是否太复杂”的平衡打分，AIC 越小越好；$(tex("\\Delta\\mathrm{AIC} = 0")) 代表胜出的最优模型（通常相差超过 10 就已是决定性优势，这里 M3 领先 M0 超过数千分）。",
+                "• AIC 与 $(tex("\\Delta\\mathrm{AIC}"))：综合“拟合好不好”与“参数是否太复杂”的平衡打分，AIC 越小越好；$(tex("\\Delta\\mathrm{AIC} = 0")) 代表表格中拟合最佳的模型（通常相差超过 10 即表明模型拟合存在明显差异，在本研究大样本下 M3 的 AIC 显著低于 M0）。",
                 "• 过度离散（$(tex("\\phi"))）：衡量单季真实波动是否超过纯“抛硬币”二项随机误差。理想值为 1.0；此处约 $(_fmt_num(ft["random_slope_dispersion"]; digits = 2))，说明伤病、手感起伏与角色变化带来了轻度额外波动。",
                 "• 似然比 $(tex("p")) 值（LRT $(tex("p"))）：把当前模型与“零增长基线 M0”直接做统计检验。$(tex("p < 0.0001")) 意味着：如果投篮真的练不出来，几乎不可能靠随机巧合观测到如此巨大的拟合提升。",
             ];
@@ -275,7 +275,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
         callout_box(
             "稳健性检验：剔除额外赛季波动后，结论依然成立吗？",
             [
-                "既然表 2 显示真实赛季存在轻度超二项波动（$(tex("\\hat{\\phi} = $(_fmt_num(ft["random_slope_dispersion"]; digits = 2))"))），统计上必须检查这是否会虚高显著性。我们在模型中额外加入赛季观测级随机效应 $(tex("\\varepsilon_{it} \\sim \\mathcal{N}(0, \\sigma_\\varepsilon^2)")) 后，离散度降至 $(tex("\\hat{\\phi} = $(_fmt_num(ft["olre_dispersion"]; digits = 2))"))，而对数球龄进步斜率依然高度显著且几乎不变：$(tex("\\hat{\\beta}_1 = $(_fmt_num(ft_olre_slope["estimate"]))"))（$(tex("\\mathrm{SE} = $(_fmt_num(ft_olre_slope["se"])),\\; p $(_fmt_pval_eq(ft_olre_slope["p_value"]))"))）。可见，罚球随球龄提升的结论极其稳健。",
+                "既然表 2 显示真实赛季存在轻度超二项波动（$(tex("\\hat{\\phi} = $(_fmt_num(ft["random_slope_dispersion"]; digits = 2))"))），统计上必须检查这是否会虚高显著性。我们在模型中额外加入赛季观测级随机效应 $(tex("\\varepsilon_{it} \\sim \\mathcal{N}(0, \\sigma_\\varepsilon^2)")) 后，离散度降至 $(tex("\\hat{\\phi} = $(_fmt_num(ft["olre_dispersion"]; digits = 2))"))，而对数球龄进步斜率依然高度显著且几乎不变：$(tex("\\hat{\\beta}_1 = $(_fmt_num(ft_olre_slope["estimate"]))"))（$(tex("\\mathrm{SE} = $(_fmt_num(ft_olre_slope["se"])),\\; p $(_fmt_pval_eq(ft_olre_slope["p_value"]))"))）。可见，在考虑赛季层面的过度离散后，罚球命中率随球龄上升的统计结论依然稳健。",
             ];
             kind = :caution,
         ),
@@ -296,7 +296,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "\\operatorname{logit}(p_{it}) = \\beta_0 + \\beta_{\\text{exp}} \\ln(E_{it}) + \\beta_{\\text{age}} (A_{it} - 25) + \\beta_{\\text{age}^2} (A_{it} - 25)^2 + \\beta_{\\text{entry}} (A_{i0} - 21) + \\gamma_t + b_{0i}",
         ),
         DOM.p(
-            "结果显示，在控制生理年龄后，职业球龄仍保持显著正向贡献（$(tex("\\hat{\\beta}_{\\text{exp}} = $(_fmt_num(age_logexp["estimate"])),\\; p $(_fmt_pval_eq(age_logexp["p_value"]))"))），而生理年龄呈平缓凹形（$(tex("\\hat{\\beta}_{\\text{age}} = $(_fmt_num(age_lin["estimate"])),\\; \\hat{\\beta}_{\\text{age}^2} = $(_fmt_num(age_sq["estimate"]; digits = 5))"))；入行年龄 $(tex("\\hat{\\beta}_{\\text{entry}} = $(_fmt_num(entry_age["estimate"])),\\; p $(_fmt_pval_eq(entry_age["p_value"]))"))）。换句话说，职业级投篮教练与高强度重复训练是早期跃升的主引擎，而且与爆发力不同，纯罚球手感在 30 岁后几乎不怎么衰退。",
+            "结果显示，在控制生理年龄后，职业球龄仍保持显著正向贡献（$(tex("\\hat{\\beta}_{\\text{exp}} = $(_fmt_num(age_logexp["estimate"])),\\; p $(_fmt_pval_eq(age_logexp["p_value"]))"))），而生理年龄呈平缓凹形（$(tex("\\hat{\\beta}_{\\text{age}} = $(_fmt_num(age_lin["estimate"])),\\; \\hat{\\beta}_{\\text{age}^2} = $(_fmt_num(age_sq["estimate"]; digits = 5))"))；入行年龄 $(tex("\\hat{\\beta}_{\\text{entry}} = $(_fmt_num(entry_age["estimate"])),\\; p $(_fmt_pval_eq(entry_age["p_value"]))"))）。换言之，与职业球龄同步积累的 NBA 赛场适应、系统化投篮训练与教练指导等因素，更可能是生涯早期命中率提升的主要驱动；同时与身体爆发力不同，纯罚球表现进入 30 岁后未呈现明显衰退。",
         ),
     ]
 
@@ -331,7 +331,7 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "更有意思的是“起点高低”与“进步快慢”之间的关系。在随机斜率模型中，我们直接估计了球员个体起点 $(tex("b_{0i}")) 与个体成长斜率 $(tex("b_{1i}")) 之间的相关系数：$(tex("\\hat{\\rho} = \\operatorname{Corr}(b_{0i},\\, b_{1i}) = $(_fmt_num(ft_re["rho_intercept_slope"]))"))。为什么这是一个负数？因为相关系数为负代表两个量呈反向变动关系——新秀起点 $(tex("b_{0i}")) 越低（数值越小甚至为负），对应的生涯成长斜率 $(tex("b_{1i}")) 往往越高（进步更快）；反之，一进联盟就已经具备 85% 以上水准的高起点射手，进一步拔高斜率的空间相对更小。在图 5 右栏（Panel B）中，这直观体现为整体散点云从左上向右下缓缓倾斜的分布形态。",
         ),
         DOM.p(
-            "需要强调的是，如果直接把原始新秀年命中率和原始“后期减前期差值”算相关性，也会因为新秀年偶然投铁、随后回归正常（均值回归）而出现虚假负相关；而 Binomial GLMM 在显式剥离二项抽样误差后仍得到 $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))"))，证明低起点球员确实在潜在技术层面拥有更大的改造空间。再叠加上 $(tex("\\operatorname{logit}")) 变换本身的非线性天花板效应，换算到命中率百分比尺度后，新秀年 65% 的球员到第 8 年平均可提升 $(_fmt_delta_pct(ft_g8_65["delta_pp"]))，而新秀年 85% 的精英射手平均涨幅为 $(_fmt_delta_pct(ft_g8_85["delta_pp"]))。",
+            "需要强调的是，如果直接把原始新秀年命中率和原始“后期减前期差值”算相关性，也会因为新秀年偶然投铁、随后回归正常（均值回归）而出现虚假负相关；而 Binomial GLMM 在显式建模二项抽样误差后仍得到 $(tex("\\hat{\\rho} = $(_fmt_num(ft_re["rho_intercept_slope"]))"))，这一结果支持“低起点球员在潜在技术层面往往具备更大提升空间”的判断。再叠加上 $(tex("\\operatorname{logit}")) 变换本身的非线性天花板效应，换算到命中率百分比尺度后，新秀年 65% 的球员到第 8 年平均可提升 $(_fmt_delta_pct(ft_g8_65["delta_pp"]))，而新秀年 85% 的精英射手平均涨幅为 $(_fmt_delta_pct(ft_g8_85["delta_pp"]))。",
         ),
         figure_block(
             joinpath(fig_dir, "fig5_heterogeneity_ft.svg");
@@ -350,8 +350,8 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
         figure_block(
             joinpath(fig_dir, "fig6_player_trajectories_ft.svg");
             number = "图 6",
-            title = "九位 NBA 传奇球星：原始单季罚球 vs. GLMM 真实技术曲线（1996–2025）",
-            caption = "散点为原始单季罚球命中率（气泡面积反映罚球出手数，误差棒为 $(tex("\\pm 1")) 二项标准误），红线为随机斜率 GLMM 拟合的个体真实技术曲线。",
+            title = "九位 NBA 传奇球星：原始单季罚球 vs. GLMM 拟合技术曲线（1996–2025）",
+            caption = "散点为原始单季罚球命中率（气泡面积反映罚球出手数，误差棒为 $(tex("\\pm 1")) 二项标准误），红线为随机斜率 GLMM 拟合的个体潜在技术曲线。",
         ),
     ]
 
@@ -438,27 +438,27 @@ function shooting_content_zh(res::AbstractDict, fig_dir::AbstractString)
             "• 贾森·基德（Jason Kidd）：早年因外线不稳定被戏称为“没有 J（跳投）的 Ason Kidd”，但在样本期内他的前 3 季罚球为 75.0%，生涯最后 3 季稳步升至 84.3%（模型收缩变化 +5.5%）；三分产量翻倍的同时保持精准，生涯后期成为达拉斯夺冠功臣级空间控卫。",
         ),
         DOM.p(
-            "• 科怀·伦纳德（Kawhi Leonard）：最经典的“职业投篮教练重塑”模板。在圣安东尼奥马刺投篮教练奇普·英格兰德（Chip Engelland）指导下，他的投篮机制彻底定型，罚球从前 3 季的 80.3% 跃升至近 3 季的 86.6%（模型第 1→8 年 +7.1%），三分命中率更从 37.6% 拔高至 41.5%。",
+            "• 科怀·伦纳德（Kawhi Leonard）：代表性的“职业投篮教练调整”样本。在圣安东尼奥马刺投篮教练奇普·英格兰德（Chip Engelland）的指导下，他的投篮机制趋于稳定成熟，罚球从前 3 季的 80.3% 跃升至近 3 季的 86.6%（模型第 1→8 年 +7.1%），三分命中率更从 37.6% 拔高至 41.5%。",
         ),
         DOM.p(
-            "• 布鲁克·洛佩斯（Brook Lopez）：展示了另一种极具启发性的进化方式——“射程解锁”。与前两位不同，洛佩斯从新秀年起就拥有极佳的罚球手感（前 3 季即达 80.1%，且终身维持在 80% 之上）；但在生涯前 8 个赛季里，他总共只出手了 $(_fmt_int(get(lopez, "early_3pa", 31))) 次三分（命中 $(_fmt_int(get(lopez, "early_3pm", 3))) 球）。从第 9 赛季起，他在保持罚球水准的同时彻底开发出外线射程，累计投出 $(_fmt_int(get(lopez, "late_3pa", 3024))) 记三分、命中 $(_fmt_int(get(lopez, "late_3pm", 1072))) 球（$(_fmt_pct(get(lopez, "late_3p_pct", 0.354)))），完美印证了“优秀罚球手感是开发三分潜力的最强先行指标”。",
+            "• 布鲁克·洛佩斯（Brook Lopez）：展示了另一种极具启发性的进化方式——“射程解锁”。与前两位不同，洛佩斯从新秀年起就拥有极佳的罚球手感（前 3 季即达 80.1%，且终身维持在 80% 之上）；但在生涯前 8 个赛季里，他总共只出手了 $(_fmt_int(get(lopez, "early_3pa", 31))) 次三分（命中 $(_fmt_int(get(lopez, "early_3pm", 3))) 球）。从第 9 赛季起，他在保持罚球水准的同时成功拓展出稳定的外线射程，累计投出 $(_fmt_int(get(lopez, "late_3pa", 3024))) 记三分、命中 $(_fmt_int(get(lopez, "late_3pm", 1072))) 球（$(_fmt_pct(get(lopez, "late_3p_pct", 0.354)))），也呼应了篮球分析中“良好罚球手感往往预示一定外线投射潜力”的常见经验观察。",
         ),
         DOM.h3("左尾案例：为什么连 MVP 与 FMVP 也会在罚球线上退步？"),
         DOM.p(
-            "• 安德烈·伊戈达拉（Andre Iguodala）：2015 年总决赛 MVP，生涯前 3 季罚球命中率高达 78.5%，但随着职业生涯推进一路下滑至最后 3 季的 68.9%（模型第 1→8 年收缩变化 -12.2%，累计 3,918 次罚球），表明肩腕伤病累积、出手节奏变化与心理信心波动同样能让原本优秀的罚球手出现长期滑坡。",
+            "• 安德烈·伊戈达拉（Andre Iguodala）：2015 年总决赛 MVP，生涯前 3 季罚球命中率高达 78.5%，但随着职业生涯推进一路下滑至最后 3 季的 68.9%（模型第 1→8 年收缩变化 -12.2%，累计 3,918 次罚球），提示伤病累积、出手节奏变化或心理状态波动等因素，也可能导致原本稳定的罚球手出现长期下滑。",
         ),
         DOM.p(
-            "• 扬尼斯·阿德托昆博（Giannis Antetokounmpo）：两届常规赛 MVP 与 2021 年总决赛 MVP。新秀前 3 季他身材偏瘦、动作舒展，罚球有 72.1%（第 3 季一度达 77%），但在大幅增肌强化篮下统治力并反复微调投篮手型后，近 3 季罚球回落至 64.0%（模型 -9.7%，累计 7,134 次罚球）——这是力量体型剧变干扰精细投篮手感的典型案例。",
+            "• 扬尼斯·阿德托昆博（Giannis Antetokounmpo）：两届常规赛 MVP 与 2021 年总决赛 MVP。新秀前 3 季他身材偏瘦、动作舒展，罚球有 72.1%（第 3 季一度达 77%），但在大幅增肌强化篮下统治力并反复微调投篮手型后，近 3 季罚球回落至 64.0%（模型 -9.7%，累计 7,134 次罚球）——常被视为体型力量显著变化与动作调整可能影响投篮稳定性的代表性案例。",
         ),
         DOM.p(
-            "• 拉塞尔·威斯布鲁克（Russell Westbrook）：2017 年常规赛 MVP，前 3 季罚球高达 81.6%，在雷霆巅峰期也是 82%–85% 级别的稳定罚球手。但自 2017–18 赛季 NBA 规则禁止他在两次罚球间走回三分线外的习惯动作后，他的罚球命中率出现断崖式下滑，近 3 季跌至 66.5%（模型 -8.5%，累计 7,352 次罚球）——直观证明了罚球对“肌肉记忆与固定仪式感”的极端敏感。",
+            "• 拉塞尔·威斯布鲁克（Russell Westbrook）：2017 年常规赛 MVP，前 3 季罚球高达 81.6%，在雷霆巅峰期也是 82%–85% 级别的稳定罚球手。但自 2017–18 赛季 NBA 规则调整限制其在两次罚球间退回三分线外的常规准备动作后，他的罚球命中率出现明显下滑，近 3 季降至 66.5%（模型 -8.5%，累计 7,352 次罚球）——这一同步变化提示，罚球稳定性对既有动作节奏与准备程序可能具有较高敏感度（同期年龄增长、手部伤病与角色变化也可能产生叠加影响）。",
         ),
     ]
 
     sec9 = [
         DOM.h2("九、科学总结与一键复现"),
         DOM.p(
-            "回望十年前在虎扑写下的那篇旧文，今天的统计结论既印证了当年的直觉，也修正了其中的细节：NBA 投篮确实是可以练出来的技术。这种进步高度集中在进入联盟的前 3 到 5 年（符合技能习得的对数规律），经受住了幸存者筛选、过度离散、时代漂移与出手量变化的层层检验，并同步体现在罚球线与三分线外。但与此同时，它绝非单向必然——普通球员的真实生涯净提升大约在 +2% 到 +4% 之间；右尾站着像贾森·基德（Jason Kidd）、科怀·伦纳德（Kawhi Leonard）与布鲁克·洛佩斯（Brook Lopez）那样改写职业标签的传奇，而左尾的巨星退步案例也提醒我们，投篮手感同样脆弱，需要终生维护。",
+            "回望十年前在虎扑写下的那篇旧文，今天的统计结论既印证了当年的直觉，也修正了其中的细节：NBA 投篮确实是可以练出来的技术。这种进步高度集中在进入联盟的前 3 到 5 年（符合技能习得的对数规律），经受住了幸存者筛选、过度离散、时代漂移与出手量变化的层层检验，并同步体现在罚球线与三分线外。但与此同时，它并非单向必然——普通球员的模型估计生涯净提升大约在 +2% 到 +4% 之间；右尾站着像贾森·基德（Jason Kidd）、科怀·伦纳德（Kawhi Leonard）与布鲁克·洛佩斯（Brook Lopez）那样改写职业标签的传奇，而左尾的巨星退步案例也提醒我们，投篮手感同样脆弱，需要终生维护。",
         ),
         DOM.div(
             "# 运行完整测试、重算统计模型并导出双语网站：\n" *
