@@ -124,22 +124,22 @@ function run_accuracy_study(;
     pr_amf = preset_prior(:amateur_ft)
     lookup_3pt = posterior_lookup_table(
         [
-            (label = "Pickup 4/6 (66.7%)", makes = 4, attempts = 6),
-            (label = "Pickup 3/10 (30.0%)", makes = 3, attempts = 10),
-            (label = "Practice 15/30 (50.0%)", makes = 15, attempts = 30),
-            (label = "1h Gym 55/100 (55.0%)", makes = 55, attempts = 100),
-            (label = "1h Gym 110/200 (55.0%)", makes = 110, attempts = 200),
-            (label = "Cold Gym 25/100 (25.0%)", makes = 25, attempts = 100),
+            (label = "4 / 6 (66.7%)", makes = 4, attempts = 6),
+            (label = "3 / 10 (30.0%)", makes = 3, attempts = 10),
+            (label = "15 / 30 (50.0%)", makes = 15, attempts = 30),
+            (label = "55 / 100 (55.0%)", makes = 55, attempts = 100),
+            (label = "110 / 200 (55.0%)", makes = 110, attempts = 200),
+            (label = "25 / 100 (25.0%)", makes = 25, attempts = 100),
         ];
         prior = pr_am3,
     )
     lookup_ft = posterior_lookup_table(
         [
-            (label = "Warmup 8/10 (80.0%)", makes = 8, attempts = 10),
-            (label = "Session 22/30 (73.3%)", makes = 22, attempts = 30),
-            (label = "Drill 40/50 (80.0%)", makes = 40, attempts = 50),
-            (label = "100-FT 82/100 (82.0%)", makes = 82, attempts = 100),
-            (label = "Sharp 92/100 (92.0%)", makes = 92, attempts = 100),
+            (label = "8 / 10 (80.0%)", makes = 8, attempts = 10),
+            (label = "22 / 30 (73.3%)", makes = 22, attempts = 30),
+            (label = "40 / 50 (80.0%)", makes = 40, attempts = 50),
+            (label = "82 / 100 (82.0%)", makes = 82, attempts = 100),
+            (label = "92 / 100 (92.0%)", makes = 92, attempts = 100),
         ];
         prior = pr_amf,
     )

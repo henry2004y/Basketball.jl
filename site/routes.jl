@@ -64,8 +64,8 @@ function registered_articles()
             "专题四 · 命中率推断与预测",
             "10 Free Throws in a Row & 5 Straight Threes: Inferring True Shooting Accuracy From Small Samples",
             "“罚球十连中不难”与“三分五连中常见”：如何从小样本与连中观察反推真实命中率？",
-            "Combining Beta-Binomial Empirical Bayes shrinkage, exact Markov-chain streak inversion, overdispersion sensitivity, and 2024–25 NBA out-of-sample benchmarks to quantify stabilization thresholds, hidden-denominator streak bias, practice-to-game discounts, and 1-hour scouting efficiency.",
-            "结合 Beta-Binomial 经验贝叶斯收缩、精确马尔可夫连中逆问题求解、场间波动敏感性分析与 2024–25 NBA 逐球实证，量化投篮稳定阈值、隐藏分母对连中反推的偏移、训练到比赛的情境折损以及一小时测试的高效分配方案。",
+            "Combining Beta-Binomial Empirical Bayes shrinkage, exact Markov-chain streak inversion, overdispersion sensitivity, and 2024–25 NBA out-of-sample benchmarks to quantify stabilization thresholds, hidden-denominator streak bias, shot-difficulty gradients, and 100-shot observation protocol efficiency.",
+            "结合 Beta-Binomial 经验贝叶斯收缩、精确马尔可夫连中逆问题求解、场间波动敏感性分析与 2024–25 NBA 逐球实证，量化投篮稳定阈值、隐藏分母对连中反推的偏移、出手情境命中率梯度以及不同观测方案的信息效率。",
             accuracy_page,
         ),
         ArticleMeta(

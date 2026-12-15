@@ -52,13 +52,13 @@ end
 """
     preset_prior(kind::Symbol) -> BetaPrior
 
-Return a calibrated population `BetaPrior` for common basketball contexts:
-- `:nba_3pt`: NBA 3-point shooters (`mean ≈ 36%`, `sd ≈ 4.2%`, `M0 ≈ 82`)
+Return a calibrated population `BetaPrior` for common shooting populations:
+- `:nba_3pt`: NBA 3-point shooters (`mean ≈ 36%`, `sd ≈ 4.2%`, `M0 ≈ 130`)
 - `:nba_ft`: NBA free-throw shooters (`mean ≈ 78%`, `sd ≈ 8.5%`, `M0 ≈ 23`)
-- `:varsity_3pt`: Open-gym / varsity practice 3PT (`mean ≈ 40%`, `sd ≈ 8.0%`, `M0 ≈ 37`)
-- `:varsity_ft`: Open-gym / varsity practice FT (`mean ≈ 76%`, `sd ≈ 10.0%`, `M0 ≈ 17`)
-- `:amateur_3pt`: Wide pickup / amateur 3PT population (`mean ≈ 35%`, `sd ≈ 12.0%`, `M0 ≈ 15`)
-- `:amateur_ft`: Wide pickup / amateur FT population (`mean ≈ 68%`, `sd ≈ 14.0%`, `M0 ≈ 10`)
+- `:varsity_3pt`: Moderate-spread 3PT population (`mean ≈ 40%`, `sd ≈ 8.0%`, `M0 ≈ 37`)
+- `:varsity_ft`: Moderate-spread FT population (`mean ≈ 76%`, `sd ≈ 10.0%`, `M0 ≈ 17`)
+- `:amateur_3pt`: Wide-spread 3PT population (`mean ≈ 35%`, `sd ≈ 12.0%`, `M0 ≈ 15`)
+- `:amateur_ft`: Wide-spread FT population (`mean ≈ 68%`, `sd ≈ 14.0%`, `M0 ≈ 10`)
 - `:uniform`: Flat uninformative `Beta(1, 1)` prior
 """
 function preset_prior(kind::Symbol)::BetaPrior
@@ -67,13 +67,13 @@ function preset_prior(kind::Symbol)::BetaPrior
     elseif kind === :nba_ft
         return _beta_from_moments("NBA FT", 0.78, 0.085)
     elseif kind === :varsity_3pt
-        return _beta_from_moments("Varsity / Gym 3PT", 0.40, 0.080)
+        return _beta_from_moments("Moderate-Spread 3PT", 0.40, 0.080)
     elseif kind === :varsity_ft
-        return _beta_from_moments("Varsity / Gym FT", 0.76, 0.100)
+        return _beta_from_moments("Moderate-Spread FT", 0.76, 0.100)
     elseif kind === :amateur_3pt
-        return _beta_from_moments("Pickup / Amateur 3PT", 0.35, 0.120)
+        return _beta_from_moments("Wide-Spread 3PT", 0.35, 0.120)
     elseif kind === :amateur_ft
-        return _beta_from_moments("Pickup / Amateur FT", 0.68, 0.140)
+        return _beta_from_moments("Wide-Spread FT", 0.68, 0.140)
     elseif kind === :uniform
         d = Beta(1.0, 1.0)
         return BetaPrior("Uniform Beta(1,1)", 1.0, 1.0, mean(d), std(d), 2.0)

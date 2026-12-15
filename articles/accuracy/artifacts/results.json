@@ -7,7 +7,7 @@
         "ci80_low": 0.30429893147115,
         "ci95_high": 0.6527714871276324,
         "ci95_low": 0.2406221258773616,
-        "label": "Pickup 4/6 (66.7%)",
+        "label": "4 / 6 (66.7%)",
         "makes": 4,
         "obs_pct": 0.6666666666666666,
         "post_mean": 0.4413522537562604,
@@ -15,7 +15,7 @@
         "pred10_high": 7,
         "pred10_low": 2,
         "pred10_mean": 4.413522537562605,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "shrinkage_weight": 0.28848080133555926
       },
       {
@@ -24,7 +24,7 @@
         "ci80_low": 0.2131536393240616,
         "ci95_high": 0.5222669454384802,
         "ci95_low": 0.16338389888455618,
-        "label": "Pickup 3/10 (30.0%)",
+        "label": "3 / 10 (30.0%)",
         "makes": 3,
         "obs_pct": 0.3,
         "post_mean": 0.3298375805096611,
@@ -32,7 +32,7 @@
         "pred10_high": 6,
         "pred10_low": 1,
         "pred10_mean": 3.298375805096611,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "shrinkage_weight": 0.4032483898067768
       },
       {
@@ -41,7 +41,7 @@
         "ci80_low": 0.3560363520115506,
         "ci95_high": 0.5959204066458486,
         "ci95_low": 0.30917255891533435,
-        "label": "Practice 15/30 (50.0%)",
+        "label": "15 / 30 (50.0%)",
         "makes": 15,
         "obs_pct": 0.5,
         "post_mean": 0.45044954270655707,
@@ -49,7 +49,7 @@
         "pred10_high": 7,
         "pred10_low": 2,
         "pred10_mean": 4.504495427065571,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "shrinkage_weight": 0.6696636180437141
       },
       {
@@ -58,7 +58,7 @@
         "ci80_low": 0.46447687762899215,
         "ci95_high": 0.6146089602731148,
         "ci95_low": 0.43302770583352446,
-        "label": "1h Gym 55/100 (55.0%)",
+        "label": "55 / 100 (55.0%)",
         "makes": 55,
         "obs_pct": 0.55,
         "post_mean": 0.5242181356239792,
@@ -66,7 +66,7 @@
         "pred10_high": 7,
         "pred10_low": 3,
         "pred10_mean": 5.242181356239792,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "shrinkage_weight": 0.8710906781198959
       },
       {
@@ -75,7 +75,7 @@
         "ci80_low": 0.49257548914601107,
         "ci95_high": 0.6023701747652719,
         "ci95_low": 0.46943268973652325,
-        "label": "1h Gym 110/200 (55.0%)",
+        "label": "110 / 200 (55.0%)",
         "makes": 110,
         "obs_pct": 0.55,
         "post_mean": 0.5362209433901264,
@@ -83,7 +83,7 @@
         "pred10_high": 7,
         "pred10_low": 3,
         "pred10_mean": 5.362209433901263,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "shrinkage_weight": 0.931104716950632
       },
       {
@@ -92,7 +92,7 @@
         "ci80_low": 0.21128729638001603,
         "ci95_high": 0.3467597986839781,
         "ci95_low": 0.1868448130765334,
-        "label": "Cold Gym 25/100 (25.0%)",
+        "label": "25 / 100 (25.0%)",
         "makes": 25,
         "obs_pct": 0.25,
         "post_mean": 0.2628909321880104,
@@ -100,7 +100,7 @@
         "pred10_high": 5,
         "pred10_low": 1,
         "pred10_mean": 2.628909321880104,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "shrinkage_weight": 0.8710906781198959
       }
     ],
@@ -111,7 +111,7 @@
         "ci80_low": 0.6109761666721004,
         "ci95_high": 0.9014022365391198,
         "ci95_low": 0.533011641872988,
-        "label": "Warmup 8/10 (80.0%)",
+        "label": "8 / 10 (80.0%)",
         "makes": 8,
         "obs_pct": 0.8,
         "post_mean": 0.7396954314720812,
@@ -119,7 +119,7 @@
         "pred10_high": 9,
         "pred10_low": 5,
         "pred10_mean": 7.396954314720812,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "shrinkage_weight": 0.4974619289340102
       },
       {
@@ -128,7 +128,7 @@
         "ci80_low": 0.6272897815874331,
         "ci95_high": 0.8457697494385448,
         "ci95_low": 0.5732718878153648,
-        "label": "Session 22/30 (73.3%)",
+        "label": "22 / 30 (73.3%)",
         "makes": 22,
         "obs_pct": 0.7333333333333333,
         "post_mean": 0.7198982188295165,
@@ -136,7 +136,7 @@
         "pred10_high": 9,
         "pred10_low": 5,
         "pred10_mean": 7.198982188295165,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "shrinkage_weight": 0.7480916030534351
       },
       {
@@ -145,7 +145,7 @@
         "ci80_low": 0.7097897387275173,
         "ci95_high": 0.8742777963920929,
         "ci95_low": 0.6677713017462744,
-        "label": "Drill 40/50 (80.0%)",
+        "label": "40 / 50 (80.0%)",
         "makes": 40,
         "obs_pct": 0.8,
         "post_mean": 0.779830220713073,
@@ -153,7 +153,7 @@
         "pred10_high": 10,
         "pred10_low": 6,
         "pred10_mean": 7.79830220713073,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "shrinkage_weight": 0.8319185059422751
       },
       {
@@ -162,7 +162,7 @@
         "ci80_low": 0.7579881408333182,
         "ci95_high": 0.874956633837186,
         "ci95_low": 0.7287962172660496,
-        "label": "100-FT 82/100 (82.0%)",
+        "label": "82 / 100 (82.0%)",
         "makes": 82,
         "obs_pct": 0.82,
         "post_mean": 0.8071547729379054,
@@ -170,7 +170,7 @@
         "pred10_high": 10,
         "pred10_low": 6,
         "pred10_mean": 8.071547729379054,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "shrinkage_weight": 0.9082483781278962
       },
       {
@@ -179,7 +179,7 @@
         "ci80_low": 0.8598471226578538,
         "ci95_high": 0.9470329095815412,
         "ci95_low": 0.8352907142253473,
-        "label": "Sharp 92/100 (92.0%)",
+        "label": "92 / 100 (92.0%)",
         "makes": 92,
         "obs_pct": 0.92,
         "post_mean": 0.897979610750695,
@@ -187,7 +187,7 @@
         "pred10_high": 10,
         "pred10_low": 8,
         "pred10_mean": 8.97979610750695,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "shrinkage_weight": 0.9082483781278962
       }
     ]
@@ -469,7 +469,7 @@
     "fig7_nba_prediction_benchmark": "fig7_nba_prediction_benchmark.svg",
     "fig8_context_scouting": "fig8_context_scouting.svg"
   },
-  "generated_at": "2026-12-09T18:53:19.581",
+  "generated_at": "2026-12-14T21:41:06.876",
   "nba_empirical": {
     "cross_3pt_metrics": [
       {
@@ -1048,7 +1048,7 @@
         "beta": 21.9,
         "effective_n": 36.5,
         "mean": 0.4,
-        "name": "Varsity / Gym 3PT",
+        "name": "Moderate-Spread 3PT",
         "sd": 0.08
       },
       {
@@ -1056,7 +1056,7 @@
         "beta": 9.619097222222223,
         "effective_n": 14.79861111111111,
         "mean": 0.35,
-        "name": "Pickup / Amateur 3PT",
+        "name": "Wide-Spread 3PT",
         "sd": 0.12000000000000001
       },
       {
@@ -1072,7 +1072,7 @@
         "beta": 3.2326530612244886,
         "effective_n": 10.102040816326529,
         "mean": 0.68,
-        "name": "Pickup / Amateur FT",
+        "name": "Wide-Spread FT",
         "sd": 0.14
       }
     ],
@@ -1622,7 +1622,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 10,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.21505376344086022,
@@ -1631,7 +1631,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 20,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.35398230088495575,
@@ -1640,7 +1640,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 30,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.45112781954887216,
@@ -1649,7 +1649,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 50,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.5780346820809249,
@@ -1658,7 +1658,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 75,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.672645739910314,
@@ -1667,7 +1667,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 100,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.7326007326007326,
@@ -1676,7 +1676,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 150,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.8042895442359249,
@@ -1685,7 +1685,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 200,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.8456659619450317,
@@ -1694,7 +1694,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 300,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.8915304606240714,
@@ -1703,7 +1703,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 500,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.9319664492078286,
@@ -1712,7 +1712,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 750,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.9535918626827717,
@@ -1721,7 +1721,7 @@
       {
         "effective_n": 36.5,
         "n_shots": 1000,
-        "population": "Varsity / Gym 3PT",
+        "population": "Moderate-Spread 3PT",
         "prior_mean": 0.4,
         "prior_sd": 0.08,
         "reliability": 0.964785335262904,
@@ -1730,7 +1730,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 10,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.4032483898067768,
@@ -1739,7 +1739,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 20,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.5747355817202154,
@@ -1748,7 +1748,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 30,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.6696636180437141,
@@ -1757,7 +1757,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 50,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.7716214767977708,
@@ -1766,7 +1766,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 75,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.8352022272059392,
@@ -1775,7 +1775,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 100,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.8710906781198959,
@@ -1784,7 +1784,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 150,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.910201845687076,
@@ -1793,7 +1793,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 200,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.931104716950632,
@@ -1802,7 +1802,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 300,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.9529902274381771,
@@ -1811,7 +1811,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 500,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.971253591614844,
@@ -1820,7 +1820,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 750,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.9806503164413289,
@@ -1829,7 +1829,7 @@
       {
         "effective_n": 14.79861111111111,
         "n_shots": 1000,
-        "population": "Pickup / Amateur 3PT",
+        "population": "Wide-Spread 3PT",
         "prior_mean": 0.35,
         "prior_sd": 0.12000000000000001,
         "reliability": 0.9854171941614032,
@@ -1852,7 +1852,7 @@
         "post_mean": 0.8391875912586436,
         "post_median": 0.8492692643622757,
         "post_sd": 0.0799697809793366,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "sigma_logit": 0.0,
         "streak_k": 10
       },
@@ -1869,7 +1869,7 @@
         "post_mean": 0.8146674163914066,
         "post_median": 0.8236510199181752,
         "post_sd": 0.08543495396499728,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "sigma_logit": 0.0,
         "streak_k": 10
       },
@@ -1886,7 +1886,7 @@
         "post_mean": 0.8039730240501315,
         "post_median": 0.8119227880283342,
         "post_sd": 0.08635312494319872,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "sigma_logit": 0.0,
         "streak_k": 10
       },
@@ -1903,7 +1903,7 @@
         "post_mean": 0.7900111762107653,
         "post_median": 0.7963817375227771,
         "post_sd": 0.08778962793807263,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "sigma_logit": 0.0,
         "streak_k": 10
       },
@@ -1920,7 +1920,7 @@
         "post_mean": 0.7705203982329782,
         "post_median": 0.7743289201712393,
         "post_sd": 0.09096153039809825,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "sigma_logit": 0.0,
         "streak_k": 10
       },
@@ -1937,7 +1937,7 @@
         "post_mean": 0.7519741661871648,
         "post_median": 0.7533285199385046,
         "post_sd": 0.09568685372222438,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "sigma_logit": 0.0,
         "streak_k": 10
       }
@@ -2130,7 +2130,7 @@
         "post_mean": 0.7419788348327379,
         "post_median": 0.7476159926761898,
         "post_sd": 0.08003232966245878,
-        "prior_name": "Pickup / Amateur FT",
+        "prior_name": "Wide-Spread FT",
         "sigma_logit": 0.0,
         "streak_k": 10
       },
@@ -2147,7 +2147,7 @@
         "post_mean": 0.4357434273465217,
         "post_median": 0.4347562904995417,
         "post_sd": 0.0907558192893526,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "sigma_logit": 0.0,
         "streak_k": 5
       }
@@ -2166,7 +2166,7 @@
         "post_mean": 0.5141529287969132,
         "post_median": 0.513393941952,
         "post_sd": 0.10959198273098593,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "sigma_logit": 0.0,
         "streak_k": 5
       },
@@ -2183,7 +2183,7 @@
         "post_mean": 0.48633146894469476,
         "post_median": 0.48462137755351364,
         "post_sd": 0.10611583110030492,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "sigma_logit": 0.0,
         "streak_k": 5
       },
@@ -2200,7 +2200,7 @@
         "post_mean": 0.4789633218677321,
         "post_median": 0.4770316068243134,
         "post_sd": 0.10445501565858813,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "sigma_logit": 0.0,
         "streak_k": 5
       },
@@ -2217,7 +2217,7 @@
         "post_mean": 0.4677884619945123,
         "post_median": 0.4653393767771707,
         "post_sd": 0.10223773537257234,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "sigma_logit": 0.0,
         "streak_k": 5
       },
@@ -2234,7 +2234,7 @@
         "post_mean": 0.44976060318436284,
         "post_median": 0.4459644580191764,
         "post_sd": 0.09969888549206489,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "sigma_logit": 0.0,
         "streak_k": 5
       },
@@ -2251,7 +2251,7 @@
         "post_mean": 0.43016584347630826,
         "post_median": 0.42418570076130585,
         "post_sd": 0.09860841435553909,
-        "prior_name": "Pickup / Amateur 3PT",
+        "prior_name": "Wide-Spread 3PT",
         "sigma_logit": 0.0,
         "streak_k": 5
       }
